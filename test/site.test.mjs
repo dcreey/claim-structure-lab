@@ -1,0 +1,104 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), "csl-site-"));
+execFileSync("node", [path.join(ROOT, "tools/build-site.mjs"), OUT], { cwd: ROOT, stdio: "pipe" });
+
+const read = (rel) => fs.readFileSync(path.join(OUT, rel), "utf8");
+function htmlFiles(dir = OUT) {
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .flatMap((d) => (d.isDirectory() ? htmlFiles(path.join(dir, d.name)) : d.name.endsWith(".html") ? [path.join(dir, d.name)] : []));
+}
+
+test("all main pages and open data downloads are generated", () => {
+  for (const rel of [
+    "index.html",
+    "compare/index.html",
+    "analyze/index.html",
+    "rubric/index.html",
+    "data/index.html",
+    "about/index.html",
+    "404.html",
+    "claims/watergate-cover-up/index.html",
+    "claims/apollo-moon-landing-hoax/index.html",
+    "claims/5g-causes-covid-19/index.html",
+    "data/claims.json",
+    "data/claims.csv",
+    "data/claim.schema.json",
+    "data/claims/watergate-cover-up.json",
+    "sitemap.xml",
+    "llms.txt",
+  ]) {
+    assert.ok(fs.existsSync(path.join(OUT, rel)), `missing ${rel}`);
+  }
+});
+
+test("every built HTML page obeys strict CSP, viewport rule, and never displays a total score out of 7", () => {
+  const files = htmlFiles();
+  assert.ok(files.length >= 16, `expected >= 16 HTML pages, got ${files.length}`);
+  for (const f of files) {
+    const h = fs.readFileSync(f, "utf8");
+    const at = path.relative(OUT, f);
+    assert.match(h, /<meta name="viewport" content="width=device-width, initial-scale=1">/, `${at}: missing viewport`);
+    assert.doesNotMatch(h, /<script(?![^>]*\bsrc="\/)[^>]*>/, `${at}: inline or third-party script`);
+    assert.doesNotMatch(h, /\sstyle="/, `${at}: inline style`);
+    assert.doesNotMatch(h, /<style/, `${at}: style tag`);
+    assert.doesNotMatch(h, /cloudflareinsights/i, `${at}: forbidden cloudflareinsights`);
+    assert.doesNotMatch(h, /<(link|img|iframe)[^>]+(href|src)="(https?:)?\/\/(?!claims\.usefulailab\.org)/, `${at}: loads external resource`);
+    assert.doesNotMatch(h, /\b[0-7]\s*\/\s*7\b/, `${at}: must never display a X/7 total trait score`);
+    assert.match(h, /usefulailab\.org\/projects\/claim-structure-lab/, `${at}: missing project link`);
+  }
+});
+
+test("claims.json and claims.csv export clean open data with individual trait columns and no score/verdict", () => {
+  const json = JSON.parse(read("data/claims.json"));
+  assert.equal(json.length, 10);
+
+  const csvText = read("data/claims.csv");
+  const lines = csvText.trim().split(/\r?\n/);
+  assert.equal(lines.length, 11); // header + 10 claims
+  const header = lines[0].split(",");
+  assert.ok(header.includes("trait_contradictory"));
+  assert.ok(header.includes("trait_immune_to_evidence"));
+  assert.ok(header.includes("review_status"));
+  assert.ok(!header.includes("score"));
+  assert.ok(!header.includes("total_score"));
+  assert.ok(!header.includes("verdict"));
+  assert.ok(!header.includes("is_true"));
+});
+
+test("sitemap.xml, llms.txt, robots.txt, and _headers are consistent and strict", () => {
+  const urls = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(urls).size, urls.length);
+  const publicHtml = htmlFiles().filter((f) => !f.endsWith("404.html")).length;
+  assert.equal(urls.length, publicHtml);
+  for (const m of read("sitemap.xml").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
+    assert.match(m[1], /^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.match(read("llms.txt"), /https:\/\/claims\.usefulailab\.org\/sitemap\.xml/);
+  assert.match(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8"), /Sitemap: https:\/\/claims\.usefulailab\.org\/sitemap\.xml/);
+
+  const headers = fs.readFileSync(path.join(ROOT, "_headers"), "utf8");
+  assert.match(headers, /Content-Security-Policy:\s*default-src 'none'/);
+  assert.doesNotMatch(headers, /cloudflareinsights/i);
+  assert.match(headers, /Access-Control-Allow-Origin:\s*\*/);
+});
+
+test("client scripts use no storage/tracking and vendored kit passes integrity check", () => {
+  for (const rel of ["site/app.js", "site/compare.js", "site/analyze.js", "site/claim-page.js", "site/prompt-builder.js"]) {
+    const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    assert.doesNotMatch(src, /localStorage|sessionStorage|document\.cookie|navigator\.sendBeacon|XMLHttpRequest/, `${rel}: unexpected storage/tracking`);
+  }
+  const out = execFileSync("node", [path.join(ROOT, "tools/vendor-kit.mjs"), "--check", path.join(ROOT, "site/vendor")], {
+    encoding: "utf8",
+  });
+  assert.match(out, /ok\s+ai-copy\.js/);
+  assert.match(out, /ok\s+url-state\.js/);
+});
