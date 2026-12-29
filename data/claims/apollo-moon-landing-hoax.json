@@ -1,0 +1,134 @@
+{
+  "id": "apollo-moon-landing-hoax",
+  "title": "Apollo Moon Landings Were Staged on Earth",
+  "timeframe": "1974–present",
+  "category": "unproven_or_untestable",
+  "core_claim": "NASA never landed humans on the Moon between 1969 and 1972; instead, the six crewed Apollo landings, photographs, telemetry, and lunar rock samples were staged on Earth and kept secret.",
+  "summary": "Popularized in the mid-1970s and revived on television and online, Apollo hoax claims point to alleged photographic anomalies (such as missing background stars, shadow angles, and a flag moving in vacuum) or radiation hazards to argue the missions were faked. Independent physical evidence—including 382 kg of lunar samples studied by laboratories worldwide, laser retroreflectors still measured from Earth, Soviet tracking during the Cold War, and high-resolution Lunar Reconnaissance Orbiter imagery of Apollo descent stages and rover tracks—contradicts the hoax claim.",
+  "comparison_note": "A clear structural contrast with Watergate or MKUltra: faking six Moon landings would require roughly 411,000 NASA staff, contractors, scientists, and rival Soviet trackers to maintain total silence for decades, and every piece of independent counter-evidence is absorbed as part of the fake.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from published research (Lewandowsky & Cook 2020; Grimes 2016) and NASA Lunar Reconnaissance Orbiter documentation. Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "unfalsifiable",
+      "what_could_disprove": "In principle, independent high-resolution orbital photographs of the landing sites, retroreflectors returning Earth-fired laser pulses, non-U.S. lab analyses of lunar rocks, and Cold War Soviet telemetry interception would disprove a hoax—yet all exist and are routinely dismissed by hoax proponents as fabricated.",
+      "evidence": "NASA's Lunar Reconnaissance Orbiter photographed the Apollo descent stages, equipment, and astronaut tracks on the lunar surface, and international laboratories have analyzed Apollo lunar samples; hoax narratives remain intact by declaring any confirming data part of the deception.",
+      "source_ids": ["nasa-lro-apollo", "handbook-2020"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Roughly 411,000 NASA employees, contractors, scientists, and foreign tracking personnel",
+      "order_of_magnitude": "hundreds_of_thousands_plus",
+      "who_would_need_to_know": [
+        "NASA mission control, astronauts, and Apollo engineering teams",
+        "Hundreds of thousands of aerospace contractor employees building flight hardware",
+        "Independent global geologists analyzing lunar samples and radio observatories tracking transmissions",
+        "Soviet intelligence and tracking stations monitoring Apollo during the Cold War space race"
+      ],
+      "notes": "In his 2016 PLOS ONE mathematical model of conspiracy viability, physicist David Robert Grimes estimated that an Apollo hoax involving ~411,000 people at peak employment would have an expected time to failure (leak) of about 3.7 years.",
+      "source_ids": ["grimes-2016-plos"]
+    },
+    "unproven_steps": {
+      "summary": "Requires stacking multiple independent unproven premises—from faking thousands of hours of vacuum physics and telemetry to silencing rival Cold War adversaries and international geologists.",
+      "steps": [
+        {
+          "step": "NASA possessed unrecorded 1969 film/studio technology capable of faking vacuum dust dynamics, low-gravity motion, and continuous telemetry across six missions.",
+          "status": "unproven",
+          "note": "No studio records, equipment, or technical blueprints have ever been produced.",
+          "source_ids": ["grimes-2016-plos", "handbook-2020"]
+        },
+        {
+          "step": "Roughly 400,000 NASA and contractor workers kept the staging secret for over half a century without a single verified whistleblower or leaked document.",
+          "status": "unproven",
+          "note": "Grimes (2016) calculates the survival probability of such a secret over decades as effectively zero.",
+          "source_ids": ["grimes-2016-plos"]
+        },
+        {
+          "step": "The Soviet Union—despite fierce Cold War rivalry and deep-space radar tracking—never exposed a faked U.S. Moon landing.",
+          "status": "unproven",
+          "note": "No documentary or historical evidence explains why the USSR would protect a U.S. propaganda victory.",
+          "source_ids": ["grimes-2016-plos", "nasa-lro-apollo"]
+        },
+        {
+          "step": "Later orbital photographs of Apollo hardware by NASA's LRO and independent international lunar orbiters were also fabricated.",
+          "status": "unproven",
+          "note": "LRO imagery shows descent stages, rover tracks, and disturbed lunar regolith matching 1969–1972 mission logs.",
+          "source_ids": ["nasa-lro-apollo"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "unclear",
+      "explanation": "Some hoax variants conflict with each other—such as claiming the missions were filmed on a studio soundstage while also claiming astronauts actually went to the Moon and encountered hidden anomalies—though a single proponent does not always assert both simultaneously.",
+      "evidence": "The Conspiracy Theory Handbook notes that conspiratorial belief clusters often tolerate mutually incompatible sub-theories, though Apollo hoax arguments vary across proponents.",
+      "source_ids": ["handbook-2020"]
+    },
+    "overriding_suspicion": {
+      "status": "marked",
+      "explanation": "Official NASA records, mission telemetry, independent university rock analyses, and international space-agency imagery are dismissed in bulk simply because they come from government or scientific institutions.",
+      "quote": "Conspiratorial thinking involves a nihilistic degree of skepticism towards the official account.",
+      "evidence": "Lewandowsky & Cook (2020) cite overriding suspicion of official accounts—rejecting institutional and scientific evidence wholesale—as a hallmark seen in Moon landing hoax narratives.",
+      "source_ids": ["handbook-2020", "nasa-lro-apollo"]
+    },
+    "nefarious_intent": {
+      "status": "marked",
+      "explanation": "Assumes hundreds of thousands of engineers, scientists, and international observers colluded in deliberate mass deception of the public over decades.",
+      "evidence": "Hoax accounts attribute sustained, coordinated fraud across NASA, contractors, and scientific institutions without internal memoranda or documentary proof of such a plot.",
+      "source_ids": ["handbook-2020", "grimes-2016-plos"]
+    },
+    "something_must_be_wrong": {
+      "status": "marked",
+      "explanation": "When individual visual anomalies (such as the absence of stars in sunlit exposures or the flag's pendulum motion on a horizontal rod) are explained by basic optics and physics, proponents shift to other claims (radiation belts, shadow geometry) without reconsidering the core hoax conclusion.",
+      "quote": "Even if a conspiracy theorist abandons specific ideas, the overarching conclusion that 'something must be wrong' remains unchanged.",
+      "evidence": "Lewandowsky & Cook (2020) describe how disproving individual anomalies leaves the overarching 'Moon landing was faked' conclusion intact.",
+      "source_ids": ["handbook-2020"]
+    },
+    "persecuted_victim": {
+      "status": "unclear",
+      "explanation": "While some hoax authors portray themselves as silenced skeptics challenging NASA, much of the discourse focuses on photographic anomaly hunting rather than organized persecution.",
+      "evidence": "Published analyses of Apollo hoax claims emphasize anomaly-focused skepticism and self-sealing evidence handling more consistently than persecution narratives.",
+      "source_ids": ["handbook-2020"]
+    },
+    "immune_to_evidence": {
+      "status": "marked",
+      "explanation": "Direct counter-evidence—including Lunar Reconnaissance Orbiter photographs of the Apollo landing sites and laser retroreflector measurements—is re-interpreted as further fabricated proof produced by the same conspirators.",
+      "quote": "Evidence against a conspiracy theory is often re-interpreted as evidence for it.",
+      "evidence": "High-resolution LRO imagery of Apollo descent stages and tracks (NASA LRO) fails to settle the claim for proponents, who treat new imagery as additional faking—matching the 'immune to evidence' trait in Lewandowsky & Cook (2020).",
+      "source_ids": ["handbook-2020", "nasa-lro-apollo"]
+    },
+    "reinterpreting_randomness": {
+      "status": "marked",
+      "explanation": "Ordinary photographic and physical artifacts—non-parallel shadows on uneven terrain, bright sunlit exposures washing out dim stars, and camera fiducial crosshairs washed out by bright white highlights—are read as deliberate studio mistakes.",
+      "evidence": "Proponents treat routine optics and perspective effects in Apollo surface photography as hidden clues of a film set rather than normal physics.",
+      "source_ids": ["handbook-2020", "nasa-lro-apollo"]
+    }
+  },
+  "sources": [
+    {
+      "id": "handbook-2020",
+      "title": "The Conspiracy Theory Handbook",
+      "publisher": "Center for Climate Change Communication, George Mason University (Lewandowsky & Cook)",
+      "year": 2020,
+      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
+      "type": "handbook"
+    },
+    {
+      "id": "grimes-2016-plos",
+      "title": "On the Viability of Conspiratorial Beliefs",
+      "publisher": "PLOS ONE (David Robert Grimes)",
+      "year": 2016,
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147905",
+      "type": "peer-reviewed"
+    },
+    {
+      "id": "nasa-lro-apollo",
+      "title": "Revisiting Apollo Landing Sites — Lunar Reconnaissance Orbiter",
+      "publisher": "NASA Science",
+      "year": 2023,
+      "url": "https://science.nasa.gov/mission/lro/revisiting-apollo-landing-sites/",
+      "type": "scientific-agency"
+    }
+  ]
+}

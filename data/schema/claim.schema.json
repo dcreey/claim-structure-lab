@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://claims.usefulailab.org/data/claim.schema.json",
+  "title": "Claim Structure Lab Entry",
+  "description": "Structured analysis of how a claim is argued using the seven CONSPIR traits (Lewandowsky & Cook, 2020) plus falsifiability, conspiracy size, and unproven steps. Shows each trait individually; never stores a total score or a true/false verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "timeframe",
+    "category",
+    "core_claim",
+    "summary",
+    "comparison_note",
+    "review_status",
+    "review_notes",
+    "last_checked",
+    "structure",
+    "traits",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable kebab-case identifier matching the filename (<id>.json)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 140
+    },
+    "timeframe": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 60,
+      "description": "Historical period or active timeframe of the claim."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["proven_conspiracy", "unproven_or_untestable"],
+      "description": "Historical/scientific record grouping used for side-by-side structural comparison—not a verdict computed from traits."
+    },
+    "core_claim": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 500,
+      "description": "Plain-language statement of the claim as it was or is argued."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 1200,
+      "description": "Neutral context on how the claim arose and what public evidence exists."
+    },
+    "comparison_note": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 800,
+      "description": "Why this claim is structurally illuminating beside claims in the other category."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": ["ai-drafted", "human-checked", "inter-rater-tested"],
+      "description": "Honest review state: ai-drafted (no human check yet), human-checked (verified by a person against cited sources), or inter-rater-tested (independently coded by 2+ people with measured agreement)."
+    },
+    "review_notes": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 600,
+      "description": "Plain-language statement of what has and has not been checked by people."
+    },
+    "last_checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["falsifiability", "conspiracy_size", "unproven_steps"],
+      "properties": {
+        "falsifiability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "what_could_disprove", "evidence", "source_ids"],
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": ["falsifiable", "partly_falsifiable", "unfalsifiable"]
+            },
+            "what_could_disprove": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 600
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 800
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "conspiracy_size": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["estimate_label", "order_of_magnitude", "who_would_need_to_know", "notes", "source_ids"],
+          "properties": {
+            "estimate_label": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 160
+            },
+            "order_of_magnitude": {
+              "type": "string",
+              "enum": ["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus"]
+            },
+            "who_would_need_to_know": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 2 }
+            },
+            "notes": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 800
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "unproven_steps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["summary", "steps"],
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 600
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["step", "status", "note", "source_ids"],
+                "properties": {
+                  "step": { "type": "string", "minLength": 10, "maxLength": 300 },
+                  "status": { "type": "string", "enum": ["documented", "disputed", "unproven"] },
+                  "note": { "type": "string", "minLength": 10, "maxLength": 500 },
+                  "source_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "traits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contradictory",
+        "overriding_suspicion",
+        "nefarious_intent",
+        "something_must_be_wrong",
+        "persecuted_victim",
+        "immune_to_evidence",
+        "reinterpreting_randomness"
+      ],
+      "properties": {
+        "contradictory": { "$ref": "#/$defs/traitAssessment" },
+        "overriding_suspicion": { "$ref": "#/$defs/traitAssessment" },
+        "nefarious_intent": { "$ref": "#/$defs/traitAssessment" },
+        "something_must_be_wrong": { "$ref": "#/$defs/traitAssessment" },
+        "persecuted_victim": { "$ref": "#/$defs/traitAssessment" },
+        "immune_to_evidence": { "$ref": "#/$defs/traitAssessment" },
+        "reinterpreting_randomness": { "$ref": "#/$defs/traitAssessment" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "publisher", "year", "url", "type"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "title": { "type": "string", "minLength": 4, "maxLength": 240 },
+          "publisher": { "type": "string", "minLength": 2, "maxLength": 160 },
+          "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "government-report",
+              "court-record",
+              "archive",
+              "peer-reviewed",
+              "handbook",
+              "scientific-agency"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "traitAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "explanation"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["marked", "not_marked", "unclear"]
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 700
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "description": "Verbatim published quote demonstrating the trait where available."
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 700,
+          "description": "Cited passage, documented argument pattern, or empirical example grounding the assessment."
+        },
+        "source_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "if": {
+        "properties": { "status": { "const": "marked" } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["status", "explanation", "evidence", "source_ids"],
+        "properties": {
+          "source_ids": { "minItems": 1 }
+        }
+      }
+    }
+  }
+}

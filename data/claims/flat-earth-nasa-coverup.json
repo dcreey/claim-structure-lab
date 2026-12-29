@@ -1,0 +1,118 @@
+{
+  "id": "flat-earth-nasa-coverup",
+  "title": "Earth Is Flat and Space Agencies Cover It Up",
+  "timeframe": "1849–present (modern online revival 2015–present)",
+  "category": "unproven_or_untestable",
+  "core_claim": "The Earth is a flat plane rather than a roughly spherical planet, and NASA, foreign space agencies, governments, airlines, and scientists coordinate a massive global cover-up to fabricate spaceflight and spherical geodesy.",
+  "summary": "Revived in the mid-2010s largely through online video platforms, modern flat-Earth communities reject over two millennia of geometric, astronomical, maritime, and satellite evidence for a spherical Earth. Research interviewing attendees at flat-Earth conferences (such as Olshansky, Peaslee & Landrum, 2020) documents deep distrust of scientific institutions, heavy reliance on personal direct perception, and the assertion that space agencies fake all orbital imagery.",
+  "comparison_note": "Illustrates an extreme boundary case of conspiracy size and self-sealing reasoning: keeping a flat Earth secret would require centuries of coordinated deception across rival space agencies, GPS engineers, commercial pilots, ship navigators, and amateur astronomers worldwide.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from published communication research (Olshansky, Peaslee & Landrum 2020) and Lewandowsky & Cook (2020). Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "unfalsifiable",
+      "what_could_disprove": "Direct Earth photography from multiple independent nations' satellites, southern hemisphere star-rotation directions, lunar eclipse geometry, great-circle flight paths, and simple long-distance curvature measurements—all readily observable, yet rejected by flat-Earth proponents as faked or explained away.",
+      "evidence": "Published research on flat-Earth communities shows that institutional data (satellite imagery, geodesy) are dismissed as CGI fraud, while disconfirming observations are absorbed with ad-hoc optical or perspective claims.",
+      "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Hundreds of thousands to millions of scientists, pilots, surveyors, satellite engineers, and sailors globally",
+      "order_of_magnitude": "hundreds_of_thousands_plus",
+      "who_would_need_to_know": [
+        "Every national and private space agency worldwide (NASA, ESA, Roscosmos, CNSA, ISRO, JAXA, commercial launchers)",
+        "GPS, telecommunications, and weather-satellite engineers",
+        "Geodesists, cartographers, long-haul airline pilots, and naval navigators",
+        "Antarctic researchers and military personnel across dozens of countries"
+      ],
+      "notes": "Unlike a localized covert program, a spherical-Earth hoax would have to encompass independent professions, universities, amateur astronomers, and geopolitical rivals over centuries without a single credible defector or leaked blueprint.",
+      "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+    },
+    "unproven_steps": {
+      "summary": "Requires rejecting independent physical measurements across astronomy, geodesy, aviation, and orbital mechanics while positing a global, multi-century conspiracy with no surviving operational record.",
+      "steps": [
+        {
+          "step": "Every satellite photograph, spacewalk livestream, and planetary mission from the U.S., USSR/Russia, Europe, China, India, and Japan is fabricated.",
+          "status": "unproven",
+          "note": "No production records, whistles, or technical explanation account for independent global telemetry and amateur satellite tracking.",
+          "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+        },
+        {
+          "step": "Standard observations—such as ships disappearing bottom-first over the horizon, opposite celestial-pole rotation in the Southern Hemisphere, and 24-hour Antarctic summer sun—have a working flat-Earth geometric model.",
+          "status": "unproven",
+          "note": "No single flat-Earth map or optical model reproduces both northern and southern star trails, distances, and day-night terminators simultaneously.",
+          "source_ids": ["olshansky-2020-mac"]
+        },
+        {
+          "step": "Governments enforce a secret perimeter preventing independent explorers from reaching the supposed 'edge' of Antarctica.",
+          "status": "unproven",
+          "note": "Commercial tourism, scientific stations, and trans-Antarctic expeditions operate regularly under the public Antarctic Treaty.",
+          "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "marked",
+      "explanation": "Flat-Earth explanations routinely rely on incompatible models for different phenomena—for instance, using a localized spotlight Sun to explain day/night while failing to reconcile how that same geometry produces sunsets below the horizon or 24-hour Antarctic daylight.",
+      "evidence": "Research on flat-Earth argumentation documents incompatible ad-hoc explanations deployed to handle different everyday astronomical observations without a unified consistent geometry.",
+      "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+    },
+    "overriding_suspicion": {
+      "status": "marked",
+      "explanation": "Displays blanket distrust of NASA, universities, governments, and mainstream science—treating institutional consensus itself as evidence of deception.",
+      "evidence": "Olshansky, Peaslee & Landrum (2020) document that flat-Earth believers exhibit intense skepticism toward authoritative scientific and government institutions, rejecting NASA imagery on principle.",
+      "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+    },
+    "nefarious_intent": {
+      "status": "marked",
+      "explanation": "Assumes a vast hidden elite deceives humanity about the shape of the planet for sweeping sinister reasons—such as hiding creation, controlling human minds, or embezzling space budgets.",
+      "evidence": "Flat-Earth narratives interviewed in Olshansky et al. (2020) attribute profound malevolent intent to space agencies and global elites for concealing the alleged true shape of Earth.",
+      "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+    },
+    "something_must_be_wrong": {
+      "status": "marked",
+      "explanation": "When individual flat-Earth tests or map projections fail, proponents abandon that particular model while insisting the official spherical-Earth account must still be a lie.",
+      "evidence": "Conspiracy Theory Handbook (2020) identifies maintaining the overarching 'official account is false' conclusion even after specific sub-models fail as a central conspiratorial trait visible in flat-Earth debates.",
+      "source_ids": ["handbook-2020", "olshansky-2020-mac"]
+    },
+    "persecuted_victim": {
+      "status": "marked",
+      "explanation": "Proponents frequently portray themselves as ridiculed, censored truth-seekers persecuted by mainstream media, platforms, and scientific authorities.",
+      "evidence": "Olshansky, Peaslee & Landrum (2020) report that flat-Earth community members adopt an identity of embattled truth-tellers facing ridicule and suppression from mainstream institutions.",
+      "source_ids": ["olshansky-2020-mac", "handbook-2020"]
+    },
+    "immune_to_evidence": {
+      "status": "marked",
+      "explanation": "Orbital imagery, live Earth feeds from space stations, and geodesic measurements are dismissed as CGI or fish-eye lens tricks, turning every new piece of counter-evidence into further proof of the conspiracy.",
+      "quote": "Evidence against a conspiracy theory is often re-interpreted as evidence for it.",
+      "evidence": "Lewandowsky & Cook (2020) and Olshansky et al. (2020) document how counter-evidence from space agencies is automatically reframed as fabricated evidence inside the cover-up.",
+      "source_ids": ["handbook-2020", "olshansky-2020-mac"]
+    },
+    "reinterpreting_randomness": {
+      "status": "marked",
+      "explanation": "Routine camera artifacts, composite satellite image seams, cloud-pattern repetitions in weather composites, and atmospheric refraction are read as hidden clues proving NASA fakes Earth imagery.",
+      "evidence": "Flat-Earth videos analyzed in Olshansky et al. (2020) routinely interpret ordinary imaging and optical artifacts as intentional or accidental giveaways of a global hoax.",
+      "source_ids": ["olshansky-2020-mac"]
+    }
+  },
+  "sources": [
+    {
+      "id": "olshansky-2020-mac",
+      "title": "Flat-Smacked! Converting to Flat Eartherism",
+      "publisher": "Media and Communication (Olshansky, Peaslee & Landrum)",
+      "year": 2020,
+      "url": "https://doi.org/10.17645/mac.v8i2.2853",
+      "type": "peer-reviewed"
+    },
+    {
+      "id": "handbook-2020",
+      "title": "The Conspiracy Theory Handbook",
+      "publisher": "Center for Climate Change Communication, George Mason University (Lewandowsky & Cook)",
+      "year": 2020,
+      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
+      "type": "handbook"
+    }
+  ]
+}

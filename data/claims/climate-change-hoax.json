@@ -1,0 +1,133 @@
+{
+  "id": "climate-change-hoax",
+  "title": "Human-Caused Climate Change Is a Global Scientific Hoax",
+  "timeframe": "1990s–present",
+  "category": "unproven_or_untestable",
+  "core_claim": "Climate scientists across the world fabricated or systematically manipulated global temperature records and climate models as a coordinated hoax to secure research grants or enable global political control.",
+  "summary": "Separate from legitimate policy debates over energy or carbon pricing, the 'climate hoax' claim asserts that the physical evidence of human-driven warming itself is fraudulent. Independent surface, ocean, ice, and satellite datasets maintained by agencies in dozens of countries—synthesized in IPCC AR6—confirm human-caused warming. Peer-reviewed research by Lewandowsky, Cook & Lloyd (2018) specifically analyzed how climate-hoax arguments exhibit contradictory sub-claims, while Grimes (2016) modeled the sheer number of scientists who would have to sustain a global data-fabrication conspiracy.",
+  "comparison_note": "Pairs powerfully beside the proven Tobacco Industry Disinformation case: whereas a few dozen corporate executives left millions of discoverable memos manufacturing doubt, claiming climate science itself is a hoax requires ~405,000 independent researchers worldwide to secretly fake matching physical measurements across thermometers, oceans, glaciers, and satellites.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from Lewandowsky, Cook & Lloyd (2018), Grimes (2016), Lewandowsky & Cook (2020), and IPCC AR6. Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "unfalsifiable",
+      "what_could_disprove": "Independent temperature reconstructions by outside skeptics (such as Berkeley Earth), multiple competing national weather agencies, satellite measurements, ocean heat content, and glacier retreat records—all independently replicating the warming trend.",
+      "evidence": "Multiple independent international observing networks compiled in IPCC AR6 WG1 reproduce the same warming record, yet hoax claims remain unfalsifiable when each independent confirmation is folded into the alleged global conspiracy.",
+      "source_ids": ["ipcc-ar6-wg1", "lewandowsky-2018-synthese", "handbook-2020"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Roughly 405,000 climate researchers, meteorologists, and scientific staff across competing nations",
+      "order_of_magnitude": "hundreds_of_thousands_plus",
+      "who_would_need_to_know": [
+        "Tens of thousands of academic climate scientists, oceanographers, and glaciologists worldwide",
+        "National meteorological agencies across rival governments (U.S., UK, EU, Japan, China, Russia, Australia)",
+        "Satellite instrument engineers, tide-gauge operators, and university data archivists"
+      ],
+      "notes": "Grimes (2016) in PLOS ONE estimated that a climate-science hoax involving ~405,000 participants would have an expected time to failure (exposure) of roughly 3.7 years—even before accounting for physical observations like melting glaciers and earlier spring blooms.",
+      "source_ids": ["grimes-2016-plos", "ipcc-ar6-wg1"]
+    },
+    "unproven_steps": {
+      "summary": "Requires proving both global cross-agency data manipulation across competing nations and a hidden mechanism coordinating thousands of independent measurements (air, ocean, ice, satellites) to match.",
+      "steps": [
+        {
+          "step": "Independent global surface, ocean, and satellite temperature datasets were systematically altered in coordination to invent warming.",
+          "status": "unproven",
+          "note": "Independent reconstructions and raw-data audits across multiple national agencies reproduce the same warming trend summarized in IPCC AR6.",
+          "source_ids": ["ipcc-ar6-wg1"]
+        },
+        {
+          "step": "Physical indicators outside thermometer networks—such as glacier retreat, Arctic sea-ice loss, ocean heat uptake, and sea-level rise—were also faked or misreported worldwide.",
+          "status": "unproven",
+          "note": "IPCC AR6 WG1 documents converging evidence across atmosphere, ocean, cryosphere, and biosphere observations.",
+          "source_ids": ["ipcc-ar6-wg1"]
+        },
+        {
+          "step": "Roughly 400,000+ researchers across rival countries maintained total secrecy over decades without exposing an internal directive to fake data.",
+          "status": "unproven",
+          "note": "Grimes (2016) models the survival of a conspiracy of that scale as mathematically untenable over decades.",
+          "source_ids": ["grimes-2016-plos"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "marked",
+      "explanation": "Climate-hoax rhetoric frequently advances mutually incompatible arguments at the same time—for example, claiming global temperature data are faked so warming is not happening, while simultaneously arguing warming is real but caused by the Sun or is beneficial.",
+      "evidence": "Lewandowsky, Cook & Lloyd (2018) in Synthese documented mutually contradictory claims (e.g., 'CO2 cannot cause warming' alongside 'warming is happening and is good') coexisting in climate-science rejection.",
+      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+    },
+    "overriding_suspicion": {
+      "status": "marked",
+      "explanation": "Treats every major scientific academy, national weather service, and IPCC assessment as corrupt by default, dismissing peer-reviewed measurements solely because they come from mainstream science.",
+      "evidence": "Lewandowsky, Cook & Lloyd (2018) and The Conspiracy Theory Handbook (2020) document blanket institutional distrust as a primary driver of climate-hoax framing.",
+      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+    },
+    "nefarious_intent": {
+      "status": "marked",
+      "explanation": "Attributes climate research findings across tens of thousands of scientists to coordinated corruption, grant-fraud, or a plot for global authoritarian control.",
+      "evidence": "Climate-hoax narratives documented in Lewandowsky & Cook (2020) assume widespread intentional fraud across the entire scientific community rather than ordinary scientific work.",
+      "source_ids": ["handbook-2020", "grimes-2016-plos"]
+    },
+    "something_must_be_wrong": {
+      "status": "marked",
+      "explanation": "Even when specific controversies (such as stolen 2009 Climatic Research Unit emails) are investigated by multiple independent inquiries and cleared of fraud, the overarching belief that climate science must be fraudulent persists.",
+      "evidence": "Lewandowsky, Cook & Lloyd (2018) show that refuting individual contrarian objections leaves the overarching rejection of mainstream climate science unchanged.",
+      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+    },
+    "persecuted_victim": {
+      "status": "marked",
+      "explanation": "Proponents frequently cast themselves as brave 'Galileo'-style dissenters silenced by an oppressive scientific establishment, treating peer-review rejection as proof of suppression.",
+      "quote": "Conspiracy theorists perceive and present themselves as the victim of organized persecution.",
+      "evidence": "Lewandowsky & Cook (2020) highlight self-portrayal as persecuted truth-tellers as a recurring rhetorical pattern in science-denial conspiracy theories.",
+      "source_ids": ["handbook-2020", "lewandowsky-2018-synthese"]
+    },
+    "immune_to_evidence": {
+      "status": "marked",
+      "explanation": "Multiple independent reviews clearing scientists of misconduct and independent temperature datasets confirming warming are re-interpreted as proof that the reviewers and agencies are in on the cover-up.",
+      "evidence": "Lewandowsky, Cook & Lloyd (2018) analyze how self-sealing conspiratorial reasoning absorbs disconfirming audits and independent datasets as further evidence of collusion.",
+      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+    },
+    "reinterpreting_randomness": {
+      "status": "marked",
+      "explanation": "Routine technical adjustments to weather-station instruments, short-term cold snaps, or ordinary email jargon ('trick' meaning a mathematical technique) are read as smoking-gun proof of deliberate fraud.",
+      "evidence": "Lewandowsky, Cook & Lloyd (2018) note how routine scientific practices and normal climate variability are re-interpreted as intentional deception.",
+      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+    }
+  },
+  "sources": [
+    {
+      "id": "lewandowsky-2018-synthese",
+      "title": "The 'Alice in Wonderland' mechanics of the rejection of (climate) science: simulating coherence by conspiracism",
+      "publisher": "Synthese (Lewandowsky, Cook & Lloyd)",
+      "year": 2018,
+      "url": "https://doi.org/10.1007/s11229-016-1198-6",
+      "type": "peer-reviewed"
+    },
+    {
+      "id": "grimes-2016-plos",
+      "title": "On the Viability of Conspiratorial Beliefs",
+      "publisher": "PLOS ONE (David Robert Grimes)",
+      "year": 2016,
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147905",
+      "type": "peer-reviewed"
+    },
+    {
+      "id": "handbook-2020",
+      "title": "The Conspiracy Theory Handbook",
+      "publisher": "Center for Climate Change Communication, George Mason University (Lewandowsky & Cook)",
+      "year": 2020,
+      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
+      "type": "handbook"
+    },
+    {
+      "id": "ipcc-ar6-wg1",
+      "title": "Climate Change 2021: The Physical Science Basis (AR6 Working Group I)",
+      "publisher": "Intergovernmental Panel on Climate Change (IPCC)",
+      "year": 2021,
+      "url": "https://www.ipcc.ch/report/ar6/wg1/",
+      "type": "scientific-agency"
+    }
+  ]
+}

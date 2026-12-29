@@ -1,0 +1,125 @@
+{
+  "id": "5g-causes-covid-19",
+  "title": "5G Wireless Networks Cause or Spread COVID-19",
+  "timeframe": "2020–present",
+  "category": "unproven_or_untestable",
+  "core_claim": "The COVID-19 pandemic was caused or intentionally spread by fifth-generation (5G) cellular radio networks rather than—or in secret coordination with—the SARS-CoV-2 coronavirus.",
+  "summary": "Emerging rapidly on social media in early 2020 and triggering vandalism against cell towers in several countries, the 5G–COVID-19 theory linked the rollout of 5G telecom infrastructure to the outbreak of COVID-19. As the World Health Organization documented, viruses cannot travel on radio waves or mobile networks, and COVID-19 spread heavily in many countries that had no 5G networks at all. Peer-reviewed analysis of social media discourse (Ahmed et al., 2020) and Lewandowsky & Cook (2020) document how the claim relied on co-occurrence timing and contradictory variants.",
+  "comparison_note": "Directly illustrates the 'Contradictory' and 'Re-interpreting randomness' traits from The Conspiracy Theory Handbook: proponents circulated mutually exclusive versions (no virus vs. 5G-activated virus) triggered by the timing coincidence of Wuhan's 5G rollout and the early outbreak.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from WHO public-health documentation, Ahmed et al. (2020) in JMIR, and Lewandowsky & Cook (2020). Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "partly_falsifiable",
+      "what_could_disprove": "Severe COVID-19 outbreaks occurring in countries and regions with zero 5G cell towers, plus laboratory isolation and genomic sequencing of SARS-CoV-2 from patients.",
+      "evidence": "The World Health Organization noted directly that 'COVID-19 is spreading in many countries that do not have 5G mobile networks,' and virology labs worldwide sequenced SARS-CoV-2; despite this clean disproof, proponents shifted to secondary claims about immune suppression or hidden infrastructure.",
+      "source_ids": ["who-mythbusters", "ahmed-2020-jmir"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Tens to hundreds of thousands of telecom engineers, doctors, virologists, and regulators globally",
+      "order_of_magnitude": "hundreds_of_thousands_plus",
+      "who_would_need_to_know": [
+        "Telecom equipment manufacturers, RF engineers, and wireless carriers worldwide",
+        "Virologists and hospital laboratories globally sequencing SARS-CoV-2",
+        "Public health agencies and independent physicians across nearly every nation"
+      ],
+      "notes": "Non-ionizing RF power levels are measured independently by thousands of engineers and regulators worldwide, and SARS-CoV-2 was isolated and sequenced across competing countries; concealing a 5G cause would require global cross-industry silence.",
+      "source_ids": ["who-mythbusters", "ahmed-2020-jmir"]
+    },
+    "unproven_steps": {
+      "summary": "Combines an unproven physical mechanism (non-ionizing radio waves causing viral respiratory illness) with an unverified global cover-up spanning telecoms and medicine.",
+      "steps": [
+        {
+          "step": "Non-ionizing 5G radio frequencies can generate, transmit, or trigger COVID-19 symptoms.",
+          "status": "unproven",
+          "note": "WHO states that viruses cannot travel on radio waves or mobile networks and COVID-19 spreads via respiratory droplets.",
+          "source_ids": ["who-mythbusters"]
+        },
+        {
+          "step": "Geographic overlap between early 5G test cities (such as Wuhan) and COVID-19 cases reflects causation rather than both occurring in major dense cities.",
+          "status": "unproven",
+          "note": "Major outbreaks also occurred rapidly in countries without 5G infrastructure, such as Iran in early 2020.",
+          "source_ids": ["who-mythbusters", "ahmed-2020-jmir"]
+        },
+        {
+          "step": "Telecom companies, governments, and hospitals worldwide coordinated to blame a coronavirus to hide 5G harm.",
+          "status": "unproven",
+          "note": "No documentary evidence supports coordination between wireless carriers and global virology laboratories.",
+          "source_ids": ["ahmed-2020-jmir", "handbook-2020"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "marked",
+      "explanation": "Proponents circulated mutually incompatible versions of the claim simultaneously—one asserting the SARS-CoV-2 virus does not exist and symptoms are pure 5G radiation poisoning, and another asserting 5G weakens immune systems or activates an engineered virus.",
+      "evidence": "Ahmed et al. (2020) and Lewandowsky & Cook (2020) document mutually contradictory versions of COVID-19 conspiracy narratives coexisting in the same networks.",
+      "source_ids": ["ahmed-2020-jmir", "handbook-2020"]
+    },
+    "overriding_suspicion": {
+      "status": "marked",
+      "explanation": "Public-health explanations from the WHO, national health ministries, and independent virologists are rejected out of hand as coordinated propaganda.",
+      "evidence": "Ahmed et al. (2020) found Twitter communities spreading the 5G–COVID-19 narrative systematically distrusted public health authorities and mainstream news.",
+      "source_ids": ["ahmed-2020-jmir", "who-mythbusters"]
+    },
+    "nefarious_intent": {
+      "status": "marked",
+      "explanation": "Frames ordinary commercial cellular-network upgrades as a deliberate weapon or mass-harm plot by powerful elites.",
+      "evidence": "Social network analysis in Ahmed et al. (2020) shows posts routinely linked 5G towers to deliberate sinister agendas rather than ordinary telecommunications deployment.",
+      "source_ids": ["ahmed-2020-jmir", "handbook-2020"]
+    },
+    "something_must_be_wrong": {
+      "status": "marked",
+      "explanation": "When outbreaks in non-5G countries undercut the direct-causation claim, advocates pivoted to claims about 4G, satellites, or weakened immunity rather than dropping the link.",
+      "evidence": "Matches Lewandowsky & Cook (2020): abandoning a refuted mechanism while clinging to the overarching claim that official health explanations must be hiding something.",
+      "source_ids": ["handbook-2020", "who-mythbusters"]
+    },
+    "persecuted_victim": {
+      "status": "marked",
+      "explanation": "Platform fact-checks and removal of posts encouraging cell-tower arson were cited by proponents as proof that authorities were trying to silence the truth about 5G.",
+      "evidence": "Ahmed et al. (2020) note how debunking and content moderation were framed inside the 5G conspiracy network as censorship confirming the cover-up.",
+      "source_ids": ["ahmed-2020-jmir", "handbook-2020"]
+    },
+    "immune_to_evidence": {
+      "status": "marked",
+      "explanation": "Direct geographic counter-evidence (widespread COVID-19 in nations with zero 5G coverage) did not lead proponents to abandon the claim; counter-evidence was ignored or folded into broader cover-up claims.",
+      "quote": "Viruses cannot travel on radio waves/mobile networks. COVID-19 is spreading in many countries that do not have 5G mobile networks.",
+      "evidence": "Despite the WHO's clear, verifiable observation that COVID-19 spread heavily in countries without 5G, the claim persisted online as documented by Ahmed et al. (2020).",
+      "source_ids": ["who-mythbusters", "ahmed-2020-jmir"]
+    },
+    "reinterpreting_randomness": {
+      "status": "marked",
+      "explanation": "Treated the coincidental timing of commercial 5G rollout in large cities (including Wuhan) and the emergence of SARS-CoV-2 as deliberate cause and effect.",
+      "evidence": "Ahmed et al. (2020) document that maps comparing population-dense 5G rollout areas with COVID-19 case clusters were widely shared as supposed proof of causation.",
+      "source_ids": ["ahmed-2020-jmir", "handbook-2020"]
+    }
+  },
+  "sources": [
+    {
+      "id": "who-mythbusters",
+      "title": "Coronavirus disease (COVID-19) advice for the public: Mythbusters (5G mobile networks DO NOT spread COVID-19)",
+      "publisher": "World Health Organization (WHO)",
+      "year": 2020,
+      "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public/myth-busters",
+      "type": "scientific-agency"
+    },
+    {
+      "id": "ahmed-2020-jmir",
+      "title": "COVID-19 and the 5G Conspiracy Theory: Social Network Analysis of Twitter Data",
+      "publisher": "Journal of Medical Internet Research (Ahmed, Vidal-Alaball, Downing & López Seguí)",
+      "year": 2020,
+      "url": "https://www.jmir.org/2020/5/e19458",
+      "type": "peer-reviewed"
+    },
+    {
+      "id": "handbook-2020",
+      "title": "The Conspiracy Theory Handbook",
+      "publisher": "Center for Climate Change Communication, George Mason University (Lewandowsky & Cook)",
+      "year": 2020,
+      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
+      "type": "handbook"
+    }
+  ]
+}

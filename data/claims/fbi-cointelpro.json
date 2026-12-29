@@ -1,0 +1,109 @@
+{
+  "id": "fbi-cointelpro",
+  "title": "FBI COINTELPRO Domestic Surveillance and Disruption",
+  "timeframe": "1956–1971",
+  "category": "proven_conspiracy",
+  "core_claim": "Between 1956 and 1971, the FBI conducted secret domestic counterintelligence programs (COINTELPRO) to surveil, infiltrate, discredit, and disrupt U.S. political organizations, including civil rights and anti-war groups.",
+  "summary": "Under Director J. Edgar Hoover, the FBI operated covert domestic programs targeting the Communist Party USA, civil rights organizations, Black nationalist groups, the New Left, and white hate groups. The existence of COINTELPRO first became public in 1971 after activists broke into an FBI resident agency in Media, Pennsylvania and mailed stolen internal documents to journalists; subsequent FOIA releases and Book III of the 1976 Church Committee Final Report documented more than 2,000 approved operations.",
+  "comparison_note": "Demonstrates how real covert programs collapse under physical documentation: once stolen internal directives named 'COINTELPRO,' journalists and Senate investigators could verify exact dates, offices, and authorizations directly in FBI records.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from the FBI Vault FOIA archive and Church Committee documentation. Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "falsifiable",
+      "what_could_disprove": "FBI headquarters and field-office records showing no covert disruption authorizations existed beyond standard criminal investigations, or showing the Media, Pennsylvania documents were forgeries.",
+      "evidence": "The FBI itself authenticated the program's existence in FOIA releases now hosted in the FBI Vault, and the Senate's Church Committee audited thousands of internal directives and field reports.",
+      "source_ids": ["fbi-vault-cointelpro", "church-committee-overview"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Hundreds of FBI headquarters supervisors, field agents, and informants",
+      "order_of_magnitude": "hundreds",
+      "who_would_need_to_know": [
+        "FBI Director J. Edgar Hoover and headquarters Domestic Intelligence Division officials",
+        "Special Agents in Charge and selected field agents across participating FBI offices",
+        "Paid informants and cooperating local police units (with partial knowledge)"
+      ],
+      "notes": "Operations were written down in formal memoranda requiring headquarters approval—creating an extensive paper trail that proved vulnerable to a single small field-office breach in Media, Pennsylvania and later FOIA litigation.",
+      "source_ids": ["fbi-vault-cointelpro", "church-committee-overview"]
+    },
+    "unproven_steps": {
+      "summary": "The existence, targets, and disruptive tactics of COINTELPRO are established by declassified FBI memos and Senate findings.",
+      "steps": [
+        {
+          "step": "The FBI operated five formal domestic COINTELPRO programs between 1956 and 1971.",
+          "status": "documented",
+          "note": "Cataloged directly in the FBI Vault's declassified COINTELPRO files.",
+          "source_ids": ["fbi-vault-cointelpro"]
+        },
+        {
+          "step": "Operations went beyond intelligence gathering to active disruption, anonymous letters, and efforts to sow distrust within targeted organizations.",
+          "status": "documented",
+          "note": "Established by Church Committee Book III and declassified FBI headquarters directives.",
+          "source_ids": ["fbi-vault-cointelpro", "church-committee-overview"]
+        },
+        {
+          "step": "The programs were formally ended in April 1971 shortly after the Media, Pennsylvania files became public.",
+          "status": "documented",
+          "note": "Recorded in FBI directives and Church Committee timelines.",
+          "source_ids": ["fbi-vault-cointelpro", "church-committee-overview"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "not_marked",
+      "explanation": "The documented account of COINTELPRO's origins, five target groups, and 1971 termination is consistent across leaked memos, FOIA archives, and Senate reports.",
+      "source_ids": ["fbi-vault-cointelpro"]
+    },
+    "overriding_suspicion": {
+      "status": "not_marked",
+      "explanation": "Journalists and investigators verified the stolen Media, Pennsylvania memos through FOIA lawsuits and bipartisan Senate hearings rather than dismissing all institutional processes.",
+      "source_ids": ["church-committee-overview", "fbi-vault-cointelpro"]
+    },
+    "nefarious_intent": {
+      "status": "not_marked",
+      "explanation": "FBI directives explicitly stated their institutional goals—neutralizing groups Hoover deemed subversive—rather than requiring observers to invent hidden motives.",
+      "source_ids": ["fbi-vault-cointelpro"]
+    },
+    "something_must_be_wrong": {
+      "status": "not_marked",
+      "explanation": "The findings stayed tied to specific authorized operations documented in memos rather than claiming an unbounded, shifting plot.",
+      "source_ids": ["fbi-vault-cointelpro", "church-committee-overview"]
+    },
+    "persecuted_victim": {
+      "status": "not_marked",
+      "explanation": "While targeted political groups suffered documented covert harassment, the historical proof of COINTELPRO came from authentic FBI records rather than rhetorical victimhood.",
+      "source_ids": ["fbi-vault-cointelpro"]
+    },
+    "immune_to_evidence": {
+      "status": "not_marked",
+      "explanation": "Claims about specific COINTELPRO operations were checked against FBI serial numbers, dates, and FOIA releases, and corrected whenever documents showed narrower scope.",
+      "source_ids": ["fbi-vault-cointelpro"]
+    },
+    "reinterpreting_randomness": {
+      "status": "not_marked",
+      "explanation": "Proof came from explicit internal correspondence and approved action proposals, not from reading meaning into random events.",
+      "source_ids": ["fbi-vault-cointelpro"]
+    }
+  },
+  "sources": [
+    {
+      "id": "fbi-vault-cointelpro",
+      "title": "FBI Records: The Vault — COINTELPRO",
+      "publisher": "Federal Bureau of Investigation",
+      "year": 2011,
+      "url": "https://vault.fbi.gov/cointelpro",
+      "type": "archive"
+    },
+    {
+      "id": "church-committee-overview",
+      "title": "Senate Select Committee on Intelligence — Historical Commissions (Church Committee Final Report, Book III)",
+      "publisher": "United States Senate",
+      "year": 1976,
+      "url": "https://www.senate.gov/committees/select-committee-on-intelligence/historical-commissions.htm",
+      "type": "government-report"
+    }
+  ]
+}

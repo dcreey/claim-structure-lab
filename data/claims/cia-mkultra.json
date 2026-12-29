@@ -1,0 +1,125 @@
+{
+  "id": "cia-mkultra",
+  "title": "CIA Project MKUltra Behavioral Modification Program",
+  "timeframe": "1953–1973",
+  "category": "proven_conspiracy",
+  "core_claim": "The CIA secretly ran a covert program (Project MKUltra) funding research in mind control and interrogation—including administering LSD and other drugs to unwitting subjects—and destroyed most of the program's files in 1973.",
+  "summary": "Authorized in 1953 by CIA Director Allen Dulles, Project MKUltra encompassed roughly 149 subprojects across universities, hospitals, prisons, and covert safe houses testing drugs, hypnosis, and behavioral techniques. Although CIA Director Richard Helms ordered most MKUltra records destroyed in 1973, the 1975–1976 Church Committee investigation and a 1977 FOIA discovery of roughly 20,000 surviving financial and administrative documents led to joint Senate hearings confirming the program.",
+  "comparison_note": "An especially tough stress test for claim structure: CIA officials actually destroyed the main archive in 1973. Yet unlike unfalsifiable theories, surviving budget vouchers, institutional contracts, and sworn testimony still established concrete, falsifiable facts.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from published Church Committee, 1977 Senate hearing, and CIA FOIA Reading Room records. Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "falsifiable",
+      "what_could_disprove": "Sworn CIA accounting records, inspector general reports, and researcher testimony showing no covert drug-testing subprojects existed or that all human subjects gave documented informed consent.",
+      "evidence": "Even after the 1973 destruction of primary program files, surviving financial records in CIA archives, Inspector General memoranda, and sworn testimony by CIA officials before the 1977 Senate joint hearing directly established what happened—and also showed where evidence genuinely ran out.",
+      "source_ids": ["church-committee-overview", "cia-foia-reading-room", "govinfo-portal"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Low hundreds of CIA officers, front-foundation conduits, and contracted researchers",
+      "order_of_magnitude": "hundreds",
+      "who_would_need_to_know": [
+        "CIA Technical Services Staff and senior agency leadership",
+        "Cutout funding foundations and administrative officers",
+        "Selected university, hospital, and prison researchers (many kept compartmentalized)"
+      ],
+      "notes": "Compartmentalization kept many contracted researchers unaware of CIA sponsorship, limiting the circle who knew the full scope—yet internal Inspector General audits, budget files, and post-Watergate Congressional oversight still brought the program into the public record.",
+      "source_ids": ["church-committee-overview", "cia-foia-reading-room"]
+    },
+    "unproven_steps": {
+      "summary": "Core funding, unwitting LSD testing, and the 1973 file destruction are documented in sworn Senate testimony and surviving FOIA records; some later popular claims about far-reaching mind-control capabilities remain unproven or contradicted by the CIA's own conclusion that the methods failed.",
+      "steps": [
+        {
+          "step": "The CIA authorized and funded Project MKUltra across dozens of covert subprojects beginning in 1953.",
+          "status": "documented",
+          "note": "Confirmed by CIA Director Stansfield Turner in the 1977 joint Senate hearing and surviving financial vouchers.",
+          "source_ids": ["cia-foia-reading-room", "govinfo-portal"]
+        },
+        {
+          "step": "Some subprojects administered LSD and other substances to unwitting American and Canadian subjects.",
+          "status": "documented",
+          "note": "Documented in Church Committee Book I (1976) and the 1977 joint Senate hearing.",
+          "source_ids": ["church-committee-overview", "church-book-1-archive"]
+        },
+        {
+          "step": "CIA Director Richard Helms ordered most MKUltra program files destroyed in 1973.",
+          "status": "documented",
+          "note": "Established by sworn testimony and CIA records during the 1977 Senate inquiry, leaving surviving financial files as the main documentary record.",
+          "source_ids": ["cia-foia-reading-room", "govinfo-portal"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "not_marked",
+      "explanation": "The documented Congressional and archival account is internally consistent and clearly separates proven subprojects from areas where destroyed records leave gaps.",
+      "source_ids": ["church-book-1-archive", "cia-foia-reading-room"]
+    },
+    "overriding_suspicion": {
+      "status": "not_marked",
+      "explanation": "Congressional investigators scrutinized CIA secrecy closely while still relying on sworn hearings, agency Inspector General memos, and FOIA document reviews.",
+      "source_ids": ["church-committee-overview", "cia-foia-reading-room"]
+    },
+    "nefarious_intent": {
+      "status": "not_marked",
+      "explanation": "Declassified memos document a specific Cold War intelligence motive—fear that Soviet and Chinese services had developed 'brainwashing' techniques—rather than assumed comic-book evil, even though the program violated human rights.",
+      "source_ids": ["church-book-1-archive"]
+    },
+    "something_must_be_wrong": {
+      "status": "not_marked",
+      "explanation": "The official historical findings stick closely to surviving records and sworn admissions rather than inventing new sub-claims whenever one fails.",
+      "source_ids": ["church-book-1-archive", "cia-foia-reading-room"]
+    },
+    "persecuted_victim": {
+      "status": "not_marked",
+      "explanation": "Investigators presented declassified records and testimony without framing skepticism of undocumented claims as persecution.",
+      "source_ids": ["church-committee-overview"]
+    },
+    "immune_to_evidence": {
+      "status": "not_marked",
+      "explanation": "When the 1977 hearings showed that many MKUltra subprojects failed to produce reliable mind control, the historical record reflected those limits rather than treating failure as proof of deeper success.",
+      "source_ids": ["church-book-1-archive", "cia-foia-reading-room"]
+    },
+    "reinterpreting_randomness": {
+      "status": "not_marked",
+      "explanation": "The confirmed account rests on numbered project vouchers, memoranda, and named witnesses rather than coincidental patterns.",
+      "source_ids": ["cia-foia-reading-room", "govinfo-portal"]
+    }
+  },
+  "sources": [
+    {
+      "id": "church-committee-overview",
+      "title": "Senate Select Committee on Intelligence — Historical Commissions (Church Committee)",
+      "publisher": "United States Senate",
+      "year": 1976,
+      "url": "https://www.senate.gov/committees/select-committee-on-intelligence/historical-commissions.htm",
+      "type": "government-report"
+    },
+    {
+      "id": "church-book-1-archive",
+      "title": "Final Report of the Select Committee to Study Governmental Operations with Respect to Intelligence Activities (Book I)",
+      "publisher": "U.S. Senate / Internet Archive",
+      "year": 1976,
+      "url": "https://archive.org/details/finalreportofsel01unit",
+      "type": "archive"
+    },
+    {
+      "id": "cia-foia-reading-room",
+      "title": "CIA FOIA Electronic Reading Room — Project MKUltra Collection",
+      "publisher": "Central Intelligence Agency",
+      "year": 1977,
+      "url": "https://www.cia.gov/readingroom/",
+      "type": "archive"
+    },
+    {
+      "id": "govinfo-portal",
+      "title": "Project MKULTRA, the CIA's Program of Research in Behavioral Modification (1977 Joint Hearing, CHRG-95shrg96408)",
+      "publisher": "U.S. Government Publishing Office (GovInfo)",
+      "year": 1977,
+      "url": "https://www.govinfo.gov/",
+      "type": "government-report"
+    }
+  ]
+}

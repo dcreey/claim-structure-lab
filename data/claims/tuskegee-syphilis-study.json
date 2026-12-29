@@ -1,0 +1,109 @@
+{
+  "id": "tuskegee-syphilis-study",
+  "title": "U.S. Public Health Service Syphilis Study at Tuskegee",
+  "timeframe": "1932–1972",
+  "category": "proven_conspiracy",
+  "core_claim": "U.S. Public Health Service officials enrolled 600 Black men in Macon County, Alabama without informed consent, told them they were being treated for 'bad blood,' and deliberately withheld penicillin for decades after it became the standard cure for syphilis.",
+  "summary": "From 1932 to 1972, the U.S. Public Health Service ran an observational study of untreated syphilis in 399 Black men with latent syphilis and 201 controls without informing them of their diagnosis or offering effective treatment even after penicillin became widely available in the 1940s. Remarkably, researchers published more than a dozen papers on the study in open medical journals before PHS investigator Peter Buxtun's internal objections and reporter Jean Heller's July 1972 Associated Press story forced a federal review panel to halt the study.",
+  "comparison_note": "Shows how a real institutional abuse operates in practice: deception targeted a vulnerable population directly, yet paper trails existed in open medical journals and agency memos, and a single insider whistleblower triggered public exposure and federal reform.",
+  "review_status": "ai-drafted",
+  "review_notes": "Drafted by AI from published CDC historical documentation and the Conspiracy Theory Handbook's discussion of real conspiracies. Not yet checked by a human reviewer or tested across independent human raters.",
+  "last_checked": "2026-12-29",
+  "structure": {
+    "falsifiability": {
+      "level": "falsifiable",
+      "what_could_disprove": "Signed informed-consent forms from study participants, clinical logs showing penicillin was offered once available, or medical records showing subjects were told they had untreated syphilis.",
+      "evidence": "Federal archives, participant records, and the 1972 Ad Hoc Advisory Panel review directly checked what subjects were told and whether penicillin was provided, establishing the deception through documentary records.",
+      "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+    },
+    "conspiracy_size": {
+      "estimate_label": "Dozens to low hundreds of USPHS staff, cooperating clinicians, and local officials over 40 years",
+      "order_of_magnitude": "hundreds",
+      "who_would_need_to_know": [
+        "U.S. Public Health Service Venereal Disease Division leadership",
+        "Study physicians, field nurses, and cooperating Macon County medical personnel",
+        "Local draft board officials asked to exclude participants from military syphilis treatment"
+      ],
+      "notes": "Crucially, the study was not hidden from the wider medical profession—findings were published openly in peer-reviewed medical journals between 1936 and 1973. The deception was directed at the enrolled men and the general public, and ended once an internal PHS employee (Peter Buxtun) went to the press.",
+      "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+    },
+    "unproven_steps": {
+      "summary": "Every element of the claim is corroborated by federal records, the 1973 Ad Hoc Advisory Panel report, the 1974 legal settlement, and the 1997 Presidential Apology.",
+      "steps": [
+        {
+          "step": "The USPHS enrolled 600 Black men in 1932 without informed consent under the label of treating 'bad blood.'",
+          "status": "documented",
+          "note": "Documented in USPHS records and CDC's official historical archive.",
+          "source_ids": ["cdc-tuskegee-portal"]
+        },
+        {
+          "step": "After penicillin became the standard treatment for syphilis in the 1940s, researchers withheld it and worked to prevent participants from receiving treatment elsewhere.",
+          "status": "documented",
+          "note": "Confirmed by the 1972–1973 federal Ad Hoc Advisory Panel, which ruled the study 'ethically unjustified.'",
+          "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+        },
+        {
+          "step": "Public disclosure led to termination of the study, a $10 million settlement, the National Research Act of 1974, and a formal 1997 Presidential Apology.",
+          "status": "documented",
+          "note": "Officially recorded by the CDC and U.S. government archives.",
+          "source_ids": ["cdc-tuskegee-portal"]
+        }
+      ]
+    }
+  },
+  "traits": {
+    "contradictory": {
+      "status": "not_marked",
+      "explanation": "Whistleblower Peter Buxtun's internal complaints, Jean Heller's reporting, and the federal review panel presented one consistent factual account backed by clinic records.",
+      "source_ids": ["cdc-tuskegee-portal"]
+    },
+    "overriding_suspicion": {
+      "status": "not_marked",
+      "explanation": "Exposure relied on specific USPHS protocols, published journal papers, and formal review hearings rather than blanket rejection of all medical or government evidence.",
+      "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+    },
+    "nefarious_intent": {
+      "status": "not_marked",
+      "explanation": "While the study was gravely unethical and racist, the documented motive in agency archives was observing the natural progression of untreated syphilis to autopsy rather than an unstated cartoonish plot.",
+      "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+    },
+    "something_must_be_wrong": {
+      "status": "not_marked",
+      "explanation": "Critics focused on concrete, verifiable facts—lack of consent and withheld penicillin—not a shifting set of excuses.",
+      "source_ids": ["cdc-tuskegee-portal"]
+    },
+    "persecuted_victim": {
+      "status": "not_marked",
+      "explanation": "The historical exposure rested on documented harm to enrolled men and internal memos, not on treating scientific critique of the exposure as proof.",
+      "source_ids": ["cdc-tuskegee-portal"]
+    },
+    "immune_to_evidence": {
+      "status": "not_marked",
+      "explanation": "The charge could have been refuted immediately by informed-consent documentation or penicillin treatment logs; instead, the records confirmed it.",
+      "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+    },
+    "reinterpreting_randomness": {
+      "status": "not_marked",
+      "explanation": "The case relied on explicit study protocols, correspondence with local draft boards, and published clinical reports rather than coincidences.",
+      "source_ids": ["cdc-tuskegee-portal", "cdc-stacks"]
+    }
+  },
+  "sources": [
+    {
+      "id": "cdc-tuskegee-portal",
+      "title": "The U.S. Public Health Service Untreated Syphilis Study at Tuskegee",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2024,
+      "url": "https://www.cdc.gov/tuskegee/",
+      "type": "government-report"
+    },
+    {
+      "id": "cdc-stacks",
+      "title": "CDC Stacks — Public Health Archives and Tuskegee Historical Collection",
+      "publisher": "Centers for Disease Control and Prevention (CDC)",
+      "year": 2024,
+      "url": "https://stacks.cdc.gov/",
+      "type": "archive"
+    }
+  ]
+}
