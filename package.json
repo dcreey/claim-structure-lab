@@ -1,0 +1,17 @@
+{
+  "name": "claim-structure-lab",
+  "private": true,
+  "description": "See how a claim is argued—comparing proven historical conspiracies beside unproven and untestable theories using the seven CONSPIR traits and structural properties, with no total score and no true/false verdict.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node test/smoke.e2e.mjs",
+    "check": "for f in site/*.js tools/*.mjs test/*.mjs; do node --check \"$f\" || exit 1; done",
+    "validate": "node tools/validate-claims.mjs",
+    "build": "sh build.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

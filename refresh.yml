@@ -1,0 +1,27 @@
+# Manual refreshes for Claim Structure Lab (lab rule 35). Read weekly by tools/refreshes.mjs in useful-ai-lab.
+
+- id: inter-rater-pilot-study
+  what: "Run independent human multi-rater coding on the initial 10 claims and measure agreement with tools/check-agreement.mjs"
+  why_manual: "Different people must independently code the claims blind using docs/RUBRIC.md and docs/INTER-RATER.md; AI cannot substitute for human inter-rater reliability"
+  schedule: { once: "2027-02-01" }
+  lead_days: 14
+  who: owner+agent
+  agent_prompt: "In ~/dev/claim-structure-lab, run node tools/check-agreement.mjs on the completed human rater JSON files, summarize per-trait agreement and kappa, update review_status on claims that passed human checking, run npm test && sh build.sh, and commit. Don't push."
+  steps:
+    - "Have 2+ people independently code the 10 claims using docs/RUBRIC.md and docs/INTER-RATER.md"
+    - "Run node tools/check-agreement.mjs rater-a.json rater-b.json"
+    - "Revise rubric definitions where kappa is low and update review_status only after human checking"
+  done_when: { issue: closed }
+  est_time: 3h
+  est_cost: $0
+
+- id: claim-sources-annual-review
+  what: "Re-verify primary source URLs, quotes, and review_status dates across data/claims/*.json"
+  why_manual: "Government archives and academic journal links occasionally move or require checking in a browser, and historical/research summaries should be spot-checked against sources"
+  schedule: { yearly: "06-15" }
+  lead_days: 14
+  who: agent
+  agent_prompt: "In ~/dev/claim-structure-lab, verify every source URL and quote in data/claims/*.json, update last_checked dates for verified entries (without changing review_status to human-checked unless a human checked them), run npm run validate && npm test && sh build.sh, and commit. Don't push."
+  done_when: { path: data/claims }
+  est_time: 1h
+  est_cost: $0

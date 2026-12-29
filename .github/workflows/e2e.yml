@@ -1,0 +1,41 @@
+name: 'End-to-end tests'
+
+# Full end-to-end workflow checks and phone-width checks across every page in sitemap.xml (lab rule 26).
+# Runs every night and on demand; ordinary pushes never wait for it.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: 'read'
+
+concurrency:
+  group: 'e2e-${{ github.ref }}'
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: 'End-to-end tests'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 15
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 'Build site'
+        run: 'sh build.sh'
+      - name: 'Run full browser workflows'
+        run: 'npm run smoke'
+
+  phone-all:
+    permissions:
+      contents: 'read'
+    uses: 'dcreey/useful-ai-lab/.github/workflows/lab-site-checks.yml@7d1fd44073e969cd131110309c99fb083c4270c6' # v1.1.0
+    with:
+      build: 'sh build.sh'
+      folder: 'dist'

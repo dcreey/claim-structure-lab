@@ -1,0 +1,12 @@
+# Dependabot opens a pull request when a GitHub Action has a new version (or a security fix), once a week,
+# grouped into one pull request. Actions stay pinned by commit SHA; Dependabot updates the SHA and version comment.
+# This repository has no runtime npm dependencies.
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      actions:
+        patterns: ['*']
