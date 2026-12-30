@@ -10,6 +10,43 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened every source below and rewrote this entry to say only what they say. It searched the two long Senate documents for the facts used here and did not read all of them. No person has checked it yet. A line about Canadian victims was removed because neither document mentions them.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "The CIA's own records, its director's testimony and two Senate investigations.",
+    "items": [
+      {
+        "date": "1963",
+        "kind": "investigation",
+        "what": "The CIA's Inspector General reported on the project from inside the agency.",
+        "source_ids": [
+          "senate-mkultra-hearing-1977"
+        ]
+      },
+      {
+        "date": "1976",
+        "kind": "investigation",
+        "what": "A Senate committee described the secret tests and the destroyed files, using CIA records and testimony.",
+        "source_ids": [
+          "church-book-1"
+        ]
+      },
+      {
+        "date": "1977",
+        "kind": "document",
+        "what": "The CIA found seven boxes of papers, mostly about money, that had escaped destruction.",
+        "source_ids": [
+          "senate-mkultra-hearing-1977"
+        ]
+      },
+      {
+        "date": "August 3, 1977",
+        "kind": "official-admission",
+        "what": "The CIA's director described the project to the Senate in a public hearing.",
+        "source_ids": [
+          "senate-mkultra-hearing-1977"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

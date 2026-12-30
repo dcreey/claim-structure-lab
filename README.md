@@ -1,6 +1,8 @@
 # Claim Structure Lab
 
-**See how a claim is argued, and what the evidence says.**
+**What evidence exposed real cover-ups, and does this claim have any?**
+
+Each claim starts with its evidence: documents, court cases, investigations and whistleblowers, with dates and sources. The site also marks seven argument patterns, but [the handbook they come from](https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf) says on page 10 that they are "not a productive way to uncover actual conspiracies". They can't tell the proven cases from the theories here.
 
 Part of the [Useful AI Lab](https://usefulailab.org) — see the plain-language project page at [https://usefulailab.org/projects/claim-structure-lab](https://usefulailab.org/projects/claim-structure-lab).
 

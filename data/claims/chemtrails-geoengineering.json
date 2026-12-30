@@ -16,6 +16,27 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened the sources below and rewrote this entry to say only what they say. No person has checked it yet. The journal's site refused to open the 2016 survey paper itself, so we cite the university's own summary of it.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "None in the sources we read: no document, court case, investigation or whistleblower that shows it. The evidence we found goes against it.",
+    "items": [
+      {
+        "date": "August 2016",
+        "kind": "expert-finding",
+        "what": "Researchers asked 77 atmospheric scientists. 76 had not come across evidence of a secret large-scale spraying program.",
+        "source_ids": [
+          "uci-2016-survey"
+        ]
+      },
+      {
+        "date": "Page updated 2026",
+        "kind": "expert-finding",
+        "what": "The US Environmental Protection Agency explains how jet exhaust and humid air make long-lasting trails and grids.",
+        "source_ids": [
+          "epa-contrails"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "partly_falsifiable",

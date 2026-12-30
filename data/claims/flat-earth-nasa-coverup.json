@@ -16,6 +16,19 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened the sources below and rewrote this entry to say only what they say. No person has checked it yet. For the interview study we read the authors' free preprint, not the version later published in the Journal of Media and Religion (doi.org/10.1080/15348423.2020.1774257), whose site refused to open.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "None in the sources we read: no document, court case, investigation or whistleblower that shows it. The evidence we found goes against it.",
+    "items": [
+      {
+        "date": "Page dated 2019",
+        "kind": "measurement",
+        "what": "The US agency that surveys the Earth gives its shape as nearly spherical, with a radius of about 3,963 miles.",
+        "source_ids": [
+          "noaa-geodesy"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

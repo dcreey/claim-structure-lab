@@ -10,6 +10,52 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened every source below and rewrote this entry to say only what they say. No person has checked it yet. An earlier version said senior officials ordered the burglary; no source we read settles that, so it was removed.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "White House recordings, sworn testimony, a trial and a unanimous Supreme Court ruling.",
+    "items": [
+      {
+        "date": "June 17, 1972",
+        "kind": "arrest",
+        "what": "Five men were arrested at the Democratic Party's offices with more than $3,500 in cash and spying equipment.",
+        "source_ids": [
+          "senate-watergate"
+        ]
+      },
+      {
+        "date": "1973",
+        "kind": "investigation",
+        "what": "A Senate committee heard sworn testimony that the President had approved plans for the cover-up, and learned that he recorded his meetings.",
+        "source_ids": [
+          "senate-watergate"
+        ]
+      },
+      {
+        "date": "March 1, 1974",
+        "kind": "court-case",
+        "what": "A grand jury charged seven people over the cover-up and named the President as an unindicted co-conspirator.",
+        "source_ids": [
+          "us-v-nixon-1974"
+        ]
+      },
+      {
+        "date": "July 24, 1974",
+        "kind": "court-case",
+        "what": "The Supreme Court ruled that the President had to hand over the tapes.",
+        "source_ids": [
+          "us-v-nixon-1974",
+          "senate-watergate"
+        ]
+      },
+      {
+        "date": "Recorded June 23, 1972",
+        "kind": "document",
+        "what": "On this tape, Nixon and an aide propose using the CIA to stop the FBI's investigation.",
+        "source_ids": [
+          "nixon-library-tapes"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

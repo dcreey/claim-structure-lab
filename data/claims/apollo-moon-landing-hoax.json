@@ -17,6 +17,27 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened every source below and rewrote this entry to say only what they say. No person has checked it yet. We found little published evidence about how believers argue, so most patterns are marked unclear.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "None in the sources we read: no document, court case, investigation or whistleblower that shows it. The evidence we found goes against it.",
+    "items": [
+      {
+        "date": "July 2009",
+        "kind": "measurement",
+        "what": "A spacecraft orbiting the Moon photographed the landers, and the astronauts' tracks at one site.",
+        "source_ids": [
+          "lroc-apollo-2009"
+        ]
+      },
+      {
+        "date": "September 2011",
+        "kind": "measurement",
+        "what": "Sharper pictures of three landing sites showed the paths the astronauts walked.",
+        "source_ids": [
+          "nasa-svs-apollo-2011"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

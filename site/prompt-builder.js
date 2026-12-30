@@ -117,6 +117,25 @@ export const TRAIT_UI_LABELS = {
   unclear: "Unclear",
 };
 
+export const EVIDENCE_KIND_LABELS = {
+  document: "Document",
+  "court-case": "Court case",
+  investigation: "Investigation",
+  whistleblower: "Whistleblower",
+  arrest: "Arrest",
+  "official-admission": "Official admission",
+  measurement: "Measurement",
+  records: "Records",
+  "expert-finding": "Expert finding",
+};
+
+export const evidenceHeading = (claim) =>
+  claim.category === "proven_conspiracy" ? "What evidence exposed it?" : "Does it have evidence like a real cover-up?";
+
+// The handbook's own words, page 10.
+export const HANDBOOK_QUOTE =
+  "But the traits of conspiratorial thinking (CONSPIR) are not a productive way to uncover actual conspiracies. Rather, conventional thinking that values healthy skepticism, evidence, and consistency are necessary ingredients to uncovering real attempts to deceive the public.";
+
 export const STEP_STATUS_LABELS = {
   documented: "Documented",
   disputed: "Disputed",
@@ -147,6 +166,7 @@ export function checkedText(claim) {
 }
 
 const CORE_CAVEATS = [
+  `The argument patterns can't tell a real cover-up from a false claim. The handbook they come from says so (page 10): "${HANDBOOK_QUOTE}" Here, proven cases were marked on what investigators later found, and theories on how believers argue, so the marks are not comparable. Use the evidence.`,
   "The seven argument patterns come from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), which calls them CONSPIR. Each is marked on its own. Do not add them into a total score or use them to decide whether a claim is true: a true claim can be argued badly and a false claim can be argued well. Judge truth on the evidence.",
   "Check each entry's review_status carefully: entries marked 'ai-drafted' have not been checked by a person, and nobody has tested whether different people would mark them the same way.",
   "Every marked pattern must be backed by a specific quote or published source.",
@@ -191,6 +211,10 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
           `Context: ${claim.summary}`,
           `Takeaway: ${claim.comparison_note}`,
         ],
+      },
+      {
+        heading: evidenceHeading(claim),
+        lines: [claim.evidence.answer, ...claim.evidence.items.map((it) => `${it.date} (${EVIDENCE_KIND_LABELS[it.kind]}): ${it.what}`)],
       },
       {
         heading: "About the claim itself",
@@ -249,10 +273,12 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
         lines: [
           `Claim A: ${left.title} (${CATEGORY_LABELS[left.category]}; ${REVIEW_LABELS[left.review_status]}; ${checkedText(left)})`,
           `  Core claim: ${left.core_claim}`,
+          `  ${evidenceHeading(left)} ${left.evidence.answer}`,
           `  Can it be disproved? ${testability(left).label}. ${left.structure.falsifiability.what_could_disprove}`,
           `  People in the secret: ${left.structure.conspiracy_size.estimate_label}`,
           `Claim B: ${right.title} (${CATEGORY_LABELS[right.category]}; ${REVIEW_LABELS[right.review_status]}; ${checkedText(right)})`,
           `  Core claim: ${right.core_claim}`,
+          `  ${evidenceHeading(right)} ${right.evidence.answer}`,
           `  Can it be disproved? ${testability(right).label}. ${right.structure.falsifiability.what_could_disprove}`,
           `  People in the secret: ${right.structure.conspiracy_size.estimate_label}`,
         ],
@@ -288,6 +314,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
   const rows = claims.map((c) => [
     c.title,
     CATEGORY_LABELS[c.category] || c.category,
+    c.evidence.answer,
     testability(c).label,
     SIZE_ORDER_LABELS[c.structure.conspiracy_size.order_of_magnitude],
     c.review_status,
@@ -301,7 +328,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
       {
         heading: "Claims in view",
         table: {
-          head: ["Claim", "Type", "Can it be disproved?", "People in the secret", "Review status", "Checked"],
+          head: ["Claim", "Type", "Evidence", "Can it be disproved?", "People in the secret", "Review status", "Checked"],
           rows,
           noun: "claims",
         },

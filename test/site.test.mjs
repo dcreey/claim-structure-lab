@@ -160,3 +160,20 @@ test("every entry shows its date", async () => {
   assert.match(fs.readFileSync(path.join(ROOT, "site/compare.js"), "utf8"), /class: "checked", text: checkedText\(claim\)/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("evidence comes first, and the handbook's own warning is on every page that shows patterns", () => {
+  const quote = "are not a productive way to uncover actual conspiracies";
+  const claims = JSON.parse(read("data/claims.json"));
+  for (const rel of ["index.html", "compare/index.html", "analyze/index.html", ...claims.map((c) => `claims/${c.id}/index.html`)]) {
+    const h = read(rel);
+    assert.ok(h.includes(quote), rel);
+    assert.match(h, /judged the proven cases on what investigators later found, and the theories on how believers argue/, rel);
+  }
+  assert.ok(read("index.html").indexOf(quote) < read("index.html").indexOf('id="claim-list"'));
+  assert.match(read("index.html"), /<h1>What evidence exposed real cover-ups, and does this claim have any\?<\/h1>/);
+  for (const c of claims) {
+    const h = read(`claims/${c.id}/index.html`);
+    assert.ok(h.indexOf('id="evidence"') > 0 && h.indexOf('id="evidence"') < h.indexOf('id="takeaway-heading"'), c.id);
+    for (const it of c.evidence.items) assert.ok(it.date && it.source_ids.length, c.id);
+  }
+});

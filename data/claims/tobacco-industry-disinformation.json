@@ -10,6 +10,43 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened both sources below and rewrote this entry to say only what they say. It searched the 1,682-page ruling for the facts used here and did not read all of it. No person has checked it yet.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "The companies' own files, tested in a federal trial and again on appeal.",
+    "items": [
+      {
+        "date": "September 22, 1999",
+        "kind": "court-case",
+        "what": "The US government sued nine cigarette makers and two trade organizations.",
+        "source_ids": [
+          "us-v-philip-morris-2006"
+        ]
+      },
+      {
+        "date": "Before the trial",
+        "kind": "document",
+        "what": "More than 26 million pages of company files were made available.",
+        "source_ids": [
+          "us-v-philip-morris-2006"
+        ]
+      },
+      {
+        "date": "August 17, 2006",
+        "kind": "court-case",
+        "what": "A federal judge ruled that the companies had deceived the public for decades.",
+        "source_ids": [
+          "us-v-philip-morris-2006"
+        ]
+      },
+      {
+        "date": "May 2009",
+        "kind": "court-case",
+        "what": "An appeals court upheld the finding for all except two trade organizations.",
+        "source_ids": [
+          "doj-petition-2010"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

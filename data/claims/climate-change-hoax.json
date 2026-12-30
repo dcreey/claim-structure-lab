@@ -17,6 +17,27 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened every source below and rewrote this entry to say only what they say. No person has checked it yet. The main study looks at arguments against climate science in general, not only at people who call it a hoax.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "None in the sources we read. The best-known accusation came from real stolen emails, and nine investigations found it groundless.",
+    "items": [
+      {
+        "date": "After 2009",
+        "kind": "investigation",
+        "what": "Nine independent investigations looked into the accusations based on the emails and found them groundless.",
+        "source_ids": [
+          "lewandowsky-2018-synthese"
+        ]
+      },
+      {
+        "date": "Page updated 2026",
+        "kind": "measurement",
+        "what": "NASA lists signs of warming from ice cores, rocks, tree rings, satellites and instruments.",
+        "source_ids": [
+          "nasa-climate-evidence"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

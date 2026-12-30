@@ -64,6 +64,7 @@ export const TRAIT_META = {
 
 const CATEGORIES = new Set(["proven_conspiracy", "refuted_by_evidence", "unproven_or_untestable"]);
 const REVIEW_STATUSES = new Set(["ai-drafted", "human-checked", "inter-rater-tested"]);
+const EVIDENCE_KINDS = new Set(["document", "court-case", "investigation", "whistleblower", "arrest", "official-admission", "measurement", "records", "expert-finding"]);
 const FALSIFIABILITY_LEVELS = new Set(["falsifiable", "partly_falsifiable", "unfalsifiable"]);
 const SIZE_ORDERS = new Set(["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus", "unknown"]);
 const STEP_STATUSES = new Set(["documented", "disputed", "unproven", "refuted"]);
@@ -92,6 +93,7 @@ const TOP_KEYS = new Set([
   "review_notes",
   "last_checked",
   "checked_by",
+  "evidence",
   "structure",
   "traits",
   "sources",
@@ -217,6 +219,17 @@ export function validateClaim(doc, filename = null) {
   } else if (doc.refuted_by !== undefined) {
     errs.push("refuted_by: only for claims in refuted_by_evidence");
   }
+
+  // What exposed it (or what the evidence shows): shown first on every claim.
+  checkStr(doc.evidence?.answer, 20, 300, "evidence.answer", errs);
+  if (!Array.isArray(doc.evidence?.items) || !doc.evidence.items.length) errs.push("evidence.items: expected at least one item");
+  else
+    doc.evidence.items.forEach((it, i) => {
+      checkStr(it?.date, 4, 40, `evidence.items[${i}].date`, errs);
+      checkStr(it?.what, 20, 300, `evidence.items[${i}].what`, errs);
+      if (!EVIDENCE_KINDS.has(it?.kind)) errs.push(`evidence.items[${i}].kind: invalid "${it?.kind}"`);
+      checkSourceRefs(it?.source_ids, `evidence.items[${i}].source_ids`, 1);
+    });
 
   // Structure
   if (!doc.structure || typeof doc.structure !== "object" || Array.isArray(doc.structure)) {

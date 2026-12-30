@@ -10,6 +10,52 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened the sources below and rewrote this entry to say only what they say. It searched the 1973 panel report for the facts used here and did not read all of it. No person has checked it yet.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "A news story, a government review of the study's own papers, and a lawsuit.",
+    "items": [
+      {
+        "date": "1972",
+        "kind": "whistleblower",
+        "what": "Peter Buxtun, a researcher, exposed the study, and the Associated Press reported it.",
+        "source_ids": [
+          "grimes-2016-plos",
+          "cdc-timeline"
+        ]
+      },
+      {
+        "date": "October 1972",
+        "kind": "investigation",
+        "what": "A government panel reviewed the study and advised stopping it.",
+        "source_ids": [
+          "cdc-timeline"
+        ]
+      },
+      {
+        "date": "1973",
+        "kind": "document",
+        "what": "The panel's report used the study's own published papers, memos and letters. It found no evidence that the men gave informed consent.",
+        "source_ids": [
+          "advisory-panel-1973"
+        ]
+      },
+      {
+        "date": "1974",
+        "kind": "court-case",
+        "what": "A lawsuit for the men and their families ended in a $10 million settlement.",
+        "source_ids": [
+          "cdc-timeline"
+        ]
+      },
+      {
+        "date": "May 16, 1997",
+        "kind": "official-admission",
+        "what": "President Clinton apologized on behalf of the nation.",
+        "source_ids": [
+          "cdc-timeline"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",

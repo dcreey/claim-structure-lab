@@ -25,7 +25,10 @@ import {
   STEP_STATUS_LABELS,
   TRAITS,
   TRAIT_UI_LABELS,
+  EVIDENCE_KIND_LABELS,
+  HANDBOOK_QUOTE,
   checkedText,
+  evidenceHeading,
   summarizeSteps,
   testability,
 } from "../site/prompt-builder.js";
@@ -145,7 +148,7 @@ function flagSummary(claim, { linkToSection = false } = {}) {
 
   if (marked.length === 0 && unclear.length === 0) {
     return `<div class="flag-summary" aria-label="Argument patterns">
-  <span class="flag-label">Red flags noted:</span>
+  <span class="flag-label">Argument patterns found:</span>
   <span class="flag-chip st-not_marked">None of the seven patterns flagged</span>
   ${linkToSection ? '<a class="flag-jump" href="#patterns">See all seven checked individually</a>' : ""}
 </div>`;
@@ -154,9 +157,9 @@ function flagSummary(claim, { linkToSection = false } = {}) {
   return `<div class="flag-summary" aria-label="Argument patterns">
   ${
     marked.length
-      ? `<span class="flag-label">Red flags noted:</span>
+      ? `<span class="flag-label">Argument patterns found:</span>
   <span class="flag-chips">${marked.map((t) => chip(t, "st-marked")).join(" ")}</span>`
-      : `<span class="flag-label">Red flags noted:</span>
+      : `<span class="flag-label">Argument patterns found:</span>
   <span class="flag-chip st-not_marked">None flagged</span>`
   }
   ${
@@ -176,6 +179,17 @@ function stepCountChips(counts) {
   return bits.join(" ");
 }
 
+const HANDBOOK_URL = "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf";
+const handbookWarning = () => `<aside class="notice handbook-warning" aria-label="What the argument patterns can't tell you">
+  <p><strong>The argument patterns can't tell you which cover-ups are real.</strong> This site also marks seven patterns in how a claim is argued. The handbook they come from calls them CONSPIR, after their first letters, and warns:</p>
+  <blockquote>"${esc(HANDBOOK_QUOTE)}" <cite><a href="${HANDBOOK_URL}" rel="noopener">The Conspiracy Theory Handbook</a>, page 10</cite></blockquote>
+  <p>Our marks also aren't a fair comparison. We judged the proven cases on what investigators later found, and the theories on how believers argue. So don't use the marks to tell them apart. Look at the evidence.</p>
+</aside>`;
+
+const evidenceList = (claim, cite = () => "") => `<ul class="evidence-list">
+  ${claim.evidence.items.map((it) => `<li><strong>${esc(it.date)} · ${esc(EVIDENCE_KIND_LABELS[it.kind])}:</strong> ${esc(it.what)}${cite(it.source_ids)}</li>`).join("\n  ")}
+</ul>`;
+
 const refutedLine = (claim, cite = "") =>
   claim.refuted_by ? `<p class="refuted-by"><strong>What refutes it:</strong> ${esc(claim.refuted_by.statement)}${cite}</p>` : "";
 
@@ -188,6 +202,7 @@ function claimCard(claim) {
     claim.core_claim,
     claim.summary,
     claim.comparison_note,
+    claim.evidence.answer,
     claim.timeframe,
     CATEGORY_LABELS[claim.category],
     CATEGORY_SHORT_LABELS[claim.category],
@@ -207,6 +222,7 @@ function claimCard(claim) {
   <h3><a href="/claims/${esc(claim.id)}/">${esc(claim.title)}</a></h3>
   <p class="checked">${esc(checkedText(claim))}</p>
   <p class="core">${esc(claim.core_claim)}</p>
+  <p class="evidence-answer"><strong>${esc(evidenceHeading(claim))}</strong> ${esc(claim.evidence.answer)}</p>
   ${refutedLine(claim)}
   <p class="takeaway"><strong>Takeaway:</strong> ${esc(claim.comparison_note)}</p>
   <div class="glance-grid" aria-label="At a glance">
@@ -230,9 +246,10 @@ function claimCard(claim) {
 
 // ---------------------------------------------------------------- pages
 function homePage() {
-  const body = `<h1>See how a claim is argued, and what the evidence says</h1>
-<p class="lead">Compare real historical cover-ups beside theories the evidence refutes. For each claim, see at a glance whether anything could prove it wrong, how many people would have to keep quiet, where the chain of steps holds up or breaks, and which specific argument patterns show up.</p>
-<p class="notice notice-compact"><strong>No score:</strong> Each argument pattern is shown on its own and never decides whether a claim is true, because a true claim can be argued badly and a false one argued well. "Refuted by evidence" comes from the sources, not from the patterns. All ${claims.length} entries are currently <strong>AI-drafted</strong> and awaiting human source checks and a test of whether different people mark them the same way.</p>
+  const body = `<h1>What evidence exposed real cover-ups, and does this claim have any?</h1>
+<p class="lead">Real cover-ups happened. They came out through documents, court cases, investigations and whistleblowers. See what exposed ${provenClaims.length} of them, and whether ${refutedClaims.length} well-known theories have anything like it.</p>
+<p class="notice notice-compact"><strong>Drafted by AI:</strong> No person has checked these ${claims.length} entries yet. Each shows when its sources were last opened.</p>
+${handbookWarning()}
 
 <div class="actions">
   <a class="button" href="/compare/">Compare two claims side by side</a>
@@ -257,7 +274,7 @@ function homePage() {
       </select>
     </div>
     <div class="field">
-      <label for="trait">Red flag shown</label>
+      <label for="trait">Argument pattern found</label>
       <select id="trait" name="trait">
         <option value="">Any pattern</option>
         ${TRAITS.map((t) => `<option value="${t.key}">${esc(t.name)} (${t.letter})</option>`).join("\n        ")}
@@ -304,7 +321,7 @@ ${claims.map(claimCard).join("\n")}
       url: "/",
       active: "home",
       description:
-        "Compare how documented cover-ups and theories refuted by evidence are argued: whether they can be disproved, how many people would have to know, and which argument patterns show up. No total score.",
+        "The documents, court cases, investigations and whistleblowers that exposed real cover-ups, and whether well-known theories have any evidence like it.",
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/vendor/url-state.js" }, { src: "/app.js", module: true }],
     }),
@@ -333,7 +350,8 @@ function comparePage() {
   }).join("\n");
 
   const body = `<h1>Compare two claims</h1>
-<p class="lead">Put a real historical cover-up beside a theory the evidence refutes, or compare any two claims, across whether it can be disproved, how many people would have to keep quiet, how steps stack up, and each argument pattern.</p>
+<p class="lead">Put a real cover-up beside a theory. Start with the evidence: what exposed the real one, and does the theory have any?</p>
+${handbookWarning()}
 
 <section class="panel" aria-labelledby="pick-compare">
   <h2 id="pick-compare">Choose two claims</h2>
@@ -367,6 +385,9 @@ function comparePage() {
         <span class="badge rev-subtle rev-${esc(left.review_status)}">${esc(REVIEW_SHORT_LABELS[left.review_status])}</span>
       </div>
       <p class="checked">${esc(checkedText(left))}</p>
+      <h4>${esc(evidenceHeading(left))}</h4>
+      <p>${esc(left.evidence.answer)}</p>
+      ${evidenceList(left)}
       ${refutedLine(left)}
       <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(left.comparison_note)}</p>
       <dl class="facts">
@@ -383,6 +404,9 @@ function comparePage() {
         <span class="badge rev-subtle rev-${esc(right.review_status)}">${esc(REVIEW_SHORT_LABELS[right.review_status])}</span>
       </div>
       <p class="checked">${esc(checkedText(right))}</p>
+      <h4>${esc(evidenceHeading(right))}</h4>
+      <p>${esc(right.evidence.answer)}</p>
+      ${evidenceList(right)}
       ${refutedLine(right)}
       <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(right.comparison_note)}</p>
       <dl class="facts">
@@ -437,6 +461,7 @@ function analyzePage() {
   const body = `<h1>Check a claim with your AI</h1>
 <p class="lead">Paste a claim from a headline, a post or a conversation. You get a ready-made question to copy into the AI assistant you already use. It asks what the evidence says, whether independent sources confirm or refute the claim, and how the claim is argued.</p>
 <p class="privacy"><strong>Stays on your device:</strong> This site runs no AI and has no server. What you paste is never saved, never sent to us and never put in a link. The Ask buttons copy the question first, and you paste it into the chat yourself.</p>
+${handbookWarning()}
 <p class="help">AI assistants make mistakes. Open the links it gives you before you rely on the answer.</p>
 
 <section class="panel" aria-labelledby="paste-heading">
@@ -557,6 +582,12 @@ ${notMarkedTraits.map(renderTraitCard).join("\n")}
 <p class="lead">${esc(claim.core_claim)}</p>
 ${refutedLine(claim, claim.refuted_by ? ` ${citeLinks(claim.refuted_by.source_ids)}` : "")}
 
+<h2 id="evidence">${esc(evidenceHeading(claim))}</h2>
+<section class="structure-card">
+  <p>${esc(claim.evidence.answer)}</p>
+  ${evidenceList(claim, (ids) => ` ${citeLinks(ids)}`)}
+</section>
+
 <section class="takeaway-panel cat-accent-${esc(claim.category)}" aria-labelledby="takeaway-heading">
   <p class="eyebrow" id="takeaway-heading">Key takeaway</p>
   <p class="takeaway-lead">${esc(claim.comparison_note)}</p>
@@ -631,7 +662,8 @@ ${refutedLine(claim, claim.refuted_by ? ` ${citeLinks(claim.refuted_by.source_id
 </ol>
 
 <h2 id="patterns">4. Seven patterns in how it is argued</h2>
-<p class="help">These come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a>, which calls them CONSPIR, after their first letters. Every flagged pattern must cite a published source. We never add patterns up or use them to decide whether a claim is true. See <a href="/rubric/">how we mark claims</a>.</p>
+<p class="help">These come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a>, which calls them CONSPIR, after their first letters. Every flagged pattern must cite a published source. The patterns are never added up. See <a href="/rubric/">how we mark claims</a>.</p>
+${handbookWarning()}
 ${traitGroups}
 
 <h2>Copy this entry for your AI</h2>
@@ -782,17 +814,21 @@ function dataPage() {
 
 function aboutPage() {
   const body = `<h1>About Claim Structure Lab</h1>
-<p class="lead"><strong>The question:</strong> How can I tell a real cover-up from a conspiracy theory?</p>
+<p class="lead"><strong>The question:</strong> What evidence exposed real cover-ups, and does this claim have any?</p>
 
 <h2>Why it's hard to answer today</h2>
 <p>Fact-checks usually rule on whether one specific claim is true or false. That helps for a single headline, but it doesn't show you the underlying structure of an argument—and people rightly point out that real conspiracies (such as Watergate, Tuskegee, MKUltra, COINTELPRO, and coordinated tobacco disinformation) really happened.</p>
 
 <h2>How Claim Structure Lab goes about it</h2>
+<p>Each claim starts with its evidence: the documents, court cases, investigations and whistleblowers that exposed it, with dates, or a plain note that we found none.</p>
 <p>Instead of a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and which of the seven argument patterns from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) show up in published accounts. Real historical conspiracies sit side by side with theories refuted by evidence so you can compare them yourself.</p>
 <p>Every marked trait requires a quote or published source. Each trait is shown on its own—never summed into a total score—because a true claim can be argued badly and a false claim can be argued well.</p>
 
+${handbookWarning()}
+
 <h2>What we know so far, and what we don't know yet</h2>
-<p>We have an open schema, an automated validator, ${claims.length} initial AI-drafted claim entries grounded in primary government, court, and peer-reviewed sources, a coding rubric, and a tool that measures whether people agree (<code>tools/check-agreement.mjs</code>). <strong>What we don't know yet:</strong> whether different people using these rules will mark the same claims the same way, or whether argument structure alone tells real cover-ups from false theories. Until human reviewers check every entry and mark the claims without seeing ours, all initial entries remain clearly labeled <code>ai-drafted</code>.</p>
+<p>All ${provenClaims.length} proven cases here came out through records that others could check. We found nothing like that for the ${refutedClaims.length} theories in the sources we read. ${claims.length} cases are too few to prove a rule.</p>
+<p>We have an open schema, an automated validator, ${claims.length} initial AI-drafted claim entries grounded in primary government, court, and peer-reviewed sources, a coding rubric, and a tool that measures whether people agree (<code>tools/check-agreement.mjs</code>). <strong>What we don't know yet:</strong> whether different people using these rules will mark the same claims the same way. Until human reviewers check every entry and mark the claims without seeing ours, all initial entries remain clearly labeled <code>ai-drafted</code>.</p>
 
 <h2>Privacy &amp; cost ($0)</h2>
 <ul>
@@ -834,6 +870,7 @@ function buildCsv(list) {
     "last_checked",
     "checked_by",
     "core_claim",
+    "evidence",
     "falsifiability_level",
     "what_could_disprove",
     "conspiracy_size_order",
@@ -855,6 +892,7 @@ function buildCsv(list) {
     c.last_checked ?? "Not checked yet",
     c.checked_by,
     c.core_claim,
+    [c.evidence.answer, ...c.evidence.items.map((it) => `${it.date}: ${it.what}`)].join(" "),
     c.structure.falsifiability.level,
     c.structure.falsifiability.what_could_disprove,
     c.structure.conspiracy_size.order_of_magnitude,
@@ -878,7 +916,7 @@ ${pages.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.lastmod}</last
 function buildLlms() {
   return `# Claim Structure Lab
 
-> See how a claim is argued, and what the evidence says. Compares documented historical conspiracies beside theories refuted by evidence by asking whether they can be disproved, how many people would have to know, what is proven, and which of the seven argument patterns show up from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), with no total score.
+> What evidence exposed real cover-ups, and does this claim have any? Shows the documents, court cases, investigations and whistleblowers behind ${provenClaims.length} proven cover-ups, beside ${refutedClaims.length} theories refuted by evidence.
 
 Claim Structure Lab is part of the [Useful AI Lab](https://usefulailab.org): free ($0 to run), open source (MIT code, CC BY 4.0 data), no ads or tracking, and no server or built-in AI. Anything a person pastes on /analyze/ stays in their browser and never goes in a URL or link. Project page: https://usefulailab.org/projects/claim-structure-lab. Source: ${REPO}
 
@@ -906,6 +944,7 @@ Browse, compare, and individual claim views include "Copy for AI" and Ask Claude
 
 ## Keep in mind
 
+- The seven argument patterns can't tell a real cover-up from a false claim. The handbook they come from says so (page 10): "${HANDBOOK_QUOTE}" Proven cases here were marked on what investigators later found, and theories on how believers argue, so the marks are not comparable.
 - Every trait is shown on its own; there is never a total score, and the traits never decide whether a claim is true. \`refuted_by_evidence\` comes from the cited source in \`refuted_by\`.
 - Check each entry's \`review_status\`: initial entries are marked \`ai-drafted\` until human reviewers check the sources and two or more people have marked them separately.
 - Every marked trait must cite published sources and grounded evidence.

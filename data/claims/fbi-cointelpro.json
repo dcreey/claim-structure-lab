@@ -10,6 +10,35 @@
   "review_notes": "Drafted by AI. On 2026-12-30 an AI opened both sources below and rewrote this entry to say only what they say. It searched the long Senate report for the facts used here and did not read all of it. No person has checked it yet. The FBI's own online archive refused to open, so it is no longer cited.",
   "last_checked": "2026-12-30",
   "checked_by": "an AI model (Claude)",
+  "evidence": {
+    "answer": "The FBI's own papers: first stolen, then won in court, then demanded by the Senate.",
+    "items": [
+      {
+        "date": "March 8, 1971",
+        "kind": "document",
+        "what": "Papers stolen from an FBI office in Media, Pennsylvania were published by the press. Some carried the word COINTELPRO.",
+        "source_ids": [
+          "church-book-3"
+        ]
+      },
+      {
+        "date": "1973",
+        "kind": "court-case",
+        "what": "After a reporter sued under the Freedom of Information Act, the Justice Department released FBI papers on the programs.",
+        "source_ids": [
+          "church-book-3"
+        ]
+      },
+      {
+        "date": "April 29, 1976",
+        "kind": "investigation",
+        "what": "A Senate committee issued its final report after interviewing about 800 people and reviewing 110,000 documents.",
+        "source_ids": [
+          "senate-church-committee"
+        ]
+      }
+    ]
+  },
   "structure": {
     "falsifiability": {
       "level": "falsifiable",
