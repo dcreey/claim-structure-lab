@@ -1,4 +1,4 @@
-// Claim Structure Lab — "Analyze a claim with your AI" (/analyze/).
+// Claim Structure Lab — "Check a claim with your AI" (/analyze/).
 // PRIVACY (lab rules 21 & 22): Anything the visitor pastes stays strictly in browser memory.
 // It is NEVER placed in the page URL, NEVER saved to storage, and NEVER put into an outbound AI link query string
 // (we pass isPersonal=true to LabAiCopy.box whenever user text is present so Ask links copy-first instead).
@@ -30,9 +30,9 @@ if (claimInput && mount && globalThis.LabAiCopy) {
     site: "Claim Structure Lab",
     url: `${SITE}/analyze/`,
     short:
-      "I've copied a Claim Structure Lab prompt to analyze a claim using the seven CONSPIR traits (each on its own, no total score or true/false verdict), falsifiability, conspiracy size, and unproven steps. I will paste it in my next message—wait for it, then follow the rubric.",
+      "I've copied a question from Claim Structure Lab that asks you to check a claim against the evidence. I will paste it in my next message. Wait for it, then follow it.",
     strings: {
-      copy: "Copy analysis prompt",
+      copy: "Copy the question",
       noteCopyFirst:
         "Your pasted claim stays off URLs and links: clicking an Ask link copies the prompt to your clipboard first—paste it into the chat.",
     },

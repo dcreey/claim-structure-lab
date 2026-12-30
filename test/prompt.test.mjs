@@ -49,7 +49,7 @@ test("buildBrowseView reflects active filters cleanly", () => {
   assert.match(text, /Apollo/);
 });
 
-test("buildAnalyzePrompt includes all 7 CONSPIR traits, enforces no total score/verdict, and stays out of Ask URLs when personal", () => {
+test("buildAnalyzePrompt includes all 7 CONSPIR traits, asks what the evidence says, and stays out of Ask URLs when personal", () => {
   const secretClaim = "UNIQUE_USER_PASTED_CLAIM_4242";
   const prompt = buildAnalyzePrompt({
     claimText: secretClaim,
@@ -60,8 +60,15 @@ test("buildAnalyzePrompt includes all 7 CONSPIR traits, enforces no total score/
 
   assert.ok(prompt.includes(secretClaim));
   assert.ok(prompt.includes("Heard from a neighbor on Tuesday"));
-  assert.match(prompt, /NEVER add them into a total score/i);
-  assert.match(prompt, /NOT whether it is true or false/i);
+  assert.match(prompt, /don't add them up/i);
+  // It must ask for the evidence, never forbid saying what it shows (audit, December 2026).
+  assert.match(prompt, /Do independent sources confirm it, refute it, or neither\?/);
+  assert.match(prompt, /Judge whether the claim is true only on the evidence/);
+  assert.match(prompt, /Not enough evidence to say/);
+  assert.match(prompt, /Never invent a source/);
+  assert.match(prompt, /not a productive way to uncover actual conspiracies/);
+  assert.doesNotMatch(prompt, /NOT whether it is true or false|without issuing a true\/false verdict|truth verdict/i);
+  assert.ok(prompt.indexOf("What the evidence says") < prompt.indexOf("How it is argued"), "evidence comes before argument patterns");
   for (const t of TRAITS) assert.ok(prompt.includes(t.name), `missing trait ${t.name}`);
 
   // When passed with personal: true (as site/analyze.js does whenever text is entered),
@@ -74,9 +81,12 @@ test("buildAnalyzePrompt includes all 7 CONSPIR traits, enforces no total score/
     assert.ok(!link.href.includes(encodeURIComponent(secretClaim)), `${link.name} href leaked encoded claim text`);
   }
 
+  assert.match(prompt, /Step by step:/);
+  assert.match(prompt, /Compared with a proven cover-up:/);
+
   // Toggle options off
   const shorter = buildAnalyzePrompt({ claimText: "", includeUnprovenSteps: false, includeComparison: false });
   assert.ok(shorter.includes("[Paste the claim you want to examine here]"));
-  assert.doesNotMatch(shorter, /Unproven steps stacked:/);
-  assert.doesNotMatch(shorter, /Structural comparison:/);
+  assert.doesNotMatch(shorter, /Step by step:/);
+  assert.doesNotMatch(shorter, /Compared with a proven cover-up:/);
 });

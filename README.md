@@ -22,7 +22,7 @@ Part of the [Useful AI Lab](https://usefulailab.org) — see the plain-language 
 - **Static website** (`site/`, `tools/build-site.mjs`, `build.sh` → `dist/`):
   - Browse and filter claims by category, individual CONSPIR trait, review status, or search text (state stored in URL query parameters).
   - Compare any two claims side-by-side (`/compare/`).
-  - Paste a claim of your own on `/analyze/` to generate a structured CONSPIR and structural-analysis prompt for your own AI assistant (stays on your device; never placed in URLs or links).
+  - Paste a claim of your own on `/analyze/` to get a prompt that asks your own AI assistant what the evidence says, whether independent sources confirm or refute it, and how it is argued (stays on your device; never placed in URLs or links).
   - Download the full open dataset as `/data/claims.json`, `/data/claims.csv`, or `/data/claim.schema.json`.
 
 ## Running locally

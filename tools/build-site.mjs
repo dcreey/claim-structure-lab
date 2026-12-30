@@ -108,7 +108,7 @@ ${scripts.map((s) => `<script ${s.module ? 'type="module" ' : ""}src="${s.src}"$
   <nav aria-label="Main">
     ${navItem("/", "Browse claims", "home")}
     ${navItem("/compare/", "Compare side by side", "compare")}
-    ${navItem("/analyze/", "Analyze with your AI", "analyze")}
+    ${navItem("/analyze/", "Check a claim with AI", "analyze")}
     ${navItem("/rubric/", "Rubric & agreement", "rubric")}
     ${navItem("/data/", "Open data", "data")}
     ${navItem("/about/", "About", "about")}
@@ -233,7 +233,7 @@ function homePage() {
 
 <div class="actions">
   <a class="button" href="/compare/">Compare two claims side by side</a>
-  <a class="button secondary" href="/analyze/">Analyze your own claim with AI</a>
+  <a class="button secondary" href="/analyze/">Check your own claim with AI</a>
   <a class="button secondary" href="/data/">Download open data</a>
 </div>
 
@@ -429,9 +429,10 @@ function comparePage() {
 }
 
 function analyzePage() {
-  const body = `<h1>Analyze a claim with your AI</h1>
-<p class="lead">Paste any claim you want to examine—from a headline, a post, or a conversation—and get a structured prompt based on the seven CONSPIR traits, falsifiability, conspiracy size, and unproven steps to copy into the AI assistant you already use.</p>
-<p class="privacy"><strong>Stays on your device:</strong> This site runs no AI and has no server. Anything you paste stays only in your browser memory—it is never saved, never logged, never put in the page URL, and never placed in outbound Ask links (clicking Ask Claude / ChatGPT / Grok / Perplexity copies the prompt to your clipboard first for you to paste).</p>
+  const body = `<h1>Check a claim with your AI</h1>
+<p class="lead">Paste a claim from a headline, a post or a conversation. You get a ready-made question to copy into the AI assistant you already use. It asks what the evidence says, whether independent sources confirm or refute the claim, and how the claim is argued.</p>
+<p class="privacy"><strong>Stays on your device:</strong> This site runs no AI and has no server. What you paste is never saved, never sent to us and never put in a link. The Ask buttons copy the question first, and you paste it into the chat yourself.</p>
+<p class="help">AI assistants make mistakes. Open the links it gives you before you rely on the answer.</p>
 
 <section class="panel" aria-labelledby="paste-heading">
   <h2 id="paste-heading">1. Paste the claim locally</h2>
@@ -444,10 +445,10 @@ function analyzePage() {
     <textarea id="context-text" placeholder="Optional: paste a quote or link you want your AI to check..."></textarea>
   </div>
   <div class="field check">
-    <label for="opt-steps"><input id="opt-steps" type="checkbox" checked> Ask AI to break down the chain of documented, disputed, and unproven steps</label>
+    <label for="opt-steps"><input id="opt-steps" type="checkbox" checked> Ask what has to be true, step by step</label>
   </div>
   <div class="field check">
-    <label for="opt-compare"><input id="opt-compare" type="checkbox" checked> Ask AI to compare secrecy size and falsifiability with a documented historical conspiracy</label>
+    <label for="opt-compare"><input id="opt-compare" type="checkbox" checked> Ask how its evidence compares with a proven cover-up</label>
   </div>
   <div class="actions">
     <button type="button" class="secondary" id="clear-claim">Clear text</button>
@@ -456,7 +457,7 @@ function analyzePage() {
 
 <section aria-labelledby="prompt-heading">
   <h2 id="prompt-heading">2. Copy or open in your AI chat</h2>
-  <p class="help">The prompt explicitly instructs your AI to evaluate each CONSPIR trait individually with quotes or sources, and never compute a total score or declare the claim true or false.</p>
+  <p class="help">The question asks your AI to look for evidence on both sides, link its sources and say how sure it is. It asks it not to judge the claim by how it is argued.</p>
   <div id="analyze-ai">
     <p class="help">Enable JavaScript to build and copy your custom prompt, or read the <a href="/rubric/">coding rubric</a> to apply the framework yourself.</p>
   </div>
@@ -465,16 +466,16 @@ function analyzePage() {
   page(
     "/analyze/",
     layout({
-      title: "Analyze a claim with your AI",
+      title: "Check a claim with your AI",
       url: "/analyze/",
       active: "analyze",
       description:
-        "Paste any claim locally in your browser to build a structured CONSPIR and falsifiability prompt for Claude, ChatGPT, Grok, or Perplexity—private, free, and with no total score or true/false verdict.",
+        "Paste any claim and get a question for Claude, ChatGPT, Grok or Perplexity that asks what the evidence says and whether independent sources confirm or refute it. Private and free.",
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/analyze.js", module: true }],
     }),
     gitDate("site/analyze.js", "site/prompt-builder.js", "tools/build-site.mjs"),
-    "Analyze a claim with your AI"
+    "Check a claim with your AI"
   );
 }
 
@@ -790,7 +791,7 @@ function aboutPage() {
 <h2>Privacy &amp; cost ($0)</h2>
 <ul>
   <li><strong>No running cost ($0):</strong> Static HTML, CSS, JavaScript, and open JSON/CSV files hosted on Cloudflare's free tier with zero runtime dependencies and no servers.</li>
-  <li><strong>No tracking and no built-in AI:</strong> No analytics, no ads, no third-party scripts or fonts. On <a href="/analyze/">Analyze with your AI</a>, anything you paste stays on your device and never enters a URL or link.</li>
+  <li><strong>No tracking and no built-in AI:</strong> No analytics, no ads, no third-party scripts or fonts. On <a href="/analyze/">Check a claim with your AI</a>, anything you paste stays on your device and never enters a URL or link.</li>
   <li><strong>Open source:</strong> Code is <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT-licensed</a>; claim data is <a href="/data/#license">CC BY 4.0</a>. Part of the <a href="https://usefulailab.org/projects/claim-structure-lab" rel="noopener">Useful AI Lab</a>.</li>
 </ul>
 
@@ -877,7 +878,7 @@ Claim Structure Lab is part of the [Useful AI Lab](https://usefulailab.org): fre
 
 - [Browse & filter claims](${SITE}/): browse all ${claims.length} claims; URL filters \`category\`, \`trait\`, \`status\`, \`q\`.
 - [Compare side by side](${SITE}/compare/): compare any two claims side by side; URL params \`left\` and \`right\` (e.g. \`?left=watergate-cover-up&right=apollo-moon-landing-hoax\`).
-- [Analyze with your AI](${SITE}/analyze/): paste a claim locally in your browser to build a structured CONSPIR and falsifiability prompt for Claude, ChatGPT, Grok, or Perplexity.
+- [Check a claim with your AI](${SITE}/analyze/): paste a claim and get a prompt that asks what the evidence says, whether independent sources confirm or refute it, and how it is argued.
 - Claim pages: \`${SITE}/claims/<id>/\`, including [Watergate](${SITE}/claims/watergate-cover-up/) and [Apollo Moon Landing Hoax](${SITE}/claims/apollo-moon-landing-hoax/).
 - [Coding rubric & inter-rater agreement](${SITE}/rubric/): how raters code claims and measure agreement with Cohen's and Fleiss' kappa.
 - [Open data](${SITE}/data/): JSON, CSV, and JSON Schema downloads under CC BY 4.0.
@@ -925,7 +926,7 @@ write(
     title: "Page not found",
     url: "/404",
     description: "Page not found.",
-    body: '<h1>Page not found</h1><p><a href="/">Browse claims</a>, <a href="/compare/">compare two claims side by side</a>, or <a href="/analyze/">analyze a claim with your AI</a>.</p>',
+    body: '<h1>Page not found</h1><p><a href="/">Browse claims</a>, <a href="/compare/">compare two claims side by side</a>, or <a href="/analyze/">check a claim with your AI</a>.</p>',
   })
 );
 

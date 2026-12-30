@@ -331,15 +331,15 @@ export function buildAnalyzePrompt({
   const cleanContext = String(contextText || "").trim();
 
   const lines = [
-    "Help me examine the structure of the claim below using the Claim Structure Lab framework (https://claims.usefulailab.org/rubric/), based on the seven CONSPIR traits from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020).",
+    "Help me check the claim below. First tell me what the evidence says. Then show me how the claim is argued.",
     "",
-    "IMPORTANT RULES:",
-    "- Evaluate how the claim is argued, NOT whether it is true or false.",
-    "- Show each of the seven CONSPIR traits individually as Marked, Not marked, or Unclear. NEVER add them into a total score, percentage, or truth verdict.",
-    "- Only mark a trait as Marked if you can point to a specific quote in the claim/context below or cite a verifiable published source. If you don't have enough text to tell, say Unclear instead of guessing.",
-    "- Remember: a real cover-up can be argued badly, and a false claim can be argued calmly.",
+    "RULES:",
+    "- Look for evidence on both sides. Use sources that don't depend on each other or on the person making the claim, and link to each one.",
+    "- Never invent a source, quote, date or number. If you can't search the web, say so, and say which parts come from memory.",
+    "- Say how sure you are and why. \"We don't know\" is a good answer when the evidence is missing or mixed. Finding no evidence is not the same as showing the claim is false.",
+    "- Judge whether the claim is true only on the evidence, never on how it is argued. A true claim can be argued badly, and a false one calmly.",
     "",
-    "CLAIM TO ANALYZE:",
+    "CLAIM TO CHECK:",
     cleanClaim || "[Paste the claim you want to examine here]",
   ];
 
@@ -347,37 +347,32 @@ export function buildAnalyzePrompt({
     lines.push("", "SOURCE OR CONTEXT PROVIDED BY ME:", cleanContext);
   }
 
-  lines.push(
-    "",
-    "PLEASE BREAK IT DOWN INTO THESE SECTIONS:",
-    "1. Falsifiability: What concrete, realistic evidence could disprove this claim? Would the argument as stated accept that evidence?",
-    "2. Conspiracy size: If the claim were true, roughly how many people and which roles/organizations would have to know and keep the secret?",
-  );
-
-  let nextNum = 3;
+  const sections = [
+    "The claim in one sentence: What exactly would have to be true? If it mixes several claims, list them and check each one.",
+    "What the evidence says: Do independent sources confirm it, refute it, or neither? Give the strongest evidence for it and against it, with links and dates. End with one of these: Confirmed, Mostly supported, Mixed or unclear, Not supported, Refuted, or Not enough evidence to say. Then say how sure you are.",
+    "What kind of evidence it has: Real cover-ups came out through documents, court cases, official investigations, whistleblowers and reporting that others confirmed. Does this claim have any of these? Name them, with dates, or say you found none.",
+    "What could prove it wrong: What realistic evidence would show the claim is false? Has anyone looked?",
+    "Who would have to know: If it were true, roughly which people or groups would have to keep the secret? This is a guess, not proof either way.",
+  ];
   if (includeUnprovenSteps) {
-    lines.push(
-      `${nextNum}. Unproven steps stacked: List the chain of premises required for the claim to hold, labeling each step individually as Documented, Disputed, or Unproven.`
+    sections.push(
+      "Step by step: List each thing that must be true for the claim to hold. Label each one Documented, Disputed, Unproven or Refuted, with a source."
     );
-    nextNum++;
   }
-
-  lines.push(
-    `${nextNum}. Seven CONSPIR traits (each on its own—no total score):`,
-    ...TRAITS.map((t) => `   - ${t.letter} (${t.name}): ${t.short} [Marked / Not marked / Unclear + quote or source]`)
+  sections.push(
+    [
+      "How it is argued: Take these seven argument patterns, from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), one at a time. The handbook itself says they are \"not a productive way to uncover actual conspiracies\", so don't add them up and don't use them to decide whether the claim is true. Mark a pattern only if you can quote the claim or a source; otherwise say Unclear.",
+      ...TRAITS.map((t) => `   - ${t.name}: ${t.question} [Marked / Not marked / Unclear, with the quote]`),
+    ].join("\n")
   );
-  nextNum++;
-
   if (includeComparison) {
-    lines.push(
-      `${nextNum}. Structural comparison: Briefly note how this claim's falsifiability and secrecy requirements compare with a documented historical conspiracy (such as Watergate, Tuskegee, or MKUltra) without issuing a true/false verdict.`
+    sections.push(
+      "Compared with a proven cover-up: How does the evidence for this claim compare with the evidence that exposed a real one, such as Watergate or the Tuskegee syphilis study?"
     );
-    nextNum++;
   }
+  sections.push("What to check next: Which records, data or people could settle what is still unknown?");
 
-  lines.push(
-    `${nextNum}. What is missing: List the primary records, data, or questions I should check next to investigate this myself.`
-  );
+  lines.push("", "PLEASE ANSWER IN THESE SECTIONS:", ...sections.map((text, i) => `${i + 1}. ${text}`));
 
   return lines.join("\n");
 }
