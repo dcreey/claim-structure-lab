@@ -2,14 +2,14 @@
 // Stores selected claim IDs (left, right) in URL query params via LabUrlState (lab rule 21).
 // Mounts a LabAiCopy box for comparing the two chosen claims in the user's own AI (lab rule 22).
 import {
-  CATEGORY_LABELS,
-  FALSIFIABILITY_LABELS,
-  REVIEW_LABELS,
+  CATEGORY_SHORT_LABELS,
+  FALSIFIABILITY_UI,
+  REVIEW_SHORT_LABELS,
   SITE,
-  SIZE_ORDER_LABELS,
   TRAITS,
-  TRAIT_STATUS_LABELS,
+  TRAIT_UI_LABELS,
   buildCompareView,
+  summarizeSteps,
 } from "/prompt-builder.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -54,27 +54,29 @@ if (form && leftSel && rightSel && mount) {
   }
 
   function renderCol(claim, label) {
+    const fals = FALSIFIABILITY_UI[claim.structure.falsifiability.level];
+    const stepSum = summarizeSteps(claim.structure.unproven_steps.steps);
     return el(
       "div",
-      { class: "compare-col" },
-      el("p", { class: "help", text: label }),
+      { class: `compare-col cat-accent-${claim.category}` },
+      el("p", { class: "eyebrow", text: label }),
       el("h3", {}, el("a", { href: `/claims/${claim.id}/`, text: claim.title })),
       el(
         "div",
         { class: "badge-row" },
-        el("span", { class: `badge cat-${claim.category}`, text: CATEGORY_LABELS[claim.category] }),
-        el("span", { class: `badge rev-${claim.review_status}`, text: REVIEW_LABELS[claim.review_status] })
+        el("span", { class: `badge cat-${claim.category}`, text: CATEGORY_SHORT_LABELS[claim.category] }),
+        el("span", { class: `badge rev-subtle rev-${claim.review_status}`, text: REVIEW_SHORT_LABELS[claim.review_status] })
       ),
-      el("p", { text: claim.core_claim }),
+      el("p", { class: "takeaway-inline" }, el("strong", { text: "Takeaway: " }), claim.comparison_note),
       el(
         "dl",
         { class: "facts" },
-        el("dt", { text: "Falsifiability" }),
-        el("dd", { text: `${FALSIFIABILITY_LABELS[claim.structure.falsifiability.level]} — ${claim.structure.falsifiability.what_could_disprove}` }),
-        el("dt", { text: "Conspiracy size" }),
-        el("dd", { text: `${claim.structure.conspiracy_size.estimate_label} (${SIZE_ORDER_LABELS[claim.structure.conspiracy_size.order_of_magnitude]})` }),
-        el("dt", { text: "Unproven steps" }),
-        el("dd", { text: claim.structure.unproven_steps.summary })
+        el("dt", { text: "Can it be disproved?" }),
+        el("dd", {}, el("span", { class: `badge tone-${fals.tone}`, text: fals.label }), " ", claim.structure.falsifiability.what_could_disprove),
+        el("dt", { text: "People in the secret" }),
+        el("dd", { text: claim.structure.conspiracy_size.estimate_label }),
+        el("dt", { text: "Chain of steps" }),
+        el("dd", {}, el("span", { class: `badge tone-${stepSum.tone}`, text: stepSum.label }), " ", claim.structure.unproven_steps.summary)
       )
     );
   }
@@ -93,18 +95,24 @@ if (form && leftSel && rightSel && mount) {
         el(
           "tr",
           {},
-          el("th", { scope: "row" }, el("span", { class: "trait-letter", text: t.letter }), t.name),
           el(
-            "td",
-            {},
-            el("span", { class: `badge st-${l.status}`, text: TRAIT_STATUS_LABELS[l.status] }),
-            el("p", { class: "help", text: l.evidence || l.explanation })
+            "th",
+            { scope: "row" },
+            el("span", { class: "trait-letter", text: t.letter }),
+            el("span", { class: "trait-name", text: t.name }),
+            el("div", { class: "help", text: t.question })
           ),
           el(
             "td",
-            {},
-            el("span", { class: `badge st-${r.status}`, text: TRAIT_STATUS_LABELS[r.status] }),
-            el("p", { class: "help", text: r.evidence || r.explanation })
+            { class: `cell-st-${l.status}` },
+            el("span", { class: `badge st-${l.status}`, text: TRAIT_UI_LABELS[l.status] }),
+            el("p", { class: "help", text: l.explanation })
+          ),
+          el(
+            "td",
+            { class: `cell-st-${r.status}` },
+            el("span", { class: `badge st-${r.status}`, text: TRAIT_UI_LABELS[r.status] }),
+            el("p", { class: "help", text: r.explanation })
           )
         )
       );
@@ -122,7 +130,7 @@ if (form && leftSel && rightSel && mount) {
           el(
             "tr",
             {},
-            el("th", { scope: "col", text: "CONSPIR trait (individual)" }),
+            el("th", { scope: "col", text: "Argument pattern (checked individually)" }),
             el("th", { scope: "col", text: left.title }),
             el("th", { scope: "col", text: right.title })
           )
@@ -133,8 +141,8 @@ if (form && leftSel && rightSel && mount) {
 
     mount.replaceChildren(
       el("div", { class: "compare-grid" }, renderCol(left, "Claim A"), renderCol(right, "Claim B")),
-      el("h2", { text: "Seven CONSPIR traits side by side (no total score)" }),
-      el("p", { class: "help", text: "Each trait is shown on its own with its grounded explanation or evidence. Do not add traits up into a score or verdict." }),
+      el("h2", { text: "Seven CONSPIR argument patterns side by side (no total score)" }),
+      el("p", { class: "help", text: "Each pattern is checked on its own—never added up into a score or true/false verdict." }),
       table
     );
 

@@ -163,6 +163,7 @@ try {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await wait(350);
     const initialVisible = document.querySelectorAll("li.claim-card:not([hidden])").length;
+    const takeawaysCount = document.querySelectorAll("li.claim-card .takeaway").length;
     const cat = document.getElementById("category");
     cat.value = "proven_conspiracy";
     cat.dispatchEvent(new Event("change", { bubbles: true }));
@@ -179,9 +180,10 @@ try {
     const traitVisible = document.querySelectorAll("li.claim-card:not([hidden])").length;
     const urlAfterTrait = location.search;
     const hasAiBox = Boolean(document.querySelector("#browse-ai .ai-copy"));
-    return { initialVisible, provenVisible, urlAfterCat, traitVisible, urlAfterTrait, hasAiBox };
+    return { initialVisible, takeawaysCount, provenVisible, urlAfterCat, traitVisible, urlAfterTrait, hasAiBox };
   });
   assert.equal(browse.initialVisible, 10);
+  assert.equal(browse.takeawaysCount, 10);
   assert.equal(browse.provenVisible, 5);
   assert.equal(browse.urlAfterCat, "?category=proven_conspiracy");
   assert.equal(browse.traitVisible, 5);
@@ -236,16 +238,22 @@ try {
   }
   console.log("ok   workflow 3: /analyze/ keeps pasted claim off URLs and Ask links");
 
-  // 4. Claim detail page & open data downloads
-  const detail = await runInPage("/claims/watergate-cover-up/", async () => {
+  // 4. Claim detail pages (proven & unproven) + open data downloads
+  const detail = await runInPage("/claims/apollo-moon-landing-hoax/", async () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await wait(300);
     return {
       traitCards: document.querySelectorAll("article.trait-card").length,
+      hasTakeaway: Boolean(document.querySelector(".takeaway-panel .takeaway-lead")?.textContent?.trim()),
+      jumpChips: document.querySelectorAll(".takeaway-panel a.flag-chip[href^='#trait-']").length,
+      firstTraitStatus: document.querySelector("article.trait-card")?.className || "",
       hasAiBox: Boolean(document.querySelector("#claim-ai-box .ai-copy")),
     };
   });
   assert.equal(detail.traitCards, 7);
+  assert.equal(detail.hasTakeaway, true);
+  assert.ok(detail.jumpChips >= 5, `expected clickable flagged/unclear jump chips, got ${detail.jumpChips}`);
+  assert.match(detail.firstTraitStatus, /trait-st-marked/, "flagged traits should appear first");
   assert.equal(detail.hasAiBox, true);
 
   for (const p of ["/data/claims.json", "/data/claims.csv", "/data/claim.schema.json"]) {

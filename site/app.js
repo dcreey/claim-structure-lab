@@ -13,6 +13,7 @@ const countEl = $("#count");
 const listEl = $("#claim-list");
 const emptyEl = $("#empty-state");
 const resetBtn = $("#reset-filters");
+const clearBtn = $("#clear-filters");
 const aiMount = $("#browse-ai");
 
 if (form && listEl) {
@@ -91,8 +92,9 @@ if (form && listEl) {
       }
     }
     const total = visibleIds.size;
-    countEl.textContent = `Showing ${total} of ${cards.length} claims (${provenCount} documented historical, ${unprovenCount} unproven or untestable).`;
+    countEl.textContent = `Showing ${total} of ${cards.length} claims (${provenCount} real historical cover-ups, ${unprovenCount} unproven or untestable).`;
     if (emptyEl) emptyEl.hidden = total > 0;
+    if (clearBtn) clearBtn.hidden = !(v.category || v.trait || v.status || v.q);
     updateAiBox(v, visibleIds);
   }
 
@@ -110,14 +112,14 @@ if (form && listEl) {
   traitEl.addEventListener("change", () => onChange(true));
   statusEl.addEventListener("change", () => onChange(true));
   qEl.addEventListener("input", () => onChange(false));
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      const def = { category: "", trait: "", status: "", q: "" };
-      applyForm(def);
-      globalThis.LabUrlState.sync(FIELDS, def, { push: true });
-      render(def);
-    });
-  }
+  const doReset = () => {
+    const def = { category: "", trait: "", status: "", q: "" };
+    applyForm(def);
+    globalThis.LabUrlState.sync(FIELDS, def, { push: true });
+    render(def);
+  };
+  if (resetBtn) resetBtn.addEventListener("click", doReset);
+  if (clearBtn) clearBtn.addEventListener("click", doReset);
 
   globalThis.LabUrlState.onBack(FIELDS, (v) => {
     applyForm(v);

@@ -10,42 +10,49 @@ export const TRAITS = [
     key: "contradictory",
     letter: "C",
     name: "Contradictory",
+    question: "Does it hold conflicting versions of the story at the same time?",
     short: "Holds mutually incompatible ideas about the plot at the same time.",
   },
   {
     key: "overriding_suspicion",
     letter: "O",
     name: "Overriding suspicion",
+    question: "Does it dismiss official or independent accounts just for being official?",
     short: "Blanket dismissal of official or independent accounts purely because they come from institutions.",
   },
   {
     key: "nefarious_intent",
     letter: "N",
     name: "Nefarious intent",
+    question: "Does it assume pure evil intent instead of error, incentives, or ordinary motives?",
     short: "Assumes purely malevolent motives rather than incompetence, error, or narrow self-interest.",
   },
   {
     key: "something_must_be_wrong",
     letter: "S",
     name: "Something must be wrong",
+    question: "When specific claims fall apart, does the cover-up conclusion stay untouched?",
     short: "Keeps the overarching conclusion even when specific sub-claims are disproved or abandoned.",
   },
   {
     key: "persecuted_victim",
     letter: "P",
     name: "Persecuted victim",
+    question: "Does it cast believers as heroic victims and treat pushback as proof?",
     short: "Casts proponents as heroic truth-tellers persecuted by sinister forces, treating pushback as proof.",
   },
   {
     key: "immune_to_evidence",
     letter: "I",
     name: "Immune to evidence",
+    question: "Does it turn evidence against the claim into proof of a bigger cover-up?",
     short: "Re-interprets counter-evidence or lack of evidence as further proof of a cover-up.",
   },
   {
     key: "reinterpreting_randomness",
     letter: "R",
     name: "Re-interpreting randomness",
+    question: "Does it treat ordinary coincidences or physics as deliberate hidden clues?",
     short: "Treats coincidences, ordinary physical artifacts, or noise as deliberate sinister patterns.",
   },
 ];
@@ -55,8 +62,19 @@ export const CATEGORY_LABELS = {
   unproven_or_untestable: "Unproven or untestable theory",
 };
 
+export const CATEGORY_SHORT_LABELS = {
+  proven_conspiracy: "Real historical cover-up",
+  unproven_or_untestable: "Unproven or untestable theory",
+};
+
 export const REVIEW_LABELS = {
   "ai-drafted": "AI-drafted (not yet human-checked)",
+  "human-checked": "Human-checked",
+  "inter-rater-tested": "Inter-rater tested",
+};
+
+export const REVIEW_SHORT_LABELS = {
+  "ai-drafted": "AI-drafted",
   "human-checked": "Human-checked",
   "inter-rater-tested": "Inter-rater tested",
 };
@@ -65,6 +83,12 @@ export const FALSIFIABILITY_LABELS = {
   falsifiable: "Falsifiable",
   partly_falsifiable: "Partly falsifiable",
   unfalsifiable: "Unfalsifiable in practice",
+};
+
+export const FALSIFIABILITY_UI = {
+  falsifiable: { label: "Yes — testable", tone: "good", hint: "Concrete evidence could settle it" },
+  partly_falsifiable: { label: "Partly testable", tone: "warn", hint: "Some pieces can be tested, but the wider claim resists refutation" },
+  unfalsifiable: { label: "Not in practice", tone: "flag", hint: "Counter-evidence is dismissed as part of the cover-up" },
 };
 
 export const SIZE_ORDER_LABELS = {
@@ -80,6 +104,32 @@ export const TRAIT_STATUS_LABELS = {
   not_marked: "Not marked",
   unclear: "Unclear",
 };
+
+export const TRAIT_UI_LABELS = {
+  marked: "Flagged",
+  not_marked: "Not flagged",
+  unclear: "Unclear",
+};
+
+export const STEP_STATUS_LABELS = {
+  documented: "Documented",
+  disputed: "Disputed",
+  unproven: "Unproven",
+};
+
+export function summarizeSteps(steps = []) {
+  const counts = { documented: 0, disputed: 0, unproven: 0 };
+  for (const s of steps) {
+    if (counts[s.status] != null) counts[s.status]++;
+  }
+  if (counts.unproven === 0 && counts.disputed === 0 && counts.documented > 0) {
+    return { label: "All key steps documented", tone: "good", counts };
+  }
+  if (counts.documented === 0 && counts.disputed === 0 && counts.unproven > 0) {
+    return { label: "Unproven steps stacked", tone: "flag", counts };
+  }
+  return { label: "Mix of documented & unproven steps", tone: "warn", counts };
+}
 
 const CORE_CAVEATS = [
   "Each of the seven CONSPIR traits (Lewandowsky & Cook, 2020) is evaluated on its own. Do not add traits into a total score or issue a true/false verdict—a true claim can be argued badly and a false claim can be argued well.",
