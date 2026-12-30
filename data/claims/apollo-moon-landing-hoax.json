@@ -61,8 +61,8 @@
         },
         {
           "step": "The later pictures of the landing sites from orbit are fake too.",
-          "status": "refuted",
-          "note": "Images from 2009 and 2011 show the landers and the paths the astronauts walked.",
+          "status": "unproven",
+          "note": "We found no source showing that these pictures, from 2009 and 2011, are fake.",
           "source_ids": [
             "lroc-apollo-2009",
             "nasa-svs-apollo-2011"
