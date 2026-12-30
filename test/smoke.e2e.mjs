@@ -209,10 +209,13 @@ try {
       initialRows,
       search: location.search,
       text: document.getElementById("compare-output").textContent,
+      dates: [...document.querySelectorAll("#compare-output .checked")].map((e) => e.textContent),
       hasAiBox: Boolean(document.querySelector("#compare-ai .ai-copy")),
     };
   });
   assert.equal(compare.initialRows, 7);
+  assert.equal(compare.dates.length, 2);
+  for (const d of compare.dates) assert.match(d, /^(Checked \d{4}-\d\d-\d\d by |Not checked yet)/);
   assert.match(compare.search, /right=5g-causes-covid-19/);
   assert.match(compare.text, /5G Wireless Networks/);
   assert.equal(compare.hasAiBox, true);

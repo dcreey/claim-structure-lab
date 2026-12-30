@@ -5,6 +5,7 @@ A static website, open dataset, and inter-rater coding kit for comparing how cla
 ## Core design constraints (never break these)
 
 - **No total score, and no verdict from the traits.** Each of the seven CONSPIR traits is shown on its own. Never sum traits into a score, count-as-verdict, or truth rating.
+- **Every entry shows its date** (lab rule 38). Set `last_checked` and `checked_by` only when every cited source was opened and says what the entry says; otherwise both are `null` and the site shows "Not checked yet". The test `every entry shows its date` covers every place an entry appears.
 - **Say when evidence refutes a claim.** Its `category` is then `refuted_by_evidence`, and `refuted_by` gives the evidence and its source. The label comes from the source, never from the traits. Don't call a refuted claim "unproven" or "untestable".
 - **Every marked trait requires published evidence.** Any trait with `status: "marked"` MUST cite at least one source in `sources` and provide a grounded quote or cited passage (`evidence`). Enforced by `data/schema/claim.schema.json` and `node tools/validate-claims.mjs`.
 - **Be honest about review status.** Never mark an entry `human-checked` or `inter-rater-tested` until people have actually reviewed or independently coded it. AI-drafted entries stay `review_status: "ai-drafted"`.

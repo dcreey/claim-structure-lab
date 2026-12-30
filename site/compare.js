@@ -8,6 +8,7 @@ import {
   TRAITS,
   TRAIT_UI_LABELS,
   buildCompareView,
+  checkedText,
   summarizeSteps,
   testability,
 } from "/prompt-builder.js";
@@ -67,6 +68,7 @@ if (form && leftSel && rightSel && mount) {
         el("span", { class: `badge cat-${claim.category}`, text: CATEGORY_SHORT_LABELS[claim.category] }),
         el("span", { class: `badge rev-subtle rev-${claim.review_status}`, text: REVIEW_SHORT_LABELS[claim.review_status] })
       ),
+      el("p", { class: "checked", text: checkedText(claim) }),
       claim.refuted_by && el("p", { class: "refuted-by" }, el("strong", { text: "What refutes it: " }), claim.refuted_by.statement),
       el("p", { class: "takeaway-inline" }, el("strong", { text: "Takeaway: " }), claim.comparison_note),
       el(

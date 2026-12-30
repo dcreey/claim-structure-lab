@@ -124,3 +124,39 @@ test("specialist words are explained where they appear, or not used", () => {
     if (/CONSPIR\b/.test(h)) assert.match(h, /CONSPIR, after their first letters/, rel);
   }
 });
+
+test("every entry shows its date", async () => {
+  const { buildBrowseView, buildClaimView, buildCompareView, checkedText } = await import("../site/prompt-builder.js");
+  // The real entries, plus one that has not been checked.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "csl-dates-"));
+  const out = path.join(dir, "out");
+  fs.cpSync(path.join(ROOT, "data/claims"), path.join(dir, "claims"), { recursive: true });
+  const f = path.join(dir, "claims/watergate-cover-up.json");
+  fs.writeFileSync(f, JSON.stringify({ ...JSON.parse(fs.readFileSync(f, "utf8")), last_checked: null, checked_by: null }));
+  execFileSync("node", [path.join(ROOT, "tools/build-site.mjs"), out, path.join(dir, "claims")], { cwd: ROOT, stdio: "pipe" });
+  const page = (rel) => fs.readFileSync(path.join(out, rel), "utf8");
+  const claims = JSON.parse(page("data/claims.json"));
+  const label = (c) => (c.last_checked ? `Checked ${c.last_checked} by ${c.checked_by}` : "Not checked yet");
+  assert.equal(label(claims.find((c) => c.id === "watergate-cover-up")), "Not checked yet");
+
+  const cards = page("index.html").split('<li class="claim-card').slice(1);
+  assert.equal(cards.length, claims.length);
+  const csv = page("data/claims.csv");
+  const browse = JSON.stringify(buildBrowseView(claims).blocks[0].table.rows);
+  for (const c of claims) {
+    const shown = `<p class="checked">${label(c)}</p>`;
+    assert.equal(checkedText(c), label(c));
+    assert.ok(cards.find((x) => x.includes(`data-id="${c.id}"`)).includes(shown), `home: ${c.id}`);
+    assert.ok(page(`claims/${c.id}/index.html`).includes(shown), `claim page: ${c.id}`);
+    assert.ok(csv.split("\r\n").find((l) => l.startsWith(`${c.id},`)).includes(c.last_checked ?? "Not checked yet"), `CSV: ${c.id}`);
+    assert.ok("last_checked" in JSON.parse(page(`data/claims/${c.id}.json`)), `JSON: ${c.id}`);
+    assert.ok(JSON.stringify(buildClaimView(c)).includes(label(c)), `claim AI copy: ${c.id}`);
+    assert.ok(JSON.stringify(buildCompareView(c, claims[1])).includes(label(c)), `compare AI copy: ${c.id}`);
+  }
+  assert.equal(browse.split("Checked 20").length + browse.split("Not checked yet").length - 2, claims.length);
+  // The compare page as first built, then the script that redraws it.
+  const compare = page("compare/index.html");
+  assert.ok(compare.includes('<p class="checked">Not checked yet</p>') && /<p class="checked">Checked 20/.test(compare));
+  assert.match(fs.readFileSync(path.join(ROOT, "site/compare.js"), "utf8"), /class: "checked", text: checkedText\(claim\)/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

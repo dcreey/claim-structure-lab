@@ -446,6 +446,7 @@ dl.facts dd { margin: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
 th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem 0.45rem 0; }
 
+.checked { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0.4rem; }
 .cell-label { display: none; }
 @media (max-width: 42rem) {
   .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; }

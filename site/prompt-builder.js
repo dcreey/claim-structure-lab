@@ -141,6 +141,11 @@ export function summarizeSteps(steps = []) {
   return { label: "Mix of documented & unproven steps", tone: "warn", counts };
 }
 
+// Every entry shows its own date (lab rule 38). "Checked" means the sources were opened and the facts found in them.
+export function checkedText(claim) {
+  return claim.last_checked ? `Checked ${claim.last_checked} by ${claim.checked_by}` : "Not checked yet";
+}
+
 const CORE_CAVEATS = [
   "The seven argument patterns come from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), which calls them CONSPIR. Each is marked on its own. Do not add them into a total score or use them to decide whether a claim is true: a true claim can be argued badly and a false claim can be argued well. Judge truth on the evidence.",
   "Check each entry's review_status carefully: entries marked 'ai-drafted' have not been checked by a person, and nobody has tested whether different people would mark them the same way.",
@@ -180,7 +185,7 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
         lines: [
           `Type: ${CATEGORY_LABELS[claim.category] || claim.category}`,
           ...(claim.refuted_by ? [`What refutes it: ${claim.refuted_by.statement}`] : []),
-          `Review status: ${REVIEW_LABELS[claim.review_status] || claim.review_status} (last checked ${claim.last_checked})`,
+          `Review status: ${REVIEW_LABELS[claim.review_status] || claim.review_status}. ${checkedText(claim)}`,
           `Review notes: ${claim.review_notes}`,
           `Core claim: ${claim.core_claim}`,
           `Context: ${claim.summary}`,
@@ -242,11 +247,11 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
       {
         heading: "Two claims compared",
         lines: [
-          `Claim A: ${left.title} (${CATEGORY_LABELS[left.category]}; ${REVIEW_LABELS[left.review_status]})`,
+          `Claim A: ${left.title} (${CATEGORY_LABELS[left.category]}; ${REVIEW_LABELS[left.review_status]}; ${checkedText(left)})`,
           `  Core claim: ${left.core_claim}`,
           `  Can it be disproved? ${testability(left).label}. ${left.structure.falsifiability.what_could_disprove}`,
           `  People in the secret: ${left.structure.conspiracy_size.estimate_label}`,
-          `Claim B: ${right.title} (${CATEGORY_LABELS[right.category]}; ${REVIEW_LABELS[right.review_status]})`,
+          `Claim B: ${right.title} (${CATEGORY_LABELS[right.category]}; ${REVIEW_LABELS[right.review_status]}; ${checkedText(right)})`,
           `  Core claim: ${right.core_claim}`,
           `  Can it be disproved? ${testability(right).label}. ${right.structure.falsifiability.what_could_disprove}`,
           `  People in the secret: ${right.structure.conspiracy_size.estimate_label}`,
@@ -286,6 +291,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
     testability(c).label,
     SIZE_ORDER_LABELS[c.structure.conspiracy_size.order_of_magnitude],
     c.review_status,
+    checkedText(c),
   ]);
 
   return {
@@ -295,7 +301,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
       {
         heading: "Claims in view",
         table: {
-          head: ["Claim", "Type", "Can it be disproved?", "People in the secret", "Review status"],
+          head: ["Claim", "Type", "Can it be disproved?", "People in the secret", "Review status", "Checked"],
           rows,
           noun: "claims",
         },

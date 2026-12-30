@@ -25,6 +25,7 @@ import {
   STEP_STATUS_LABELS,
   TRAITS,
   TRAIT_UI_LABELS,
+  checkedText,
   summarizeSteps,
   testability,
 } from "../site/prompt-builder.js";
@@ -61,7 +62,8 @@ function gitDate(...paths) {
 }
 
 // ---------------------------------------------------------------- load & validate data
-const { items, failures } = validateDirectory();
+// Tests pass a folder of fixture claims as the second argument.
+const { items, failures } = validateDirectory(process.argv[3] ? path.resolve(process.argv[3]) : undefined);
 if (failures.length) {
   for (const { file, errs } of failures) {
     console.error(`Invalid claim file ${file}:`);
@@ -203,6 +205,7 @@ function claimCard(claim) {
     <span class="badge rev-subtle rev-${esc(claim.review_status)}" title="${esc(claim.review_notes)}">${esc(REVIEW_SHORT_LABELS[claim.review_status])}</span>
   </div>
   <h3><a href="/claims/${esc(claim.id)}/">${esc(claim.title)}</a></h3>
+  <p class="checked">${esc(checkedText(claim))}</p>
   <p class="core">${esc(claim.core_claim)}</p>
   ${refutedLine(claim)}
   <p class="takeaway"><strong>Takeaway:</strong> ${esc(claim.comparison_note)}</p>
@@ -363,6 +366,7 @@ function comparePage() {
         <span class="badge cat-${esc(left.category)}">${esc(CATEGORY_SHORT_LABELS[left.category])}</span>
         <span class="badge rev-subtle rev-${esc(left.review_status)}">${esc(REVIEW_SHORT_LABELS[left.review_status])}</span>
       </div>
+      <p class="checked">${esc(checkedText(left))}</p>
       ${refutedLine(left)}
       <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(left.comparison_note)}</p>
       <dl class="facts">
@@ -378,6 +382,7 @@ function comparePage() {
         <span class="badge cat-${esc(right.category)}">${esc(CATEGORY_SHORT_LABELS[right.category])}</span>
         <span class="badge rev-subtle rev-${esc(right.review_status)}">${esc(REVIEW_SHORT_LABELS[right.review_status])}</span>
       </div>
+      <p class="checked">${esc(checkedText(right))}</p>
       ${refutedLine(right)}
       <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(right.comparison_note)}</p>
       <dl class="facts">
@@ -546,8 +551,9 @@ ${notMarkedTraits.map(renderTraitCard).join("\n")}
 <div class="badge-row">
   <span class="badge cat-${esc(claim.category)}">${esc(CATEGORY_SHORT_LABELS[claim.category])}</span>
   <span class="badge">${esc(claim.timeframe)}</span>
-  <span class="badge rev-subtle rev-${esc(claim.review_status)}">${esc(REVIEW_SHORT_LABELS[claim.review_status])} · checked ${esc(claim.last_checked)}</span>
+  <span class="badge rev-subtle rev-${esc(claim.review_status)}">${esc(REVIEW_SHORT_LABELS[claim.review_status])}</span>
 </div>
+<p class="checked">${esc(checkedText(claim))}</p>
 <p class="lead">${esc(claim.core_claim)}</p>
 ${refutedLine(claim, claim.refuted_by ? ` ${citeLinks(claim.refuted_by.source_ids)}` : "")}
 
@@ -826,6 +832,7 @@ function buildCsv(list) {
     "category",
     "review_status",
     "last_checked",
+    "checked_by",
     "core_claim",
     "falsifiability_level",
     "what_could_disprove",
@@ -845,7 +852,8 @@ function buildCsv(list) {
     c.timeframe,
     c.category,
     c.review_status,
-    c.last_checked,
+    c.last_checked ?? "Not checked yet",
+    c.checked_by,
     c.core_claim,
     c.structure.falsifiability.level,
     c.structure.falsifiability.what_could_disprove,
