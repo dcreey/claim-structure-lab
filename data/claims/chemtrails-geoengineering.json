@@ -1,53 +1,65 @@
 {
   "id": "chemtrails-geoengineering",
-  "title": "Commercial Contrails Are Secret 'Chemtrails' Spraying Programs",
-  "timeframe": "1996–present",
+  "title": "Aircraft Trails Are Secret 'Chemtrails'",
+  "timeframe": "Spread with the internet; ongoing",
   "category": "unproven_or_untestable",
-  "core_claim": "Long-lasting white trails left behind high-altitude aircraft are not normal ice-crystal condensation trails (contrails), but a covert, large-scale atmospheric spraying program conducted by governments or elites for weather control, population control, or poisoning.",
-  "summary": "Since the late 1990s, 'chemtrail' claims have argued that persistent crisscrossing aircraft trails in the sky prove an undisclosed spraying program. Atmospheric physics documented by EPA, FAA, NOAA, and NASA explains that jet exhaust water vapor forms ice crystals that persist and spread whenever upper-tropospheric air is cold and humid. In a 2016 survey in Environmental Research Letters, 76 of 77 atmospheric chemists and geochemists reported encountering no evidence of a secret large-scale atmospheric spraying program.",
-  "comparison_note": "Highlights how ordinary physical variation (upper-altitude humidity controlling how long contrails persist) gets re-interpreted as hidden intent, and how an expert consensus survey directly addressing proponents' own soil, snow, and sky samples still leaves the belief unchanged.",
+  "core_claim": "The long white trails behind aircraft are not ordinary condensation trails (contrails). They are chemicals sprayed in secret, to control the population, minds or the weather.",
+  "summary": "The US Environmental Protection Agency (EPA) explains that the trails form when water vapor from jet engines freezes into ice crystals. In dry air they vanish in seconds or minutes. In humid air they can last longer than a day, spread out, and form grids or crosses. In 2016 researchers asked 77 atmospheric scientists whether they had come across evidence of a secret large-scale spraying program; 76 said they had not.",
+  "comparison_note": "Whether a trail lasts depends on how humid the air is. Seeing long trails or grid patterns is not, by itself, a sign of spraying.",
   "review_status": "ai-drafted",
-  "review_notes": "Drafted by AI from Shearer et al. (2016), EPA/FAA/NOAA/NASA contrail documentation, and Lewandowsky & Cook (2020). Not yet checked by a human reviewer or tested across independent human raters.",
-  "last_checked": "2026-12-29",
+  "review_notes": "Drafted by AI. On 2026-12-30 an AI opened the sources below and rewrote this entry to say only what they say. No person has checked it yet. The journal's site refused to open the 2016 survey paper itself, so we cite the university's own summary of it.",
+  "last_checked": "2026-12-30",
+  "checked_by": "an AI model (Claude)",
   "structure": {
     "falsifiability": {
       "level": "partly_falsifiable",
-      "what_could_disprove": "Atmospheric measurements matching persistent trails to upper-air humidity, chemical analyses of contrail samples showing ordinary jet exhaust and water ice, and inspections of commercial airliners finding no secret spraying tanks or nozzles.",
-      "evidence": "Shearer et al. (2016) directly tested proponents' own cited lab reports and photographs with 77 independent atmospheric scientists—76 of 77 found the data fully explained by normal contrails and background geochemistry—yet chemtrail narratives persist by discounting scientific experts.",
-      "source_ids": ["shearer-2016-erl", "epa-contrails"]
+      "what_could_disprove": "Showing that ordinary jet exhaust and humid air explain the trails. That tests what the trails are; no test can rule out every secret program anywhere.",
+      "evidence": "The EPA explains why trails form, why some last and why they can form grids. The 2016 survey asked experts about evidence for a secret program: 76 of 77 had not come across any. That is what experts have seen, not proof that nothing exists.",
+      "source_ids": [
+        "epa-contrails",
+        "uci-2016-survey"
+      ]
     },
     "conspiracy_size": {
-      "estimate_label": "Tens to hundreds of thousands of aviation workers, fuel suppliers, and atmospheric scientists worldwide",
-      "order_of_magnitude": "hundreds_of_thousands_plus",
+      "estimate_label": "Not known: no source we read gives a number",
+      "order_of_magnitude": "unknown",
       "who_would_need_to_know": [
-        "Commercial and military aircraft mechanics, maintenance crews, and aerospace manufacturers",
-        "Chemical manufacturers, airport refueling staff, and cargo/weight-and-balance engineers",
-        "Pilots, air traffic controllers, and aviation regulators across dozens of countries",
-        "Independent university atmospheric scientists and environmental laboratories worldwide"
+        "Pilots, mechanics and fuel suppliers",
+        "Companies making and delivering the chemicals",
+        "Officials and scientists who measure the air"
       ],
-      "notes": "Maintaining covert spraying hardware and millions of tons of chemical payloads across global commercial aviation would involve tens of thousands of routine maintenance and logistics personnel, yet no verified hardware, chemical supply chain, or operational order has surfaced.",
-      "source_ids": ["shearer-2016-erl", "epa-contrails"]
+      "notes": "The groups above are our own reasoning, not a count from a source.",
+      "source_ids": [
+        "epa-contrails"
+      ]
     },
     "unproven_steps": {
-      "summary": "Stacks multiple unverified claims on top of a well-understood meteorological phenomenon (ice-crystal contrail persistence in cold, humid upper air).",
+      "summary": "The claim needs ordinary contrails not to explain the trails, and needs a hidden spraying program that does.",
       "steps": [
         {
-          "step": "Persistent trails behind jets require an explanation beyond normal ice-crystal condensation in humid upper-tropospheric air.",
+          "step": "Trails that last a long time can't be ordinary contrails.",
           "status": "unproven",
-          "note": "EPA, FAA, NOAA, and NASA contrail physics explain persistent spreading contrails via temperature and relative humidity at cruise altitude.",
-          "source_ids": ["epa-contrails"]
+          "note": "The EPA says contrails persist and grow when the air at that height is humid, and can last longer than a day.",
+          "source_ids": [
+            "epa-contrails"
+          ]
         },
         {
-          "step": "Elevated aluminum, barium, or strontium readings cited in some rainwater or soil samples came from secret aircraft spraying rather than ordinary crustal dust or lab contamination.",
+          "step": "Metals found in soil, water or snow samples came from aircraft.",
           "status": "unproven",
-          "note": "In Shearer et al. (2016), independent geochemists reviewed proponents' cited samples and found them consistent with normal background soil/dust levels or sampling errors.",
-          "source_ids": ["shearer-2016-erl"]
+          "note": "Scientists in the 2016 survey said the sampling methods recommended by chemtrail groups may cause the results, for example jars with metal lids.",
+          "source_ids": [
+            "uci-2016-survey"
+          ]
         },
         {
-          "step": "A global fleet of aircraft is secretly fitted with concealed tanks and nozzles operated without leaks from mechanics, pilots, or manufacturers.",
+          "step": "Governments, the military and airlines are secretly spraying.",
           "status": "unproven",
-          "note": "No verified covert spraying system on a commercial airliner has been documented.",
-          "source_ids": ["shearer-2016-erl", "epa-contrails"]
+          "note": "76 of 77 scientists surveyed had not come across evidence of such a program. The EPA says the federal government is not aware of a contrail ever being made on purpose over the United States to change the weather or climate.",
+          "source_ids": [
+            "uci-2016-survey",
+            "epa-contrails"
+          ]
         }
       ]
     }
@@ -55,71 +67,70 @@
   "traits": {
     "contradictory": {
       "status": "unclear",
-      "explanation": "Different proponents assign incompatible purposes to the alleged spraying—ranging from weather modification and solar geoengineering to mind control or depopulation—though individual advocates often focus on one motive.",
-      "evidence": "Shearer et al. (2016) note that alleged purposes vary widely across proponents (weather modification, psychological manipulation, human population control, biological/chemical warfare).",
-      "source_ids": ["shearer-2016-erl"]
+      "explanation": "Believers give different reasons for the spraying: food supply, population control, weather. Our sources don't show the same people holding reasons that conflict.",
+      "source_ids": [
+        "uci-2016-survey"
+      ]
     },
     "overriding_suspicion": {
-      "status": "marked",
-      "explanation": "Routine meteorological explanations from EPA, FAA, NOAA, NASA, and independent academic atmospheric chemists are rejected out of hand as official cover stories.",
-      "evidence": "Both the joint EPA/FAA/NOAA/NASA factsheet and the 77-expert survey in Shearer et al. (2016) document that proponents distrust official aviation and atmospheric agencies regardless of the physical data presented.",
-      "source_ids": ["shearer-2016-erl", "epa-contrails", "handbook-2020"]
+      "status": "unclear",
+      "explanation": "The university summary says belief in chemtrails grew alongside public distrust of elites and institutions. It doesn't show believers rejecting evidence only because it is official.",
+      "source_ids": [
+        "uci-2016-survey"
+      ]
     },
     "nefarious_intent": {
       "status": "marked",
-      "explanation": "Assumes a vast, secret coalition is deliberately spraying populations or manipulating the atmosphere for sinister ends—including poisoning or population control—without documentary proof.",
-      "evidence": "Shearer et al. (2016) document that chemtrail theories routinely assume covert malevolent aims such as population control or biological/chemical harm.",
-      "source_ids": ["shearer-2016-erl", "handbook-2020"]
+      "explanation": "The people supposedly behind it are said to want to harm or control the public.",
+      "quote": "for a variety of nefarious purposes, including population control, mind control, or attempts to geoengineer Earth or modify the weather",
+      "evidence": "The EPA describes the term as a claim of deliberate release for harmful ends. A co-author of the 2016 survey also describes it as a claim of a \"nefarious program to poison the planet from the skies\".",
+      "source_ids": [
+        "epa-contrails",
+        "uci-2016-survey"
+      ]
     },
     "something_must_be_wrong": {
-      "status": "marked",
-      "explanation": "When individual photographs (such as aircraft ballast-barrel flight-test interiors) or soil tests are explained, proponents maintain that persistent trails still prove some covert spraying program must exist.",
-      "evidence": "Shearer et al. (2016) specifically evaluated the most frequently cited photographs and lab tests; refuting those exhibits leaves the core 'something is being sprayed' belief intact.",
-      "source_ids": ["shearer-2016-erl", "handbook-2020"]
+      "status": "unclear",
+      "explanation": "We found no source that follows what believers do after one photo or test is explained.",
+      "source_ids": []
     },
     "persecuted_victim": {
       "status": "unclear",
-      "explanation": "Some advocates frame skepticism as suppression, while others primarily organize around citizen sky-watching and soil sampling.",
-      "evidence": "Published studies focus more on scientific misinterpretation and distrust of agencies than on organized persecution narratives.",
-      "source_ids": ["shearer-2016-erl"]
+      "explanation": "We found no source showing believers presenting themselves as persecuted.",
+      "source_ids": []
     },
     "immune_to_evidence": {
-      "status": "marked",
-      "explanation": "Independent atmospheric science reviews and agency factsheets confirming normal contrail physics are treated as proof that scientists and regulators are complicit in hiding the spraying.",
-      "evidence": "In Shearer et al. (2016), 98.7% of surveyed atmospheric experts (76 of 77) found no evidence of a secret spraying program; chemtrail advocates routinely dismiss such expert findings as part of the cover-up.",
-      "source_ids": ["shearer-2016-erl", "handbook-2020"]
+      "status": "unclear",
+      "explanation": "One of the survey's authors said he didn't expect to sway \"hardcore adherents\". That is a prediction, not evidence of how they answer.",
+      "source_ids": [
+        "uci-2016-survey"
+      ]
     },
     "reinterpreting_randomness": {
       "status": "marked",
-      "explanation": "Everyday air-traffic corridors crossing at different altitudes and normal shifts in upper-atmosphere humidity—causing one jet's trail to fade quickly while another persists—are interpreted as deliberate grid-spraying patterns.",
-      "evidence": "The EPA/FAA/NOAA/NASA Contrails Factsheet explains how small altitude and humidity differences naturally create persistent versus short-lived trails that chemtrail claims treat as intentional spraying.",
-      "source_ids": ["epa-contrails", "shearer-2016-erl"]
+      "explanation": "An ordinary effect of humid air is read as a deliberate act.",
+      "evidence": "The EPA says some people use the word \"to inaccurately claim that contrails resulting from routine air traffic are actually an intentional release\" of chemicals. It explains that grids, crosses and long-lasting trails come from weather and flight paths.",
+      "source_ids": [
+        "epa-contrails"
+      ]
     }
   },
   "sources": [
     {
-      "id": "shearer-2016-erl",
-      "title": "Quantifying expert consensus against the existence of a secret, large-scale atmospheric spraying program",
-      "publisher": "Environmental Research Letters (Shearer, West, Caldeira & Davis)",
-      "year": 2016,
-      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/11/8/084011",
-      "type": "peer-reviewed"
-    },
-    {
       "id": "epa-contrails",
-      "title": "Aircraft Contrails Factsheet (EPA / FAA / NOAA / NASA)",
-      "publisher": "U.S. Environmental Protection Agency",
-      "year": 2000,
-      "url": "https://www.epa.gov/sites/default/files/2016-08/documents/contrails-fact-sheet.pdf",
+      "title": "Information on Contrails from Aircraft",
+      "publisher": "US Environmental Protection Agency (EPA)",
+      "year": 2026,
+      "url": "https://www.epa.gov/regulations-emissions-vehicles-and-engines/information-contrails-aircraft",
       "type": "scientific-agency"
     },
     {
-      "id": "handbook-2020",
-      "title": "The Conspiracy Theory Handbook",
-      "publisher": "Center for Climate Change Communication, George Mason University (Lewandowsky & Cook)",
-      "year": 2020,
-      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
-      "type": "handbook"
+      "id": "uci-2016-survey",
+      "title": "Surveyed scientists debunk chemtrails conspiracy theory (summary of Shearer, West, Caldeira & Davis, 2016)",
+      "publisher": "University of California, Irvine",
+      "year": 2016,
+      "url": "https://news.uci.edu/2016/08/12/surveyed-scientists-debunk-chemtrails-conspiracy-theory/",
+      "type": "university"
     }
   ]
 }

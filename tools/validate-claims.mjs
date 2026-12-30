@@ -65,7 +65,7 @@ export const TRAIT_META = {
 const CATEGORIES = new Set(["proven_conspiracy", "unproven_or_untestable"]);
 const REVIEW_STATUSES = new Set(["ai-drafted", "human-checked", "inter-rater-tested"]);
 const FALSIFIABILITY_LEVELS = new Set(["falsifiable", "partly_falsifiable", "unfalsifiable"]);
-const SIZE_ORDERS = new Set(["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus"]);
+const SIZE_ORDERS = new Set(["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus", "unknown"]);
 const STEP_STATUSES = new Set(["documented", "disputed", "unproven"]);
 const TRAIT_STATUSES = new Set(["marked", "not_marked", "unclear"]);
 const SOURCE_TYPES = new Set([
@@ -75,6 +75,10 @@ const SOURCE_TYPES = new Set([
   "peer-reviewed",
   "handbook",
   "scientific-agency",
+  "preprint",
+  "university",
+  "museum",
+  "fact-check",
 ]);
 const TOP_KEYS = new Set([
   "id",
@@ -87,6 +91,7 @@ const TOP_KEYS = new Set([
   "review_status",
   "review_notes",
   "last_checked",
+  "checked_by",
   "structure",
   "traits",
   "sources",
@@ -160,8 +165,13 @@ export function validateClaim(doc, filename = null) {
   checkStr(doc.comparison_note, 30, 800, "comparison_note", errs);
   if (!REVIEW_STATUSES.has(doc.review_status)) errs.push(`review_status: invalid value "${doc.review_status}"`);
   checkStr(doc.review_notes, 15, 600, "review_notes", errs);
-  if (typeof doc.last_checked !== "string" || !DATE_RE.test(doc.last_checked)) {
-    errs.push(`last_checked: expected YYYY-MM-DD`);
+  if (doc.last_checked === null) {
+    if (doc.checked_by !== null) errs.push("checked_by: must be null when last_checked is null");
+  } else {
+    if (typeof doc.last_checked !== "string" || !DATE_RE.test(doc.last_checked)) {
+      errs.push("last_checked: expected YYYY-MM-DD, or null for not checked yet");
+    }
+    checkStr(doc.checked_by, 2, 120, "checked_by (who or what checked it)", errs);
   }
 
   // Sources
@@ -182,7 +192,7 @@ export function validateClaim(doc, filename = null) {
       else sourceIds.add(s.id);
       checkStr(s.title, 4, 240, `${p}.title`, errs);
       checkStr(s.publisher, 2, 160, `${p}.publisher`, errs);
-      if (!Number.isInteger(s.year) || s.year < 1900 || s.year > 2100) errs.push(`${p}.year: expected integer 1900-2100`);
+      if (s.year !== null && (!Number.isInteger(s.year) || s.year < 1900 || s.year > 2100)) errs.push(`${p}.year: expected integer 1900-2100, or null when the page gives no date`);
       if (typeof s.url !== "string" || !HTTPS_RE.test(s.url)) errs.push(`${p}.url: must be a valid https:// URL`);
       if (!SOURCE_TYPES.has(s.type)) errs.push(`${p}.type: invalid value "${s.type}"`);
     });
@@ -300,6 +310,16 @@ export function validateClaim(doc, filename = null) {
           errs.push(`${p}: marked trait MUST cite at least one source_id`);
         }
       }
+    }
+  }
+
+  // A source nobody cites is a credit for nothing; a bare homepage can't show a fact.
+  if (Array.isArray(doc.sources)) {
+    const cited = new Set([...JSON.stringify([doc.structure, doc.traits, doc.evidence]).matchAll(/"([a-z0-9]+(?:-[a-z0-9]+)*)"/g)].map((m) => m[1]));
+    for (const s of doc.sources) {
+      if (!s || typeof s.id !== "string" || typeof s.url !== "string") continue;
+      if (!cited.has(s.id)) errs.push(`sources: "${s.id}" is listed but never cited`);
+      if (/^https:\/\/[^/]+\/?$/.test(s.url)) errs.push(`sources: "${s.id}" links to a bare homepage, not the page with the fact`);
     }
   }
 

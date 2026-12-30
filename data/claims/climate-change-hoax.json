@@ -1,52 +1,63 @@
 {
   "id": "climate-change-hoax",
-  "title": "Human-Caused Climate Change Is a Global Scientific Hoax",
+  "title": "Climate Change Is a Hoax by Scientists",
   "timeframe": "1990s–present",
   "category": "unproven_or_untestable",
-  "core_claim": "Climate scientists across the world fabricated or systematically manipulated global temperature records and climate models as a coordinated hoax to secure research grants or enable global political control.",
-  "summary": "Separate from legitimate policy debates over energy or carbon pricing, the 'climate hoax' claim asserts that the physical evidence of human-driven warming itself is fraudulent. Independent surface, ocean, ice, and satellite datasets maintained by agencies in dozens of countries—synthesized in IPCC AR6—confirm human-caused warming. Peer-reviewed research by Lewandowsky, Cook & Lloyd (2018) specifically analyzed how climate-hoax arguments exhibit contradictory sub-claims, while Grimes (2016) modeled the sheer number of scientists who would have to sustain a global data-fabrication conspiracy.",
-  "comparison_note": "Pairs powerfully beside the proven Tobacco Industry Disinformation case: whereas a few dozen corporate executives left millions of discoverable memos manufacturing doubt, claiming climate science itself is a hoax requires ~405,000 independent researchers worldwide to secretly fake matching physical measurements across thermometers, oceans, glaciers, and satellites.",
+  "core_claim": "Scientists made up or faked the evidence that people are warming the climate, to get research money or for political ends.",
+  "summary": "This is about the claim that the evidence is fake, not about what to do about climate change. NASA says evidence from ice cores, rocks, tree rings, satellites and instruments all shows a changing climate, and that human activity is the main cause. In 2009, emails stolen from climate scientists were said to prove cheating. Nine independent investigations found those accusations groundless.",
+  "comparison_note": "The accusation of cheating was investigated nine times and found groundless. The evidence for warming also comes from many separate kinds of measurement.",
   "review_status": "ai-drafted",
-  "review_notes": "Drafted by AI from Lewandowsky, Cook & Lloyd (2018), Grimes (2016), Lewandowsky & Cook (2020), and IPCC AR6. Not yet checked by a human reviewer or tested across independent human raters.",
-  "last_checked": "2026-12-29",
+  "review_notes": "Drafted by AI. On 2026-12-30 an AI opened every source below and rewrote this entry to say only what they say. No person has checked it yet. The main study looks at arguments against climate science in general, not only at people who call it a hoax.",
+  "last_checked": "2026-12-30",
+  "checked_by": "an AI model (Claude)",
   "structure": {
     "falsifiability": {
-      "level": "unfalsifiable",
-      "what_could_disprove": "Independent temperature reconstructions by outside skeptics (such as Berkeley Earth), multiple competing national weather agencies, satellite measurements, ocean heat content, and glacier retreat records—all independently replicating the warming trend.",
-      "evidence": "Multiple independent international observing networks compiled in IPCC AR6 WG1 reproduce the same warming record, yet hoax claims remain unfalsifiable when each independent confirmation is folded into the alleged global conspiracy.",
-      "source_ids": ["ipcc-ar6-wg1", "lewandowsky-2018-synthese", "handbook-2020"]
+      "level": "falsifiable",
+      "what_could_disprove": "Investigations of the accused scientists that find no cheating, and separate kinds of measurement that show the same warming.",
+      "evidence": "Both exist. Nine independent investigations found the 2009 accusations groundless. NASA describes signs of warming in ice cores, rocks, tree rings, satellites and instruments.",
+      "source_ids": [
+        "lewandowsky-2018-synthese",
+        "nasa-climate-evidence"
+      ]
     },
     "conspiracy_size": {
-      "estimate_label": "Roughly 405,000 climate researchers, meteorologists, and scientific staff across competing nations",
-      "order_of_magnitude": "hundreds_of_thousands_plus",
+      "estimate_label": "About 29,000 climate scientists, or up to 405,000 with whole science bodies",
+      "order_of_magnitude": "tens_of_thousands",
       "who_would_need_to_know": [
-        "Tens of thousands of academic climate scientists, oceanographers, and glaciologists worldwide",
-        "National meteorological agencies across rival governments (U.S., UK, EU, Japan, China, Russia, Australia)",
-        "Satellite instrument engineers, tide-gauge operators, and university data archivists"
+        "Scientists who publish climate research",
+        "If whole organizations were in on it: science societies and NASA staff"
       ],
-      "notes": "Grimes (2016) in PLOS ONE estimated that a climate-science hoax involving ~405,000 participants would have an expected time to failure (exposure) of roughly 3.7 years—even before accounting for physical observations like melting glaciers and earlier spring blooms.",
-      "source_ids": ["grimes-2016-plos", "ipcc-ar6-wg1"]
+      "notes": "Both numbers come from one 2016 study that assumes everyone counted knew. It lists about 29,083 published climate scientists; the 405,000 adds NASA staff and members of general science societies. It estimates a leak within 26.77 years for the scientists alone, or 3.70 years for the bigger group. It is a rough model. It also counts 30,000 people, all NSA staff, for a real secret (PRISM), and says far fewer probably knew.",
+      "source_ids": [
+        "grimes-2016-plos"
+      ]
     },
     "unproven_steps": {
-      "summary": "Requires proving both global cross-agency data manipulation across competing nations and a hidden mechanism coordinating thousands of independent measurements (air, ocean, ice, satellites) to match.",
+      "summary": "The claim needs scientists to have cheated together, and many separate kinds of measurement to be faked to match.",
       "steps": [
         {
-          "step": "Independent global surface, ocean, and satellite temperature datasets were systematically altered in coordination to invent warming.",
+          "step": "Scientists worked together to fake the data.",
           "status": "unproven",
-          "note": "Independent reconstructions and raw-data audits across multiple national agencies reproduce the same warming trend summarized in IPCC AR6.",
-          "source_ids": ["ipcc-ar6-wg1"]
+          "note": "The best-known accusation, from emails stolen in 2009, was found groundless by nine independent investigations.",
+          "source_ids": [
+            "lewandowsky-2018-synthese"
+          ]
         },
         {
-          "step": "Physical indicators outside thermometer networks—such as glacier retreat, Arctic sea-ice loss, ocean heat uptake, and sea-level rise—were also faked or misreported worldwide.",
+          "step": "Ice cores, tree rings, satellites and instruments were all faked to agree.",
           "status": "unproven",
-          "note": "IPCC AR6 WG1 documents converging evidence across atmosphere, ocean, cryosphere, and biosphere observations.",
-          "source_ids": ["ipcc-ar6-wg1"]
+          "note": "NASA says they all show the signs of a changing climate.",
+          "source_ids": [
+            "nasa-climate-evidence"
+          ]
         },
         {
-          "step": "Roughly 400,000+ researchers across rival countries maintained total secrecy over decades without exposing an internal directive to fake data.",
+          "step": "The many scientific organizations that accept the evidence are wrong or in on it.",
           "status": "unproven",
-          "note": "Grimes (2016) models the survival of a conspiracy of that scale as mathematically untenable over decades.",
-          "source_ids": ["grimes-2016-plos"]
+          "note": "NASA lists scientific organizations that have publicly said people are warming the climate.",
+          "source_ids": [
+            "nasa-climate-consensus"
+          ]
         }
       ]
     }
@@ -54,46 +65,59 @@
   "traits": {
     "contradictory": {
       "status": "marked",
-      "explanation": "Climate-hoax rhetoric frequently advances mutually incompatible arguments at the same time—for example, claiming global temperature data are faked so warming is not happening, while simultaneously arguing warming is real but caused by the Sun or is beneficial.",
-      "evidence": "Lewandowsky, Cook & Lloyd (2018) in Synthese documented mutually contradictory claims (e.g., 'CO2 cannot cause warming' alongside 'warming is happening and is good') coexisting in climate-science rejection.",
-      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+      "explanation": "Arguments that can't both be true are used side by side.",
+      "quote": "temperature cannot be measured accurately but global temperatures have declined",
+      "evidence": "The handbook gives this as its example of climate denial that contradicts itself. The 2018 study says over one hundred such pairs can be found, and lists some made by the same person.",
+      "source_ids": [
+        "handbook-2020",
+        "lewandowsky-2018-synthese"
+      ]
     },
     "overriding_suspicion": {
-      "status": "marked",
-      "explanation": "Treats every major scientific academy, national weather service, and IPCC assessment as corrupt by default, dismissing peer-reviewed measurements solely because they come from mainstream science.",
-      "evidence": "Lewandowsky, Cook & Lloyd (2018) and The Conspiracy Theory Handbook (2020) document blanket institutional distrust as a primary driver of climate-hoax framing.",
-      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+      "status": "unclear",
+      "explanation": "The study cites research in which telling people that scientists agree made a small group trust scientists less. The authors say this fits with suspecting a conspiracy, but don't say it proves it.",
+      "source_ids": [
+        "lewandowsky-2018-synthese"
+      ]
     },
     "nefarious_intent": {
-      "status": "marked",
-      "explanation": "Attributes climate research findings across tens of thousands of scientists to coordinated corruption, grant-fraud, or a plot for global authoritarian control.",
-      "evidence": "Climate-hoax narratives documented in Lewandowsky & Cook (2020) assume widespread intentional fraud across the entire scientific community rather than ordinary scientific work.",
-      "source_ids": ["handbook-2020", "grimes-2016-plos"]
+      "status": "unclear",
+      "explanation": "The study reports that about 20% of US residents agreed climate change \"is a hoax perpetrated by corrupt scientists who wish to spend more taxpayer money on climate research\". That is a money motive, which our rubric counts as ordinary self-interest rather than pure evil.",
+      "source_ids": [
+        "lewandowsky-2018-synthese"
+      ]
     },
     "something_must_be_wrong": {
-      "status": "marked",
-      "explanation": "Even when specific controversies (such as stolen 2009 Climatic Research Unit emails) are investigated by multiple independent inquiries and cleared of fraud, the overarching belief that climate science must be fraudulent persists.",
-      "evidence": "Lewandowsky, Cook & Lloyd (2018) show that refuting individual contrarian objections leaves the overarching rejection of mainstream climate science unchanged.",
-      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+      "status": "unclear",
+      "explanation": "The study shows people making conflicting arguments, but doesn't follow what they conclude when one is disproved.",
+      "source_ids": [
+        "lewandowsky-2018-synthese"
+      ]
     },
     "persecuted_victim": {
       "status": "marked",
-      "explanation": "Proponents frequently cast themselves as brave 'Galileo'-style dissenters silenced by an oppressive scientific establishment, treating peer-review rejection as proof of suppression.",
-      "quote": "Conspiracy theorists perceive and present themselves as the victim of organized persecution.",
-      "evidence": "Lewandowsky & Cook (2020) highlight self-portrayal as persecuted truth-tellers as a recurring rhetorical pattern in science-denial conspiracy theories.",
-      "source_ids": ["handbook-2020", "lewandowsky-2018-synthese"]
+      "explanation": "Scientists who disagree are presented as heroes standing up to a corrupt system that persecutes them.",
+      "quote": "A parallel stream of contrarian discourse highlights the heroism of the lone contrarian scientist who dissents from the 'establishment' and fearlessly opposes 'political persecution and fraud'",
+      "evidence": "The study describes writing that praises lone scientists as heroes, often by appealing to Galileo, against a \"corrupt\" scientific establishment.",
+      "source_ids": [
+        "lewandowsky-2018-synthese"
+      ]
     },
     "immune_to_evidence": {
       "status": "marked",
-      "explanation": "Multiple independent reviews clearing scientists of misconduct and independent temperature datasets confirming warming are re-interpreted as proof that the reviewers and agencies are in on the cover-up.",
-      "evidence": "Lewandowsky, Cook & Lloyd (2018) analyze how self-sealing conspiratorial reasoning absorbs disconfirming audits and independent datasets as further evidence of collusion.",
-      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+      "explanation": "Findings that cleared the scientists were treated as part of the cover-up.",
+      "quote": "evidence against a conspiratorial belief is reinterpreted as evidence for that belief",
+      "evidence": "After nine investigations found the 2009 accusations groundless, blog activity about them more than doubled between 2010 and 2013, and a US Representative called the findings a \"whitewash\".",
+      "source_ids": [
+        "lewandowsky-2018-synthese"
+      ]
     },
     "reinterpreting_randomness": {
-      "status": "marked",
-      "explanation": "Routine technical adjustments to weather-station instruments, short-term cold snaps, or ordinary email jargon ('trick' meaning a mathematical technique) are read as smoking-gun proof of deliberate fraud.",
-      "evidence": "Lewandowsky, Cook & Lloyd (2018) note how routine scientific practices and normal climate variability are re-interpreted as intentional deception.",
-      "source_ids": ["lewandowsky-2018-synthese", "handbook-2020"]
+      "status": "unclear",
+      "explanation": "The stolen emails were read as proof of cheating and later found not to be. The study doesn't describe this as reading meaning into chance events.",
+      "source_ids": [
+        "lewandowsky-2018-synthese"
+      ]
     }
   },
   "sources": [
@@ -106,28 +130,36 @@
       "type": "peer-reviewed"
     },
     {
+      "id": "handbook-2020",
+      "title": "The Conspiracy Theory Handbook, page 5",
+      "publisher": "Stephan Lewandowsky & John Cook",
+      "year": 2020,
+      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
+      "type": "handbook"
+    },
+    {
+      "id": "nasa-climate-evidence",
+      "title": "Evidence (climate change)",
+      "publisher": "NASA",
+      "year": 2026,
+      "url": "https://science.nasa.gov/climate-change/evidence/",
+      "type": "scientific-agency"
+    },
+    {
+      "id": "nasa-climate-consensus",
+      "title": "Scientific Consensus",
+      "publisher": "NASA",
+      "year": 2026,
+      "url": "https://science.nasa.gov/climate-change/scientific-consensus/",
+      "type": "scientific-agency"
+    },
+    {
       "id": "grimes-2016-plos",
       "title": "On the Viability of Conspiratorial Beliefs",
       "publisher": "PLOS ONE (David Robert Grimes)",
       "year": 2016,
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147905",
       "type": "peer-reviewed"
-    },
-    {
-      "id": "handbook-2020",
-      "title": "The Conspiracy Theory Handbook",
-      "publisher": "Center for Climate Change Communication, George Mason University (Lewandowsky & Cook)",
-      "year": 2020,
-      "url": "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
-      "type": "handbook"
-    },
-    {
-      "id": "ipcc-ar6-wg1",
-      "title": "Climate Change 2021: The Physical Science Basis (AR6 Working Group I)",
-      "publisher": "Intergovernmental Panel on Climate Change (IPCC)",
-      "year": 2021,
-      "url": "https://www.ipcc.ch/report/ar6/wg1/",
-      "type": "scientific-agency"
     }
   ]
 }

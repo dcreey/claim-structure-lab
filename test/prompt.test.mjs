@@ -22,7 +22,7 @@ test("buildClaimView builds a capped, sourced LabAiCopy text with all 7 traits i
   const view = buildClaimView(watergate);
   const text = LabAiCopy.build(view);
   assert.ok(text.length > 500 && text.length <= LabAiCopy.MAX_TEXT);
-  assert.match(text, /Watergate Break-In and White House Cover-Up/);
+  assert.ok(text.includes(watergate.title));
   assert.match(text, /AI-drafted \(not yet human-checked\)/);
   assert.match(text, /no total score/i);
   for (const t of TRAITS) assert.match(text, new RegExp(t.name));
@@ -33,8 +33,8 @@ test("buildClaimView builds a capped, sourced LabAiCopy text with all 7 traits i
 test("buildCompareView compares two claims side by side without any total score or truth verdict", () => {
   const view = buildCompareView(watergate, apollo);
   const text = LabAiCopy.build(view);
-  assert.match(text, /Watergate Break-In and White House Cover-Up/);
-  assert.match(text, /Apollo Moon Landings Were Staged on Earth/);
+  assert.ok(text.includes(watergate.title));
+  assert.ok(text.includes(apollo.title));
   assert.match(text, /Falsifiability/);
   assert.match(text, /Conspiracy size/);
   assert.match(text, /without calculating a total score or ruling either true or false/i);

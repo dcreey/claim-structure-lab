@@ -17,7 +17,7 @@ import { TRAIT_KEYS, TRAIT_META } from "./validate-claims.mjs";
 
 export const TRAIT_LABELS = ["marked", "not_marked", "unclear"];
 export const FALSIFIABILITY_LABELS = ["falsifiable", "partly_falsifiable", "unfalsifiable"];
-export const SIZE_ORDER_LABELS = ["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus"];
+export const SIZE_ORDER_LABELS = ["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus", "unknown"];
 
 const round = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10000) / 10000);
 

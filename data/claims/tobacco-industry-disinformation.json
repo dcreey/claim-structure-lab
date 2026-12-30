@@ -1,108 +1,126 @@
 {
   "id": "tobacco-industry-disinformation",
-  "title": "Tobacco Industry Campaign to Obscure Smoking Risks",
-  "timeframe": "1953–2006",
+  "title": "Tobacco Companies Hid the Risks of Smoking",
+  "timeframe": "1953–2000",
   "category": "proven_conspiracy",
-  "core_claim": "Major U.S. tobacco companies knew from internal research that cigarettes caused disease and addiction, yet coordinated a decades-long public-relations and legal campaign to manufacture scientific doubt.",
-  "summary": "Beginning with a December 1953 meeting of tobacco executives at New York's Plaza Hotel and the resulting 1954 'Frank Statement to Cigarette Smokers,' major U.S. cigarette makers created the Tobacco Industry Research Committee and publicly disputed the link between smoking and cancer while internal memos acknowledged both carcinogenicity and nicotine addiction. Litigation, whistleblowers, the 1998 Master Settlement Agreement, and Judge Gladys Kessler's 2006 federal RICO ruling in United States v. Philip Morris USA, Inc. placed millions of internal corporate documents into the public UCSF Truth Tobacco Industry Documents library.",
-  "comparison_note": "A proven corporate conspiracy with clear financial motives—and an instructive contrast with 'climate hoax' claims: here, a small group of rival executives coordinated messaging to protect profits, leaving behind millions of discoverable internal memos and a federal civil RICO verdict.",
+  "core_claim": "The big US cigarette companies knew that smoking caused disease and was addictive, and worked together for decades to make the public doubt it.",
+  "summary": "On December 14, 1953, cigarette company executives met at the Plaza Hotel in New York to plan an answer to news about smoking and health. On January 4, 1954, they ran a full-page advertisement, \"A Frank Statement to Cigarette Smokers\", in 448 newspapers. The US government sued in 1999. In August 2006 a federal judge ruled that the companies had broken a law against organized fraud (RICO), and an appeals court upheld most of the ruling in 2009.",
+  "comparison_note": "A lawsuit forced the companies to hand over their own files, and the files contradicted what they had told the public.",
   "review_status": "ai-drafted",
-  "review_notes": "Drafted by AI from U.S. Department of Justice litigation records and the UCSF Truth Tobacco Industry Documents archive. Not yet checked by a human reviewer or tested across independent human raters.",
-  "last_checked": "2026-12-29",
+  "review_notes": "Drafted by AI. On 2026-12-30 an AI opened both sources below and rewrote this entry to say only what they say. It searched the 1,682-page ruling for the facts used here and did not read all of it. No person has checked it yet.",
+  "last_checked": "2026-12-30",
+  "checked_by": "an AI model (Claude)",
   "structure": {
     "falsifiability": {
       "level": "falsifiable",
-      "what_could_disprove": "Internal corporate laboratory studies and executive correspondence showing cigarette makers genuinely believed smoking was non-addictive and harmless, or acted independently without coordinated messaging.",
-      "evidence": "Court-ordered discovery produced millions of dated internal laboratory reports, executive memos, and PR strategy documents that directly contradicted the companies' public statements.",
-      "source_ids": ["ucsf-tobacco-archive", "doj-philip-morris-archive"]
+      "what_could_disprove": "Company files showing that executives believed what they told the public about smoking.",
+      "evidence": "The files showed the opposite. The judge found that \"for decades Defendants knew and internally acknowledged that nicotine is an addictive drug\".",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     },
     "conspiracy_size": {
-      "estimate_label": "Dozens to low hundreds of tobacco executives, outside PR firms, and legal counsel",
-      "order_of_magnitude": "hundreds",
+      "estimate_label": "Not known: no source we read gives a number",
+      "order_of_magnitude": "unknown",
       "who_would_need_to_know": [
-        "CEOs and senior executives of major U.S. tobacco manufacturers",
-        "Tobacco Industry Research Committee / Tobacco Institute leadership and PR consultants",
-        "Corporate legal counsel and internal research directors"
+        "Executives at the cigarette companies",
+        "Their lawyers and public relations firm",
+        "Staff of the industry's research and lobbying groups"
       ],
-      "notes": "Corporate secrecy was reinforced by legal privilege and financial incentives, yet broke down through leaked files, insider whistleblowers (such as Jeffrey Wigand and Merrell Williams), state attorneys general lawsuits, and federal civil discovery.",
-      "source_ids": ["ucsf-tobacco-archive", "doj-philip-morris-archive"]
+      "notes": "The government sued nine cigarette makers and two trade organizations. That is a count of organizations, not people.",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     },
     "unproven_steps": {
-      "summary": "Both the internal scientific knowledge and the coordinated public doubt campaign were established in federal court findings and millions of archived corporate records.",
+      "summary": "Both what the companies knew and how they worked together were found proven in court.",
       "steps": [
         {
-          "step": "Internal tobacco company research recognized nicotine's addictive properties and smoking's health harms decades before public admission.",
+          "step": "The companies knew that smoking was addictive and harmful.",
           "status": "documented",
-          "note": "Documented across internal company research files archived at UCSF and cited in United States v. Philip Morris USA, Inc.",
-          "source_ids": ["ucsf-tobacco-archive", "doj-philip-morris-archive"]
+          "note": "The judge found this in the companies' own internal documents.",
+          "source_ids": [
+            "us-v-philip-morris-2006",
+            "doj-petition-2010"
+          ]
         },
         {
-          "step": "Major manufacturers coordinated public statements and industry-funded research organizations to maintain controversy over smoking risks.",
+          "step": "They worked together to make the public doubt it.",
           "status": "documented",
-          "note": "Established by internal PR memoranda and federal RICO findings in United States v. Philip Morris USA, Inc. (449 F. Supp. 2d 1, 2006).",
-          "source_ids": ["doj-philip-morris-archive", "doj-philip-morris-petition"]
+          "note": "The judge found a scheme to deceive the public. In 2009 an appeals court upheld that finding for all except two trade organizations.",
+          "source_ids": [
+            "us-v-philip-morris-2006",
+            "doj-petition-2010"
+          ]
         }
       ]
     }
   },
   "traits": {
     "contradictory": {
-      "status": "not_marked",
-      "explanation": "The public-health and legal case against the tobacco companies remained consistent across decades of epidemiology and matched what internal corporate files later revealed.",
-      "source_ids": ["doj-philip-morris-archive"]
+      "status": "unclear",
+      "explanation": "Our sources describe what was proved in court, not how critics of the companies argued before the files came out.",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     },
     "overriding_suspicion": {
       "status": "not_marked",
-      "explanation": "Skepticism focused specifically on industry-funded PR statements that contradicted independent medical evidence, while relying on peer-reviewed epidemiology, courts, and discovery.",
-      "source_ids": ["doj-philip-morris-archive", "ucsf-tobacco-archive"]
+      "explanation": "The court weighed the companies' own files and both sides' witnesses.",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     },
     "nefarious_intent": {
       "status": "not_marked",
-      "explanation": "The motive was ordinary and documented—protecting multibillion-dollar cigarette sales and limiting legal liability—not an unexplained desire to cause harm for its own sake.",
-      "source_ids": ["ucsf-tobacco-archive", "doj-philip-morris-archive"]
+      "explanation": "The motive was money, and it was documented: the judge wrote of a \"single-minded focus on their financial success\".",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     },
     "something_must_be_wrong": {
       "status": "not_marked",
-      "explanation": "Specific legal claims were tested in court against concrete exhibits and witnesses, with courts upholding findings supported by the record and rejecting remedies not permitted by statute.",
-      "source_ids": ["doj-philip-morris-petition"]
+      "explanation": "Each accusation was tested separately, and some failed: in 2009 the appeals court reversed the ruling against two trade organizations.",
+      "source_ids": [
+        "doj-petition-2010"
+      ]
     },
     "persecuted_victim": {
-      "status": "not_marked",
-      "explanation": "The documented case rested on corporate memos and trial exhibits rather than treating skepticism as proof of truth.",
-      "source_ids": ["doj-philip-morris-archive"]
+      "status": "unclear",
+      "explanation": "Our sources don't describe critics presenting themselves as persecuted.",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     },
     "immune_to_evidence": {
       "status": "not_marked",
-      "explanation": "Litigants and researchers submitted internal records to adversarial court review, where every factual finding had to survive cross-examination and appeal.",
-      "source_ids": ["doj-philip-morris-archive", "doj-philip-morris-petition"]
+      "explanation": "The accusation was tested in a trial where the companies could answer it, and then on appeal.",
+      "source_ids": [
+        "us-v-philip-morris-2006",
+        "doj-petition-2010"
+      ]
     },
     "reinterpreting_randomness": {
       "status": "not_marked",
-      "explanation": "Evidence consisted of dated memos, meeting notes, and financial records rather than pattern-finding in unrelated coincidences.",
-      "source_ids": ["ucsf-tobacco-archive"]
+      "explanation": "The findings rest on dated documents and testimony, not on coincidences.",
+      "source_ids": [
+        "us-v-philip-morris-2006"
+      ]
     }
   },
   "sources": [
     {
-      "id": "ucsf-tobacco-archive",
-      "title": "Truth Tobacco Industry Documents Library",
-      "publisher": "University of California, San Francisco (UCSF)",
-      "year": 2024,
-      "url": "https://www.industrydocuments.ucsf.edu/tobacco/",
-      "type": "archive"
-    },
-    {
-      "id": "doj-philip-morris-archive",
-      "title": "United States v. Philip Morris USA, Inc. — Case Archive and Supporting Files",
-      "publisher": "U.S. Department of Justice",
+      "id": "us-v-philip-morris-2006",
+      "title": "United States v. Philip Morris USA, Inc., Amended Final Opinion",
+      "publisher": "US District Court for the District of Columbia (copy at US Department of Justice)",
       "year": 2006,
-      "url": "https://www.justice.gov/civil/file/954316/download",
+      "url": "https://www.justice.gov/sites/default/files/civil/legacy/2014/09/11/amended%20opinion_0.pdf",
       "type": "court-record"
     },
     {
-      "id": "doj-philip-morris-petition",
-      "title": "United States v. Philip Morris USA, Inc. — Petition for a Writ of Certiorari",
-      "publisher": "U.S. Department of Justice, Office of the Solicitor General",
+      "id": "doj-petition-2010",
+      "title": "United States v. Philip Morris USA, Inc., Petition for a Writ of Certiorari",
+      "publisher": "US Department of Justice, Office of the Solicitor General",
       "year": 2010,
       "url": "https://www.justice.gov/osg/brief/united-states-v-philip-morris-usa-inc-petition",
       "type": "court-record"

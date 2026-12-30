@@ -41,6 +41,7 @@ test("all curated claims in data/claims/ pass validation and cover both comparis
 test("validator rejects a marked trait without source_ids or grounded evidence", () => {
   const sample = JSON.parse(fs.readFileSync(path.join(ROOT, "data/claims/apollo-moon-landing-hoax.json"), "utf8"));
   const broken = structuredClone(sample);
+  broken.traits.immune_to_evidence.status = "marked";
   broken.traits.immune_to_evidence.source_ids = [];
   delete broken.traits.immune_to_evidence.evidence;
   const errs = validateClaim(broken, "apollo-moon-landing-hoax.json");
@@ -63,4 +64,39 @@ test("validator rejects dangling source_ids and mismatched filenames", () => {
   const errs = validateClaim(badRef, "wrong-name.json");
   assert.ok(errs.some((e) => e.includes("does not match filename")));
   assert.ok(errs.some((e) => e.includes('unknown source_id "nonexistent-source"')));
+});
+
+test("validator rejects a bare-homepage source and a source nothing cites", () => {
+  const sample = JSON.parse(fs.readFileSync(path.join(ROOT, "data/claims/cia-mkultra.json"), "utf8"));
+  sample.sources[0].url = "https://www.govinfo.gov/";
+  sample.sources.push({ ...sample.sources[1], id: "never-cited" });
+  const errs = validateClaim(sample, "cia-mkultra.json");
+  assert.ok(errs.some((e) => e.includes("bare homepage")));
+  assert.ok(errs.some((e) => e.includes('"never-cited" is listed but never cited')));
+});
+
+test("an unchecked entry says null, and a checked one names who checked it", () => {
+  const sample = JSON.parse(fs.readFileSync(path.join(ROOT, "data/claims/cia-mkultra.json"), "utf8"));
+  assert.deepEqual(validateClaim({ ...sample, last_checked: null, checked_by: null }, "cia-mkultra.json"), []);
+  assert.ok(validateClaim({ ...sample, checked_by: null }, "cia-mkultra.json").some((e) => e.includes("checked_by")));
+});
+
+test("facts the December 2026 audit found wrong stay out of the data", () => {
+  const all = Object.fromEntries(validateDirectory().items.map(({ doc }) => [doc.id, JSON.stringify(doc)]));
+  const gone = {
+    "5g-causes-covid-19": [/handbook/i, /censorship confirming/i, /maps comparing/i],
+    "apollo-moon-landing-hoax": [/handbook/i, /foreign tracking/i],
+    "flat-earth-nasa-coverup": [/mac\.v8i2\.2853/, /cloud-pattern/i, /handbook/i],
+    "chemtrails-geoengineering": [/ballast/i, /handbook/i],
+    "cia-mkultra": [/20,000/, /Canadian subjects/i],
+    "watergate-cover-up": [/48 convictions/, /officials directed/i],
+    "tuskegee-syphilis-study": [/handbook/i, /"order_of_magnitude":"hundreds"/],
+    "climate-change-hoax": [/total secrecy/i],
+  };
+  for (const [id, patterns] of Object.entries(gone)) for (const re of patterns) assert.doesNotMatch(all[id], re, `${id}: ${re}`);
+  // The 2016 secrecy study's own caveats travel with its numbers.
+  assert.match(all["climate-change-hoax"], /29,083/);
+  assert.match(all["climate-change-hoax"], /26\.77/);
+  assert.match(all["climate-change-hoax"], /PRISM/);
+  assert.match(all["tuskegee-syphilis-study"], /6,700/);
 });

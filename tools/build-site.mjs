@@ -78,7 +78,6 @@ const byId = new Map(claims.map((c) => [c.id, c]));
 
 const provenClaims = claims.filter((c) => c.category === "proven_conspiracy");
 const unprovenClaims = claims.filter((c) => c.category === "unproven_or_untestable");
-const maxChecked = claims.reduce((m, c) => (c.last_checked > m ? c.last_checked : m), "2026-01-01");
 
 // ---------------------------------------------------------------- layout
 function layout({ title, description, body, url, active = "", scripts = [] }) {
@@ -627,7 +626,7 @@ ${traitGroups}
 ${claim.sources
   .map(
     (s) =>
-      `  <li id="src-${esc(s.id)}"><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a> — ${esc(s.publisher)} (${s.year}) <span class="help">[${esc(s.type)}]</span></li>`
+      `  <li id="src-${esc(s.id)}"><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a> — ${esc(s.publisher)} (${s.year ?? "no date given"})</li>`
   )
   .join("\n")}
 </ol>`;
@@ -641,7 +640,7 @@ ${claim.sources
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/claim-page.js", module: true }],
     }),
-    claim.last_checked,
+    gitDate(`data/claims/${claim.id}.json`, "tools/build-site.mjs"),
     claim.title
   );
 }
@@ -758,7 +757,7 @@ function dataPage() {
       description: `Download all ${claims.length} Claim Structure Lab entries as JSON or CSV, plus the JSON Schema (2020-12), under CC BY 4.0.`,
       body,
     }),
-    maxChecked,
+    gitDate("data", "tools/build-site.mjs"),
     "Open data"
   );
 }

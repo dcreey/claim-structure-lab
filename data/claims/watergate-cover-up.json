@@ -1,117 +1,162 @@
 {
   "id": "watergate-cover-up",
-  "title": "Watergate Break-In and White House Cover-Up",
+  "title": "Watergate Cover-Up by the Nixon White House",
   "timeframe": "1972–1974",
   "category": "proven_conspiracy",
-  "core_claim": "Senior Nixon White House and campaign officials directed the June 1972 burglary of the Democratic National Committee headquarters and coordinated hush money, obstruction of justice, and a cover-up to hide White House involvement.",
-  "summary": "After five burglars were arrested inside the Democratic National Committee offices at the Watergate complex on June 17, 1972, investigative reporting, federal prosecutions, and a bipartisan Senate investigation traced money and instructions directly into the Committee to Re-elect the President and the Oval Office. The existence of a White House taping system and the Supreme Court's unanimous ruling in United States v. Nixon (1974) produced verbatim recordings of the cover-up, leading to 48 convictions and President Nixon's resignation.",
-  "comparison_note": "A textbook real conspiracy: the core investigative claim was narrow and falsifiable, the inner circle was small enough to count in dozens yet began leaking within months, and each step was tested against bank records, sworn testimony, and audio tapes rather than self-sealing excuses.",
+  "core_claim": "After burglars were caught at the Democratic Party's offices in June 1972, President Nixon and his senior aides worked to hide the White House's connection to it.",
+  "summary": "On June 17, 1972, five men were arrested after breaking into the Democratic National Committee's offices at the Watergate complex in Washington. The White House denied any connection. Newspaper reporting, a trial, a Senate investigation and a Supreme Court ruling on July 24, 1974 forced out the White House tapes, which showed that Nixon had helped plan the cover-up. He resigned on August 9, 1974.",
+  "comparison_note": "White House tapes settled it. Investigators asked for a record that could have proved them wrong, and it proved them right.",
   "review_status": "ai-drafted",
-  "review_notes": "Drafted by AI from published Congressional, Supreme Court, and National Archives records. Not yet checked by a human reviewer or tested across independent human raters.",
-  "last_checked": "2026-12-29",
+  "review_notes": "Drafted by AI. On 2026-12-30 an AI opened every source below and rewrote this entry to say only what they say. No person has checked it yet. An earlier version said senior officials ordered the burglary; no source we read settles that, so it was removed.",
+  "last_checked": "2026-12-30",
+  "checked_by": "an AI model (Claude)",
   "structure": {
     "falsifiability": {
       "level": "falsifiable",
-      "what_could_disprove": "Audited campaign accounts showing no funds flowed from the Committee to Re-elect the President to the burglars, and White House tapes or sworn records showing the President and senior aides learned of the break-in only afterward and reported it to law enforcement.",
-      "evidence": "Both the Senate Select Committee on Presidential Campaign Activities and the Special Prosecutor pursued subpoenaed records, financial trails, and White House audio tapes capable of decisively confirming or refuting White House direction of the cover-up.",
-      "source_ids": ["senate-watergate-1974", "us-v-nixon-1974"]
+      "what_could_disprove": "White House tapes showing that the President knew nothing about the cover-up.",
+      "evidence": "The Senate committee's chairman asked for the tapes because they would either back up or contradict the testimony against the President. They backed it up.",
+      "source_ids": [
+        "senate-watergate"
+      ]
     },
     "conspiracy_size": {
-      "estimate_label": "Roughly 20–50 people in the core operation and cover-up",
-      "order_of_magnitude": "tens",
+      "estimate_label": "Not known: no source we read gives a total",
+      "order_of_magnitude": "unknown",
       "who_would_need_to_know": [
-        "Burglars and operational handlers (Plumbers / CRP security)",
-        "Senior Committee to Re-elect the President (CRP) finance and campaign officials",
-        "President Nixon and a small circle of top White House aides"
+        "President Nixon",
+        "Some of his senior aides and campaign officials",
+        "The burglars and their two accomplices"
       ],
-      "notes": "Even with only a few dozen insiders, secrecy broke down rapidly: burglar James McCord wrote to Judge Sirica in March 1973, FBI Associate Director Mark Felt leaked to reporters, White House Counsel John Dean cooperated with prosecutors, and Alexander Butterfield disclosed the taping system in public Senate testimony.",
-      "source_ids": ["senate-watergate-1974", "docsteach-watergate-report"]
+      "notes": "A grand jury charged seven people over the cover-up on March 1, 1974 and named the President as an unindicted co-conspirator. Seven others had already pleaded guilty or been convicted in the burglary trial. That is how many were charged, not how many knew.",
+      "source_ids": [
+        "us-v-nixon-1974",
+        "senate-watergate",
+        "nara-watergate-memo"
+      ]
     },
     "unproven_steps": {
-      "summary": "Every link in the core chain—from campaign funding to White House obstruction—was documented through checks, testimony, guilty pleas, and the June 23, 1972 'smoking gun' tape.",
+      "summary": "The cover-up is documented. Who ordered the burglary itself is not settled by the sources we read.",
       "steps": [
         {
-          "step": "The five Watergate burglars were funded through money laundered from the Committee to Re-elect the President.",
+          "step": "Nixon and an aide planned to use the CIA to stop the FBI's investigation.",
           "status": "documented",
-          "note": "FBI and Senate investigators traced cashier's checks and cash directly to CRP finance officials.",
-          "source_ids": ["senate-watergate-1974"]
+          "note": "On the June 23, 1972 tape, Nixon and H.R. Haldeman propose having the CIA ask the FBI to halt it by claiming national security.",
+          "source_ids": [
+            "nixon-library-tapes"
+          ]
         },
         {
-          "step": "Senior White House officials coordinated hush-money payments and instructed aides to lie to investigators.",
+          "step": "The White House discussed paying the burglars.",
           "status": "documented",
-          "note": "Established in sworn Senate testimony, federal indictments, and convictions of senior aides including Haldeman, Ehrlichman, and Mitchell.",
-          "source_ids": ["senate-watergate-1974", "docsteach-watergate-report"]
+          "note": "On the March 21, 1973 tape, John Dean and Nixon discuss paying the burglars off with one million dollars.",
+          "source_ids": [
+            "nixon-library-tapes"
+          ]
         },
         {
-          "step": "President Nixon personally approved using the CIA to impede the FBI's investigation of the Watergate funding trail.",
+          "step": "The President took part in the cover-up.",
           "status": "documented",
-          "note": "Recorded verbatim on the June 23, 1972 Oval Office tape released after United States v. Nixon.",
-          "source_ids": ["us-v-nixon-1974"]
+          "note": "The Senate's history says the tapes revealed he had taken part in devising a plan to hide the White House's connection.",
+          "source_ids": [
+            "senate-watergate"
+          ]
+        },
+        {
+          "step": "A senior official ordered the burglary.",
+          "status": "unproven",
+          "note": "The sources we read don't settle this. On the March 21, 1973 tape, Dean and Nixon themselves guess at who set it in motion.",
+          "source_ids": [
+            "nixon-library-tapes"
+          ]
         }
       ]
     }
   },
   "traits": {
     "contradictory": {
-      "status": "not_marked",
-      "explanation": "The investigative account stayed internally consistent as new evidence arrived, refining the timeline and scope of involvement rather than holding mutually incompatible theories simultaneously.",
-      "source_ids": ["senate-watergate-1974"]
+      "status": "unclear",
+      "explanation": "Our sources describe what investigators found. They don't show whether people who suspected a cover-up early on contradicted themselves.",
+      "source_ids": [
+        "senate-watergate"
+      ]
     },
     "overriding_suspicion": {
       "status": "not_marked",
-      "explanation": "Investigators questioned White House denials specifically because of concrete discrepancies in financial records and testimony, while relying on federal courts, grand juries, and bipartisan Senate hearings to establish the facts.",
-      "source_ids": ["senate-watergate-1974", "us-v-nixon-1974"]
+      "explanation": "Investigators doubted the White House's denials, but relied on courts, sworn testimony and official records to test them.",
+      "source_ids": [
+        "senate-watergate",
+        "us-v-nixon-1974"
+      ]
     },
     "nefarious_intent": {
       "status": "not_marked",
-      "explanation": "Documented motives were concrete and political—securing re-election intelligence and avoiding criminal and electoral fallout—rather than sweeping, assumed evil.",
-      "source_ids": ["senate-watergate-1974"]
+      "explanation": "The motive comes from the tapes, not from guesswork: Nixon and Haldeman wanted to stop the FBI tracing the burglars' money.",
+      "source_ids": [
+        "nixon-library-tapes"
+      ]
     },
     "something_must_be_wrong": {
-      "status": "not_marked",
-      "explanation": "The case rose or fell on specific verifiable records (checks, memos, sworn witnesses, and subpoenaed tapes) rather than an unfalsifiable insistence that something hidden must exist.",
-      "source_ids": ["senate-watergate-1974", "us-v-nixon-1974"]
+      "status": "unclear",
+      "explanation": "Our sources don't show what early suspicions were dropped, or what people concluded when they were.",
+      "source_ids": [
+        "senate-watergate"
+      ]
     },
     "persecuted_victim": {
-      "status": "not_marked",
-      "explanation": "Although the White House did attempt to intimidate reporters and investigators, the case against the cover-up was built on corroborated evidence rather than treating skepticism as proof of truth.",
-      "source_ids": ["senate-watergate-1974"]
+      "status": "unclear",
+      "explanation": "Our sources don't describe how people who suspected a cover-up saw themselves.",
+      "source_ids": [
+        "senate-watergate"
+      ]
     },
     "immune_to_evidence": {
       "status": "not_marked",
-      "explanation": "Claims were tied to explicit evidentiary tests—most notably the Supreme Court subpoena of the Oval Office tapes, which could have exonerated the President had they matched his denials.",
-      "source_ids": ["us-v-nixon-1974"]
+      "explanation": "The Senate committee asked for tapes that could have proved the accusation wrong.",
+      "source_ids": [
+        "senate-watergate"
+      ]
     },
     "reinterpreting_randomness": {
       "status": "not_marked",
-      "explanation": "The investigation relied on physical arrests at the scene, numbered checks, hotel logs, and audio recordings rather than reading sinister patterns into unrelated coincidences.",
-      "source_ids": ["senate-watergate-1974", "docsteach-watergate-report"]
+      "explanation": "The case rested on an arrest at the scene, sworn testimony and recordings, not on coincidences.",
+      "source_ids": [
+        "senate-watergate",
+        "nixon-library-tapes"
+      ]
     }
   },
   "sources": [
     {
-      "id": "senate-watergate-1974",
-      "title": "Watergate Investigation — Senate Historical Overview",
+      "id": "senate-watergate",
+      "title": "Senate Select Committee on Presidential Campaign Activities (The Watergate Committee)",
       "publisher": "United States Senate",
-      "year": 1974,
-      "url": "https://www.senate.gov/about/heritage-annual-reports/watergate-investigation.htm",
+      "year": null,
+      "url": "https://www.senate.gov/about/powers-procedures/investigations/watergate.htm",
       "type": "government-report"
-    },
-    {
-      "id": "docsteach-watergate-report",
-      "title": "Final Report of the Senate Select Committee on Presidential Campaign Activities",
-      "publisher": "National Archives (DocsTeach)",
-      "year": 1974,
-      "url": "https://docsteach.org/document/final-report-of-the-senate-select-committee-on-presidential-campaign-activities/",
-      "type": "archive"
     },
     {
       "id": "us-v-nixon-1974",
       "title": "United States v. Nixon, 418 U.S. 683",
-      "publisher": "Supreme Court of the United States (Library of Congress)",
+      "publisher": "Supreme Court of the United States (copy at Public.Resource.Org)",
       "year": 1974,
-      "url": "https://www.loc.gov/item/usrep418683/",
+      "url": "https://law.resource.org/pub/us/case/reporter/US/418/418.US.683.73-1834.73-1766.html",
       "type": "court-record"
+    },
+    {
+      "id": "nixon-library-tapes",
+      "title": "Watergate Trial Tapes",
+      "publisher": "Richard Nixon Presidential Library and Museum (National Archives)",
+      "year": null,
+      "url": "https://www.nixonlibrary.gov/watergate-trial-tapes",
+      "type": "archive"
+    },
+    {
+      "id": "nara-watergate-memo",
+      "title": "Constitutional Issues: Watergate and the Constitution",
+      "publisher": "US National Archives",
+      "year": null,
+      "url": "https://www.archives.gov/education/lessons/watergate-constitution",
+      "type": "archive"
     }
   ]
 }

@@ -21,6 +21,8 @@ if (!fs.existsSync(path.join(DIST, "index.html"))) {
   process.exit(1);
 }
 
+const claims = JSON.parse(fs.readFileSync(path.join(DIST, "data/claims.json"), "utf8"));
+
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -186,7 +188,9 @@ try {
   assert.equal(browse.takeawaysCount, 10);
   assert.equal(browse.provenVisible, 5);
   assert.equal(browse.urlAfterCat, "?category=proven_conspiracy");
-  assert.equal(browse.traitVisible, 5);
+  const markedImmune = claims.filter((c) => c.traits.immune_to_evidence.status === "marked").length;
+  assert.ok(markedImmune > 0);
+  assert.equal(browse.traitVisible, markedImmune);
   assert.equal(browse.urlAfterTrait, "?trait=immune_to_evidence");
   assert.equal(browse.hasAiBox, true);
   console.log("ok   workflow 1: browse & filter claims with URL state");

@@ -97,6 +97,7 @@ export const SIZE_ORDER_LABELS = {
   thousands: "Thousands (~1,000–9,999)",
   tens_of_thousands: "Tens of thousands (10,000+)",
   hundreds_of_thousands_plus: "Hundreds of thousands+",
+  unknown: "Not known",
 };
 
 export const TRAIT_STATUS_LABELS = {
@@ -138,7 +139,7 @@ const CORE_CAVEATS = [
 ];
 
 function sourceLine(s) {
-  return `${s.title} (${s.publisher}, ${s.year}): ${s.url}`;
+  return `${s.title} (${s.publisher}, ${s.year ?? "no date given"}): ${s.url}`;
 }
 
 /**
