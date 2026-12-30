@@ -22,9 +22,9 @@ test("all curated claims in data/claims/ pass validation and cover both comparis
   assert.ok(count >= 8, `expected at least 8 claims, got ${count}`);
 
   const proven = items.filter(({ doc }) => doc.category === "proven_conspiracy");
-  const unproven = items.filter(({ doc }) => doc.category === "unproven_or_untestable");
+  const refuted = items.filter(({ doc }) => doc.category === "refuted_by_evidence");
   assert.ok(proven.length >= 4, `expected at least 4 proven conspiracies, got ${proven.length}`);
-  assert.ok(unproven.length >= 4, `expected at least 4 unproven/untestable theories, got ${unproven.length}`);
+  assert.ok(refuted.length >= 4, `expected at least 4 refuted theories, got ${refuted.length}`);
 
   for (const { file, doc } of items) {
     assert.equal(doc.review_status, "ai-drafted", `${file}: initial unreviewed entries must honestly stay ai-drafted`);
@@ -99,4 +99,17 @@ test("facts the December 2026 audit found wrong stay out of the data", () => {
   assert.match(all["climate-change-hoax"], /26\.77/);
   assert.match(all["climate-change-hoax"], /PRISM/);
   assert.match(all["tuskegee-syphilis-study"], /6,700/);
+});
+
+test("a claim the evidence refutes says so, with a source, and is never called unproven or untestable", () => {
+  for (const { doc } of validateDirectory().items) {
+    if (doc.category === "proven_conspiracy") continue;
+    const steps = doc.structure.unproven_steps.steps;
+    if (steps.some((s) => s.status === "refuted")) assert.equal(doc.category, "refuted_by_evidence", doc.id);
+    assert.notEqual(doc.structure.falsifiability.level, "unfalsifiable", doc.id);
+  }
+  const flat = JSON.parse(fs.readFileSync(path.join(ROOT, "data/claims/flat-earth-nasa-coverup.json"), "utf8"));
+  assert.equal(flat.category, "refuted_by_evidence");
+  assert.ok(validateClaim({ ...flat, refuted_by: undefined }, "flat-earth-nasa-coverup.json").some((e) => e.includes("refuted_by")));
+  assert.ok(validateClaim({ ...flat, refuted_by: { ...flat.refuted_by, source_ids: [] } }, "flat-earth-nasa-coverup.json").some((e) => e.includes("refuted_by")));
 });

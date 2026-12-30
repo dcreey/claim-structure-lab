@@ -62,11 +62,11 @@ export const TRAIT_META = {
   },
 };
 
-const CATEGORIES = new Set(["proven_conspiracy", "unproven_or_untestable"]);
+const CATEGORIES = new Set(["proven_conspiracy", "refuted_by_evidence", "unproven_or_untestable"]);
 const REVIEW_STATUSES = new Set(["ai-drafted", "human-checked", "inter-rater-tested"]);
 const FALSIFIABILITY_LEVELS = new Set(["falsifiable", "partly_falsifiable", "unfalsifiable"]);
 const SIZE_ORDERS = new Set(["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus", "unknown"]);
-const STEP_STATUSES = new Set(["documented", "disputed", "unproven"]);
+const STEP_STATUSES = new Set(["documented", "disputed", "unproven", "refuted"]);
 const TRAIT_STATUSES = new Set(["marked", "not_marked", "unclear"]);
 const SOURCE_TYPES = new Set([
   "government-report",
@@ -145,7 +145,7 @@ export function validateClaim(doc, filename = null) {
   checkNoForbiddenKeys(doc, "", errs);
 
   for (const k of Object.keys(doc)) {
-    if (!TOP_KEYS.has(k)) errs.push(`unknown top-level key "${k}"`);
+    if (!TOP_KEYS.has(k) && k !== "refuted_by") errs.push(`unknown top-level key "${k}"`);
   }
   for (const k of TOP_KEYS) {
     if (!(k in doc)) errs.push(`missing required key "${k}"`);
@@ -209,6 +209,14 @@ export function validateClaim(doc, filename = null) {
       }
     }
   };
+
+  // "Refuted" is the sources' finding, never ours: no source, no label.
+  if (doc.category === "refuted_by_evidence") {
+    checkStr(doc.refuted_by?.statement, 20, 300, "refuted_by.statement", errs);
+    checkSourceRefs(doc.refuted_by?.source_ids, "refuted_by.source_ids", 1);
+  } else if (doc.refuted_by !== undefined) {
+    errs.push("refuted_by: only for claims in refuted_by_evidence");
+  }
 
   // Structure
   if (!doc.structure || typeof doc.structure !== "object" || Array.isArray(doc.structure)) {
@@ -315,7 +323,7 @@ export function validateClaim(doc, filename = null) {
 
   // A source nobody cites is a credit for nothing; a bare homepage can't show a fact.
   if (Array.isArray(doc.sources)) {
-    const cited = new Set([...JSON.stringify([doc.structure, doc.traits, doc.evidence]).matchAll(/"([a-z0-9]+(?:-[a-z0-9]+)*)"/g)].map((m) => m[1]));
+    const cited = new Set([...JSON.stringify([doc.refuted_by, doc.structure, doc.traits, doc.evidence]).matchAll(/"([a-z0-9]+(?:-[a-z0-9]+)*)"/g)].map((m) => m[1]));
     for (const s of doc.sources) {
       if (!s || typeof s.id !== "string" || typeof s.url !== "string") continue;
       if (!cited.has(s.id)) errs.push(`sources: "${s.id}" is listed but never cited`);

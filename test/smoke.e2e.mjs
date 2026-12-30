@@ -275,5 +275,5 @@ try {
   chrome.kill();
   await exited;
   server.close();
-  fs.rmSync(profile, { recursive: true, force: true });
+  fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }

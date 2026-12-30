@@ -1,10 +1,11 @@
 # Claim Structure Lab
 
-A static website, open dataset, and inter-rater coding kit for comparing how claims are argued—placing documented historical conspiracies beside unproven and untestable theories using the seven CONSPIR traits from *The Conspiracy Theory Handbook* (Lewandowsky & Cook) plus falsifiability, conspiracy size, and unproven steps stacked.
+A static website, open dataset, and inter-rater coding kit for comparing how claims are argued—placing documented historical conspiracies beside theories refuted by evidence using the seven CONSPIR traits from *The Conspiracy Theory Handbook* (Lewandowsky & Cook) plus falsifiability, conspiracy size, and unproven steps stacked.
 
 ## Core design constraints (never break these)
 
-- **No total score and no true/false verdict.** Each of the seven CONSPIR traits is shown on its own. Never sum traits into a score, count-as-verdict, or truth rating.
+- **No total score, and no verdict from the traits.** Each of the seven CONSPIR traits is shown on its own. Never sum traits into a score, count-as-verdict, or truth rating.
+- **Say when evidence refutes a claim.** Its `category` is then `refuted_by_evidence`, and `refuted_by` gives the evidence and its source. The label comes from the source, never from the traits. Don't call a refuted claim "unproven" or "untestable".
 - **Every marked trait requires published evidence.** Any trait with `status: "marked"` MUST cite at least one source in `sources` and provide a grounded quote or cited passage (`evidence`). Enforced by `data/schema/claim.schema.json` and `node tools/validate-claims.mjs`.
 - **Be honest about review status.** Never mark an entry `human-checked` or `inter-rater-tested` until people have actually reviewed or independently coded it. AI-drafted entries stay `review_status: "ai-drafted"`.
 - **Keep pasted claims client-side.** On `/analyze/`, any claim a visitor pastes stays in browser memory, never enters the URL, and is sent to external AI links only via copy-first (`personal: true` in `LabAiCopy`), never in link query strings.

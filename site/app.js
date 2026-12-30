@@ -18,7 +18,7 @@ const aiMount = $("#browse-ai");
 
 if (form && listEl) {
   const FIELDS = {
-    category: { type: "enum", values: ["", "proven_conspiracy", "unproven_or_untestable"], default: "" },
+    category: { type: "enum", values: [...catEl.options].map((o) => o.value), default: "" },
     trait: { type: "enum", values: ["", ...TRAITS.map((t) => t.key)], default: "" },
     status: { type: "enum", values: ["", "ai-drafted", "human-checked", "inter-rater-tested"], default: "" },
     q: { type: "string", default: "", max: 120 },
@@ -81,18 +81,18 @@ if (form && listEl) {
   function render(v) {
     const visibleIds = new Set();
     let provenCount = 0;
-    let unprovenCount = 0;
+    let refutedCount = 0;
     for (const card of cards) {
       const show = matchesCard(card, v);
       card.hidden = !show;
       if (show) {
         visibleIds.add(card.dataset.id);
         if (card.dataset.category === "proven_conspiracy") provenCount++;
-        else unprovenCount++;
+        else if (card.dataset.category === "refuted_by_evidence") refutedCount++;
       }
     }
     const total = visibleIds.size;
-    countEl.textContent = `Showing ${total} of ${cards.length} claims (${provenCount} real historical cover-ups, ${unprovenCount} unproven or untestable).`;
+    countEl.textContent = `Showing ${total} of ${cards.length} claims (${provenCount} real historical cover-ups, ${refutedCount} refuted by evidence).`;
     if (emptyEl) emptyEl.hidden = total > 0;
     if (clearBtn) clearBtn.hidden = !(v.category || v.trait || v.status || v.q);
     updateAiBox(v, visibleIds);

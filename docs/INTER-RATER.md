@@ -51,7 +51,7 @@ Each rater submits one JSON file with this minimal structure:
         "immune_to_evidence": "marked",
         "reinterpreting_randomness": "marked"
       },
-      "falsifiability": "unfalsifiable",
+      "falsifiability": "falsifiable",
       "conspiracy_size_order": "hundreds_of_thousands_plus"
     }
   }

@@ -18,7 +18,6 @@ import { TRAIT_KEYS, validateDirectory } from "./validate-claims.mjs";
 import {
   CATEGORY_LABELS,
   CATEGORY_SHORT_LABELS,
-  FALSIFIABILITY_UI,
   REPO,
   REVIEW_SHORT_LABELS,
   SITE,
@@ -27,6 +26,7 @@ import {
   TRAITS,
   TRAIT_UI_LABELS,
   summarizeSteps,
+  testability,
 } from "../site/prompt-builder.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -70,14 +70,16 @@ if (failures.length) {
   process.exit(1);
 }
 
-// Order: proven conspiracies first (alphabetical), then unproven/untestable (alphabetical)
+// Order: proven cover-ups first, then refuted theories, then anything unresolved (each alphabetical)
+const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS);
 const claims = items
   .map((x) => x.doc)
-  .sort((a, b) => (a.category === b.category ? a.title.localeCompare(b.title) : a.category === "proven_conspiracy" ? -1 : 1));
+  .sort((a, b) => (a.category === b.category ? a.title.localeCompare(b.title) : CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)));
 const byId = new Map(claims.map((c) => [c.id, c]));
 
 const provenClaims = claims.filter((c) => c.category === "proven_conspiracy");
-const unprovenClaims = claims.filter((c) => c.category === "unproven_or_untestable");
+const refutedClaims = claims.filter((c) => c.category === "refuted_by_evidence");
+const openClaims = claims.filter((c) => c.category === "unproven_or_untestable");
 
 // ---------------------------------------------------------------- layout
 function layout({ title, description, body, url, active = "", scripts = [] }) {
@@ -117,7 +119,7 @@ ${body}
 </main>
 <footer class="site">
   <p>MIT open-source code (<a href="${REPO}" rel="noopener">GitHub</a>) · Claim dataset licensed <a href="/data/#license">CC BY 4.0</a> · Seven CONSPIR traits from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener">The Conspiracy Theory Handbook</a> (Lewandowsky &amp; Cook, 2020).</p>
-  <p>A <a href="https://usefulailab.org/projects/claim-structure-lab" rel="noopener">Useful AI Lab</a> project. $0 running cost. No ads, no tracking, no total scores, and no true/false verdicts.</p>
+  <p>A <a href="https://usefulailab.org/projects/claim-structure-lab" rel="noopener">Useful AI Lab</a> project. $0 running cost. No ads, no tracking and no total scores.</p>
 </footer>
 </body>
 </html>
@@ -167,13 +169,17 @@ function stepCountChips(counts) {
   const bits = [];
   if (counts.documented) bits.push(`<span class="badge step-documented">${counts.documented} documented</span>`);
   if (counts.disputed) bits.push(`<span class="badge step-disputed">${counts.disputed} disputed</span>`);
+  if (counts.refuted) bits.push(`<span class="badge step-refuted">${counts.refuted} refuted</span>`);
   if (counts.unproven) bits.push(`<span class="badge step-unproven">${counts.unproven} unproven</span>`);
   return bits.join(" ");
 }
 
+const refutedLine = (claim, cite = "") =>
+  claim.refuted_by ? `<p class="refuted-by"><strong>What refutes it:</strong> ${esc(claim.refuted_by.statement)}${cite}</p>` : "";
+
 function claimCard(claim) {
   const markedKeys = TRAIT_KEYS.filter((k) => claim.traits[k].status === "marked");
-  const fals = FALSIFIABILITY_UI[claim.structure.falsifiability.level];
+  const fals = testability(claim);
   const stepSum = summarizeSteps(claim.structure.unproven_steps.steps);
   const searchBlob = [
     claim.title,
@@ -198,6 +204,7 @@ function claimCard(claim) {
   </div>
   <h3><a href="/claims/${esc(claim.id)}/">${esc(claim.title)}</a></h3>
   <p class="core">${esc(claim.core_claim)}</p>
+  ${refutedLine(claim)}
   <p class="takeaway"><strong>Takeaway:</strong> ${esc(claim.comparison_note)}</p>
   <div class="glance-grid" aria-label="At a glance">
     <div class="glance-item">
@@ -220,9 +227,9 @@ function claimCard(claim) {
 
 // ---------------------------------------------------------------- pages
 function homePage() {
-  const body = `<h1>See how a claim is argued, without being told whether it's true</h1>
-<p class="lead">Compare real historical cover-ups beside unproven or untestable theories. For each claim, see at a glance whether anything could prove it wrong, how many people would have to keep quiet, where the chain of steps holds up or breaks, and which specific argument patterns show up.</p>
-<p class="notice notice-compact"><strong>No total score, no true/false verdict:</strong> Each pattern is shown on its own because a true claim can be argued badly and a false one argued well. All ${claims.length} entries are currently <strong>AI-drafted</strong> and awaiting human source checks and inter-rater testing.</p>
+  const body = `<h1>See how a claim is argued, and what the evidence says</h1>
+<p class="lead">Compare real historical cover-ups beside theories the evidence refutes. For each claim, see at a glance whether anything could prove it wrong, how many people would have to keep quiet, where the chain of steps holds up or breaks, and which specific argument patterns show up.</p>
+<p class="notice notice-compact"><strong>No score:</strong> Each argument pattern is shown on its own and never decides whether a claim is true, because a true claim can be argued badly and a false one argued well. "Refuted by evidence" comes from the sources, not from the patterns. All ${claims.length} entries are currently <strong>AI-drafted</strong> and awaiting human source checks and inter-rater testing.</p>
 
 <div class="actions">
   <a class="button" href="/compare/">Compare two claims side by side</a>
@@ -242,7 +249,8 @@ function homePage() {
       <select id="category" name="category">
         <option value="">All types (${claims.length})</option>
         <option value="proven_conspiracy">Real historical cover-ups (${provenClaims.length})</option>
-        <option value="unproven_or_untestable">Unproven or untestable theories (${unprovenClaims.length})</option>
+        <option value="refuted_by_evidence">Theories refuted by evidence (${refutedClaims.length})</option>${openClaims.length ? `
+        <option value="unproven_or_untestable">Unproven or untestable (${openClaims.length})</option>` : ""}
       </select>
     </div>
     <div class="field">
@@ -264,7 +272,7 @@ function homePage() {
     <noscript><button type="submit">Filter</button></noscript>
   </form>
   <div class="filter-status">
-    <p class="help" id="count" role="status" aria-live="polite">Showing ${claims.length} of ${claims.length} claims (${provenClaims.length} real historical cover-ups, ${unprovenClaims.length} unproven or untestable).</p>
+    <p class="help" id="count" role="status" aria-live="polite">Showing ${claims.length} of ${claims.length} claims (${provenClaims.length} real historical cover-ups, ${refutedClaims.length} refuted by evidence).</p>
     <button type="button" class="link-btn" id="clear-filters" hidden>Clear filters</button>
   </div>
 </section>
@@ -293,7 +301,7 @@ ${claims.map(claimCard).join("\n")}
       url: "/",
       active: "home",
       description:
-        "Compare how documented historical conspiracies and unproven or untestable theories are argued using the seven CONSPIR traits, falsifiability, conspiracy size, and unproven steps—with no total score and no true/false verdict.",
+        "Compare how documented cover-ups and theories refuted by evidence are argued using the seven CONSPIR traits, falsifiability, conspiracy size, and unproven steps. No total score.",
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/vendor/url-state.js" }, { src: "/app.js", module: true }],
     }),
@@ -306,8 +314,8 @@ function comparePage() {
   const left = byId.get("watergate-cover-up") || claims[0];
   const right = byId.get("apollo-moon-landing-hoax") || claims[1] || claims[0];
 
-  const leftFals = FALSIFIABILITY_UI[left.structure.falsifiability.level];
-  const rightFals = FALSIFIABILITY_UI[right.structure.falsifiability.level];
+  const leftFals = testability(left);
+  const rightFals = testability(right);
   const leftSteps = summarizeSteps(left.structure.unproven_steps.steps);
   const rightSteps = summarizeSteps(right.structure.unproven_steps.steps);
 
@@ -322,7 +330,7 @@ function comparePage() {
   }).join("\n");
 
   const body = `<h1>Compare two claims side by side</h1>
-<p class="lead">Put a real historical cover-up beside an unproven or untestable theory—or compare any two claims—across whether it can be disproved, how many people would have to keep quiet, how steps stack up, and each argument pattern.</p>
+<p class="lead">Put a real historical cover-up beside a theory the evidence refutes, or compare any two claims, across whether it can be disproved, how many people would have to keep quiet, how steps stack up, and each argument pattern.</p>
 
 <section class="panel" aria-labelledby="pick-compare">
   <h2 id="pick-compare">Choose two claims</h2>
@@ -330,13 +338,13 @@ function comparePage() {
     <div class="field">
       <label for="left">Claim A</label>
       <select id="left" name="left">
-        ${claims.map((c) => `<option value="${esc(c.id)}"${c.id === left.id ? " selected" : ""}>${esc(c.title)} (${c.category === "proven_conspiracy" ? "Historical" : "Unproven/untestable"})</option>`).join("\n        ")}
+        ${claims.map((c) => `<option value="${esc(c.id)}"${c.id === left.id ? " selected" : ""}>${esc(c.title)} (${esc(CATEGORY_SHORT_LABELS[c.category])})</option>`).join("\n        ")}
       </select>
     </div>
     <div class="field">
       <label for="right">Claim B</label>
       <select id="right" name="right">
-        ${claims.map((c) => `<option value="${esc(c.id)}"${c.id === right.id ? " selected" : ""}>${esc(c.title)} (${c.category === "proven_conspiracy" ? "Historical" : "Unproven/untestable"})</option>`).join("\n        ")}
+        ${claims.map((c) => `<option value="${esc(c.id)}"${c.id === right.id ? " selected" : ""}>${esc(c.title)} (${esc(CATEGORY_SHORT_LABELS[c.category])})</option>`).join("\n        ")}
       </select>
     </div>
     <div class="field">
@@ -355,6 +363,7 @@ function comparePage() {
         <span class="badge cat-${esc(left.category)}">${esc(CATEGORY_SHORT_LABELS[left.category])}</span>
         <span class="badge rev-subtle rev-${esc(left.review_status)}">${esc(REVIEW_SHORT_LABELS[left.review_status])}</span>
       </div>
+      ${refutedLine(left)}
       <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(left.comparison_note)}</p>
       <dl class="facts">
         <dt>Can it be disproved?</dt><dd><span class="badge tone-${esc(leftFals.tone)}">${esc(leftFals.label)}</span> ${esc(left.structure.falsifiability.what_could_disprove)}</dd>
@@ -369,6 +378,7 @@ function comparePage() {
         <span class="badge cat-${esc(right.category)}">${esc(CATEGORY_SHORT_LABELS[right.category])}</span>
         <span class="badge rev-subtle rev-${esc(right.review_status)}">${esc(REVIEW_SHORT_LABELS[right.review_status])}</span>
       </div>
+      ${refutedLine(right)}
       <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(right.comparison_note)}</p>
       <dl class="facts">
         <dt>Can it be disproved?</dt><dd><span class="badge tone-${esc(rightFals.tone)}">${esc(rightFals.label)}</span> ${esc(right.structure.falsifiability.what_could_disprove)}</dd>
@@ -378,7 +388,7 @@ function comparePage() {
     </div>
   </div>
   <h2>Seven CONSPIR argument patterns side by side (no total score)</h2>
-  <p class="help">Each pattern is checked on its own—never added up into a score or true/false verdict.</p>
+  <p class="help">Each pattern is checked on its own, never added up, and never used to decide whether a claim is true.</p>
   <div class="table-wrap">
     <table>
       <thead>
@@ -481,10 +491,10 @@ function claimPage(claim) {
 
   const peer =
     claim.category === "proven_conspiracy"
-      ? unprovenClaims[0]
+      ? refutedClaims[0]
       : provenClaims[0];
 
-  const fals = FALSIFIABILITY_UI[claim.structure.falsifiability.level];
+  const fals = testability(claim);
   const stepSum = summarizeSteps(claim.structure.unproven_steps.steps);
 
   const markedTraits = TRAITS.filter((t) => claim.traits[t.key].status === "marked");
@@ -538,6 +548,7 @@ ${notMarkedTraits.map(renderTraitCard).join("\n")}
   <span class="badge rev-subtle rev-${esc(claim.review_status)}">${esc(REVIEW_SHORT_LABELS[claim.review_status])} · checked ${esc(claim.last_checked)}</span>
 </div>
 <p class="lead">${esc(claim.core_claim)}</p>
+${refutedLine(claim, claim.refuted_by ? ` ${citeLinks(claim.refuted_by.source_ids)}` : "")}
 
 <section class="takeaway-panel cat-accent-${esc(claim.category)}" aria-labelledby="takeaway-heading">
   <p class="eyebrow" id="takeaway-heading">Key takeaway</p>
@@ -613,7 +624,7 @@ ${notMarkedTraits.map(renderTraitCard).join("\n")}
 </ol>
 
 <h2 id="patterns">4. Seven CONSPIR argument patterns (each on its own; no total score)</h2>
-<p class="help">Every flagged pattern must cite a published source. We never add patterns up into a score or true/false verdict. See the <a href="/rubric/">coding rubric</a>.</p>
+<p class="help">Every flagged pattern must cite a published source. We never add patterns up or use them to decide whether a claim is true. See the <a href="/rubric/">coding rubric</a>.</p>
 ${traitGroups}
 
 <h2>Copy this entry for your AI</h2>
@@ -715,7 +726,7 @@ function rubricPage() {
 function dataPage() {
   const reviewCounts = claims.reduce((m, c) => ({ ...m, [c.review_status]: (m[c.review_status] || 0) + 1 }), {});
   const body = `<h1>Open data: Claim Structure Lab</h1>
-<p class="lead">All ${claims.length} structured claim entries (${provenClaims.length} documented historical conspiracies and ${unprovenClaims.length} unproven or untestable theories) are published as open data under <a href="#license">CC BY 4.0</a>.</p>
+<p class="lead">All ${claims.length} structured claim entries (${provenClaims.length} documented historical conspiracies and ${refutedClaims.length} theories refuted by evidence) are published as open data under <a href="#license">CC BY 4.0</a>.</p>
 
 <h2>Downloads &amp; stable links</h2>
 <ul>
@@ -770,11 +781,11 @@ function aboutPage() {
 <p>Fact-checks usually rule on whether one specific claim is true or false. That helps for a single headline, but it doesn't show you the underlying structure of an argument—and people rightly point out that real conspiracies (such as Watergate, Tuskegee, MKUltra, COINTELPRO, and coordinated tobacco disinformation) really happened.</p>
 
 <h2>How Claim Structure Lab goes about it</h2>
-<p>Instead of issuing true/false verdicts or a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and how each of the seven CONSPIR traits from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) appears in published accounts. Real historical conspiracies sit side by side with unproven and untestable theories so you can compare them yourself.</p>
+<p>Instead of a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and how each of the seven CONSPIR traits from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) appears in published accounts. Real historical conspiracies sit side by side with theories refuted by evidence so you can compare them yourself.</p>
 <p>Every marked trait requires a quote or published source. Each trait is shown on its own—never summed into a total score—because a true claim can be argued badly and a false claim can be argued well.</p>
 
 <h2>What we know so far, and what we don't know yet</h2>
-<p>We have an open schema, an automated validator, ${claims.length} initial AI-drafted claim entries grounded in primary government, court, and peer-reviewed sources, a coding rubric, and an inter-rater agreement tool (<code>tools/check-agreement.mjs</code>). <strong>What we don't know yet:</strong> whether independent human raters using this rubric will mark the same claims the same way, or whether argument structure alone reliably distinguishes real cover-ups from untestable theories. Until human reviewers check every entry and complete blind inter-rater coding, all initial entries remain clearly labeled <code>ai-drafted</code>.</p>
+<p>We have an open schema, an automated validator, ${claims.length} initial AI-drafted claim entries grounded in primary government, court, and peer-reviewed sources, a coding rubric, and an inter-rater agreement tool (<code>tools/check-agreement.mjs</code>). <strong>What we don't know yet:</strong> whether independent human raters using this rubric will mark the same claims the same way, or whether argument structure alone tells real cover-ups from false theories. Until human reviewers check every entry and complete blind inter-rater coding, all initial entries remain clearly labeled <code>ai-drafted</code>.</p>
 
 <h2>Privacy &amp; cost ($0)</h2>
 <ul>
@@ -797,7 +808,7 @@ function aboutPage() {
       url: "/about/",
       active: "about",
       description:
-        "Why Claim Structure Lab exists, why it never computes a total score or true/false verdict, what hasn't been human-reviewed yet, and its $0 privacy-first architecture.",
+        "Why Claim Structure Lab exists, why it never turns argument patterns into a score, what hasn't been human-reviewed yet, and its $0 privacy-first architecture.",
       body,
     }),
     gitDate("tools/build-site.mjs", "README.md"),
@@ -858,7 +869,7 @@ ${pages.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.lastmod}</last
 function buildLlms() {
   return `# Claim Structure Lab
 
-> See how a claim is argued, without being told whether it's true. Compares documented historical conspiracies beside unproven and untestable theories across falsifiability, conspiracy size, unproven steps, and each of the seven CONSPIR traits from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), with no total score and no true/false verdict.
+> See how a claim is argued, and what the evidence says. Compares documented historical conspiracies beside theories refuted by evidence across falsifiability, conspiracy size, unproven steps, and each of the seven CONSPIR traits from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), with no total score.
 
 Claim Structure Lab is part of the [Useful AI Lab](https://usefulailab.org): free ($0 to run), open source (MIT code, CC BY 4.0 data), no ads or tracking, and no server or built-in AI. Anything a person pastes on /analyze/ stays in their browser and never goes in a URL or link. Project page: https://usefulailab.org/projects/claim-structure-lab. Source: ${REPO}
 
@@ -886,7 +897,7 @@ Browse, compare, and individual claim views include "Copy for AI" and Ask Claude
 
 ## Keep in mind
 
-- Every trait is shown on its own; there is never a total score or true/false verdict.
+- Every trait is shown on its own; there is never a total score, and the traits never decide whether a claim is true. \`refuted_by_evidence\` comes from the cited source in \`refuted_by\`.
 - Check each entry's \`review_status\`: initial entries are marked \`ai-drafted\` until human reviewers check the sources and complete independent inter-rater testing.
 - Every marked trait must cite published sources and grounded evidence.
 

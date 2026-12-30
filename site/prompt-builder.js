@@ -1,6 +1,6 @@
 // Pure ES module shared by the browser pages and Node unit tests.
 // Formats Claim Structure Lab views and user-entered claims into prompts for LabAiCopy (lab rule 22).
-// CRITICAL: Never computes or emits a total CONSPIR score or a true/false verdict.
+// CRITICAL: Never computes a total CONSPIR score, and never uses traits to decide whether a claim is true.
 
 export const SITE = "https://claims.usefulailab.org";
 export const REPO = "https://github.com/dcreey/claim-structure-lab";
@@ -59,11 +59,13 @@ export const TRAITS = [
 
 export const CATEGORY_LABELS = {
   proven_conspiracy: "Documented historical conspiracy",
+  refuted_by_evidence: "Theory refuted by evidence",
   unproven_or_untestable: "Unproven or untestable theory",
 };
 
 export const CATEGORY_SHORT_LABELS = {
   proven_conspiracy: "Real historical cover-up",
+  refuted_by_evidence: "Refuted by evidence",
   unproven_or_untestable: "Unproven or untestable theory",
 };
 
@@ -91,6 +93,15 @@ export const FALSIFIABILITY_UI = {
   unfalsifiable: { label: "Not in practice", tone: "flag", hint: "Counter-evidence is dismissed as part of the cover-up" },
 };
 
+// How the "Can it be disproved?" answer reads. A claim that was tested and failed says so.
+export function testability(claim) {
+  const base = FALSIFIABILITY_UI[claim.structure.falsifiability.level];
+  if (claim.category !== "refuted_by_evidence") return base;
+  return claim.structure.falsifiability.level === "falsifiable"
+    ? { label: "Yes, and the evidence refutes it", tone: "flag", hint: "It has been tested against evidence and failed" }
+    : { label: "Partly, and the evidence refutes that part", tone: "flag", hint: "What can be tested has been, and it failed" };
+}
+
 export const SIZE_ORDER_LABELS = {
   tens: "Tens (~10–99)",
   hundreds: "Hundreds (~100–999)",
@@ -116,12 +127,16 @@ export const STEP_STATUS_LABELS = {
   documented: "Documented",
   disputed: "Disputed",
   unproven: "Unproven",
+  refuted: "Refuted by evidence",
 };
 
 export function summarizeSteps(steps = []) {
-  const counts = { documented: 0, disputed: 0, unproven: 0 };
+  const counts = { documented: 0, disputed: 0, unproven: 0, refuted: 0 };
   for (const s of steps) {
     if (counts[s.status] != null) counts[s.status]++;
+  }
+  if (counts.refuted > 0) {
+    return { label: "Key steps refuted by evidence", tone: "flag", counts };
   }
   if (counts.unproven === 0 && counts.disputed === 0 && counts.documented > 0) {
     return { label: "All key steps documented", tone: "good", counts };
@@ -133,7 +148,7 @@ export function summarizeSteps(steps = []) {
 }
 
 const CORE_CAVEATS = [
-  "Each of the seven CONSPIR traits (Lewandowsky & Cook, 2020) is evaluated on its own. Do not add traits into a total score or issue a true/false verdict—a true claim can be argued badly and a false claim can be argued well.",
+  "Each of the seven CONSPIR traits (Lewandowsky & Cook, 2020) is evaluated on its own. Do not add traits into a total score or use them to decide whether a claim is true: a true claim can be argued badly and a false claim can be argued well. Judge truth on the evidence.",
   "Check each entry's review_status carefully: entries marked 'ai-drafted' have not yet been verified by human reviewers or tested across independent raters.",
   "Every marked trait must be backed by a specific quote or published source.",
 ];
@@ -170,6 +185,7 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
         heading: "Claim overview",
         lines: [
           `Historical/scientific record group: ${CATEGORY_LABELS[claim.category] || claim.category}`,
+          ...(claim.refuted_by ? [`What refutes it: ${claim.refuted_by.statement}`] : []),
           `Review status: ${REVIEW_LABELS[claim.review_status] || claim.review_status} (last checked ${claim.last_checked})`,
           `Review notes: ${claim.review_notes}`,
           `Core claim: ${claim.core_claim}`,
@@ -203,7 +219,7 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
     sources: claim.sources.map(sourceLine),
     caveats: CORE_CAVEATS,
     question:
-      "Walk through how this claim is structured—trait by trait and step by step—pointing out where evidence is strong, where assumptions stack up, and what counter-evidence would settle it, without giving a total score or true/false verdict.",
+      "Walk through how this claim is structured—trait by trait and step by step—pointing out where evidence is strong, where assumptions stack up, and what counter-evidence would settle it. Do not give a total score, and judge truth on the evidence, not on the traits.",
   };
 }
 
@@ -253,7 +269,7 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
     ],
     sources,
     caveats: CORE_CAVEATS,
-    question: `Compare how "${left.title}" and "${right.title}" differ in falsifiability, how many people would have to keep the secret, how unproven steps stack up, and how each individual CONSPIR trait shows up—without calculating a total score or ruling either true or false.`,
+    question: `Compare how "${left.title}" and "${right.title}" differ in falsifiability, how many people would have to keep the secret, how unproven steps stack up, and how each individual CONSPIR trait shows up. Do not calculate a total score, and judge truth on the evidence, not on the traits.`,
   };
 }
 
@@ -297,7 +313,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
     ],
     caveats: CORE_CAVEATS,
     question:
-      "Compare the structural patterns across these claims (falsifiability, secrecy size, and individual CONSPIR traits) without computing a total score or true/false verdict.",
+      "Compare the structural patterns across these claims (falsifiability, secrecy size, and individual CONSPIR traits). Do not compute a total score, and judge truth on the evidence, not on the traits.",
   };
 }
 

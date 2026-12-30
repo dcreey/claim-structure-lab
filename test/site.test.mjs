@@ -102,3 +102,16 @@ test("client scripts use no storage/tracking and vendored kit passes integrity c
   assert.match(out, /ok\s+ai-copy\.js/);
   assert.match(out, /ok\s+url-state\.js/);
 });
+
+test("no page calls a refuted claim unproven or untestable, and each shows what refutes it", () => {
+  const claims = JSON.parse(read("data/claims.json"));
+  for (const f of htmlFiles()) {
+    if (claims.some((c) => c.category === "unproven_or_untestable")) break;
+    assert.doesNotMatch(fs.readFileSync(f, "utf8"), /unproven (or|and) untestable/i, path.relative(OUT, f));
+  }
+  for (const c of claims.filter((x) => x.refuted_by)) {
+    const h = read(`claims/${c.id}/index.html`);
+    assert.match(h, /Refuted by evidence/);
+    assert.match(h, /What refutes it:/);
+  }
+});

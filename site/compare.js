@@ -3,13 +3,13 @@
 // Mounts a LabAiCopy box for comparing the two chosen claims in the user's own AI (lab rule 22).
 import {
   CATEGORY_SHORT_LABELS,
-  FALSIFIABILITY_UI,
   REVIEW_SHORT_LABELS,
   SITE,
   TRAITS,
   TRAIT_UI_LABELS,
   buildCompareView,
   summarizeSteps,
+  testability,
 } from "/prompt-builder.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -54,7 +54,7 @@ if (form && leftSel && rightSel && mount) {
   }
 
   function renderCol(claim, label) {
-    const fals = FALSIFIABILITY_UI[claim.structure.falsifiability.level];
+    const fals = testability(claim);
     const stepSum = summarizeSteps(claim.structure.unproven_steps.steps);
     return el(
       "div",
@@ -67,6 +67,7 @@ if (form && leftSel && rightSel && mount) {
         el("span", { class: `badge cat-${claim.category}`, text: CATEGORY_SHORT_LABELS[claim.category] }),
         el("span", { class: `badge rev-subtle rev-${claim.review_status}`, text: REVIEW_SHORT_LABELS[claim.review_status] })
       ),
+      claim.refuted_by && el("p", { class: "refuted-by" }, el("strong", { text: "What refutes it: " }), claim.refuted_by.statement),
       el("p", { class: "takeaway-inline" }, el("strong", { text: "Takeaway: " }), claim.comparison_note),
       el(
         "dl",
@@ -142,7 +143,7 @@ if (form && leftSel && rightSel && mount) {
     mount.replaceChildren(
       el("div", { class: "compare-grid" }, renderCol(left, "Claim A"), renderCol(right, "Claim B")),
       el("h2", { text: "Seven CONSPIR argument patterns side by side (no total score)" }),
-      el("p", { class: "help", text: "Each pattern is checked on its own—never added up into a score or true/false verdict." }),
+      el("p", { class: "help", text: "Each pattern is checked on its own, never added up, and never used to decide whether a claim is true." }),
       table
     );
 

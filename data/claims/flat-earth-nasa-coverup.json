@@ -2,7 +2,13 @@
   "id": "flat-earth-nasa-coverup",
   "title": "Earth Is Flat and Space Agencies Cover It Up",
   "timeframe": "2014–present (modern online revival)",
-  "category": "unproven_or_untestable",
+  "category": "refuted_by_evidence",
+  "refuted_by": {
+    "statement": "Measurements show the Earth is nearly spherical, says the US agency that surveys it.",
+    "source_ids": [
+      "noaa-geodesy"
+    ]
+  },
   "core_claim": "The Earth is flat, and governments, scientists and space agencies hide it from the public.",
   "summary": "The first YouTube videos arguing for a flat Earth appeared in 2014, and the first international Flat Earth conference was held in 2017. Researchers interviewed people who attended. Most had come to believe it in the last few years, after watching YouTube videos. The US ocean and atmosphere agency (NOAA), whose surveyors measure the planet, says its shape is nearly spherical, slightly flattened at the poles, with a radius of about 3,963 miles.",
   "comparison_note": "The Earth's shape can be measured, and it has been. The claim only holds if those measurements and every picture from space are fake.",
@@ -38,7 +44,7 @@
       "steps": [
         {
           "step": "Measurements showing a nearly round Earth are wrong.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "NOAA's surveyors give the Earth's shape as nearly spherical, with a radius of about 3,963 miles.",
           "source_ids": [
             "noaa-geodesy"
@@ -46,7 +52,7 @@
         },
         {
           "step": "All the pictures from space are made on a computer.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "Believers say so in the interviews, but the study reports no evidence for it.",
           "source_ids": [
             "olshansky-2020-preprint"

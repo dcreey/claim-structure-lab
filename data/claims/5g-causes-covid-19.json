@@ -2,7 +2,13 @@
   "id": "5g-causes-covid-19",
   "title": "5G Wireless Networks Cause or Spread COVID-19",
   "timeframe": "2020–present",
-  "category": "unproven_or_untestable",
+  "category": "refuted_by_evidence",
+  "refuted_by": {
+    "statement": "Viruses cannot travel on radio waves, and COVID-19 spread in countries with no 5G, says the UK government.",
+    "source_ids": [
+      "govuk-5g"
+    ]
+  },
   "core_claim": "5G mobile phone networks caused COVID-19 or helped it spread.",
   "summary": "In early 2020, posts linking new 5G masts to COVID-19 spread quickly online. One study counted 2,328 individual tweets using the 5Gcoronavirus keyword in about a week; in a sample of 233, about a third (81) said 5G and COVID-19 were linked. At least 20 phone masts were reported vandalized in the UK between April 2 and 6, 2020. Health and telecom agencies answered that viruses cannot travel on radio waves and that COVID-19 was spreading in countries with no 5G at all.",
   "comparison_note": "The claim rests on two things happening around the same time. COVID-19 also spread in countries with no 5G, which the claim cannot explain.",
@@ -38,7 +44,7 @@
       "steps": [
         {
           "step": "5G radio waves can carry the virus or cause COVID-19.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "The UK government says viruses \"cannot travel on radio waves or mobile networks\" and that there is no evidence of a link.",
           "source_ids": [
             "govuk-5g"
@@ -46,7 +52,7 @@
         },
         {
           "step": "COVID-19 appearing where 5G was being installed shows that one caused the other.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "Outbreaks also happened where there was no 5G, such as Iran.",
           "source_ids": [
             "fullfact-5g",

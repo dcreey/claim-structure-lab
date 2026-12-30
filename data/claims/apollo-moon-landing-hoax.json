@@ -2,7 +2,14 @@
   "id": "apollo-moon-landing-hoax",
   "title": "Apollo Moon Landings Were Staged on Earth",
   "timeframe": "1969–present",
-  "category": "unproven_or_untestable",
+  "category": "refuted_by_evidence",
+  "refuted_by": {
+    "statement": "The landers and the astronauts' tracks are still on the Moon and have been photographed from orbit.",
+    "source_ids": [
+      "lroc-apollo-2009",
+      "nasa-svs-apollo-2011"
+    ]
+  },
   "core_claim": "NASA never landed people on the Moon. The Apollo landings between 1969 and 1972 were staged on Earth and kept secret.",
   "summary": "Some people have doubted the Moon landings ever since 1969; one 2013 estimate put it at 7% of Americans. They point to photos: shadows that aren't parallel, a sky with no stars, a flag that seems to wave. Each has an ordinary explanation. In July 2009 NASA's Lunar Reconnaissance Orbiter photographed the landing sites from orbit, showing the lower halves of the landers still there at five of the six sites. Sharper images in 2011 showed the paths the astronauts walked.",
   "comparison_note": "The claim rests on odd-looking photos. The hardware and the astronauts' tracks are still on the Moon and have been photographed from orbit.",
@@ -38,7 +45,7 @@
       "steps": [
         {
           "step": "Odd details in the photos show they were taken in a studio.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "Shadows look non-parallel because of perspective. Stars don't show because the camera was set for a bright, sunlit scene. The flag hung from a rod along its top edge.",
           "source_ids": [
             "rmg-moon-landings"
@@ -54,7 +61,7 @@
         },
         {
           "step": "The later pictures of the landing sites from orbit are fake too.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "Images from 2009 and 2011 show the landers and the paths the astronauts walked.",
           "source_ids": [
             "lroc-apollo-2009",

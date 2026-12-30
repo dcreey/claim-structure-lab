@@ -206,11 +206,15 @@ textarea { min-height: 6.5rem; resize: vertical; }
 .badge.tone-warn { background: var(--warn-bg); color: var(--warn); }
 .badge.step-documented { background: var(--not-marked-bg); color: var(--not-marked); }
 .badge.step-disputed { background: var(--warn-bg); color: var(--warn); }
+.badge.cat-refuted_by_evidence { background: var(--marked-bg); color: var(--marked); }
+.badge.step-refuted { background: var(--marked-bg); color: var(--marked); }
+.refuted-by { margin: 0.5rem 0; }
 .badge.step-unproven { background: var(--marked-bg); color: var(--marked); }
 
 .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.35rem 0 0.55rem; }
 
 .cat-accent-proven_conspiracy { border-left: 4px solid var(--proven) !important; }
+.cat-accent-refuted_by_evidence { border-left: 4px solid var(--marked) !important; }
 .cat-accent-unproven_or_untestable { border-left: 4px solid var(--unproven) !important; }
 
 .claim-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1.05rem; }
@@ -346,6 +350,7 @@ a.flag-chip:hover { text-decoration: underline; }
 }
 .step-border-documented { border-left-color: var(--not-marked); }
 .step-border-disputed { border-left-color: var(--warn); }
+.step-border-refuted { border-left-color: var(--marked); }
 .step-border-unproven { border-left-color: var(--marked); }
 .step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
 .step-num { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }

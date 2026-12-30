@@ -2,7 +2,14 @@
   "id": "climate-change-hoax",
   "title": "Climate Change Is a Hoax by Scientists",
   "timeframe": "1990s–present",
-  "category": "unproven_or_untestable",
+  "category": "refuted_by_evidence",
+  "refuted_by": {
+    "statement": "Nine independent investigations found the accusation of cheating groundless, and NASA says many separate kinds of evidence show the climate is changing.",
+    "source_ids": [
+      "lewandowsky-2018-synthese",
+      "nasa-climate-evidence"
+    ]
+  },
   "core_claim": "Scientists made up or faked the evidence that people are warming the climate, to get research money or for political ends.",
   "summary": "This is about the claim that the evidence is fake, not about what to do about climate change. NASA says evidence from ice cores, rocks, tree rings, satellites and instruments all shows a changing climate, and that human activity is the main cause. In 2009, emails stolen from climate scientists were said to prove cheating. Nine independent investigations found those accusations groundless.",
   "comparison_note": "The accusation of cheating was investigated nine times and found groundless. The evidence for warming also comes from many separate kinds of measurement.",
@@ -37,7 +44,7 @@
       "steps": [
         {
           "step": "Scientists worked together to fake the data.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "The best-known accusation, from emails stolen in 2009, was found groundless by nine independent investigations.",
           "source_ids": [
             "lewandowsky-2018-synthese"
@@ -45,7 +52,7 @@
         },
         {
           "step": "Ice cores, tree rings, satellites and instruments were all faked to agree.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "NASA says they all show the signs of a changing climate.",
           "source_ids": [
             "nasa-climate-evidence"

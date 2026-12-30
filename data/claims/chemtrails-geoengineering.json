@@ -2,7 +2,13 @@
   "id": "chemtrails-geoengineering",
   "title": "Aircraft Trails Are Secret 'Chemtrails'",
   "timeframe": "Spread with the internet; ongoing",
-  "category": "unproven_or_untestable",
+  "category": "refuted_by_evidence",
+  "refuted_by": {
+    "statement": "The US Environmental Protection Agency calls this claim inaccurate: the trails are ordinary contrails, made of ice.",
+    "source_ids": [
+      "epa-contrails"
+    ]
+  },
   "core_claim": "The long white trails behind aircraft are not ordinary condensation trails (contrails). They are chemicals sprayed in secret, to control the population, minds or the weather.",
   "summary": "The US Environmental Protection Agency (EPA) explains that the trails form when water vapor from jet engines freezes into ice crystals. In dry air they vanish in seconds or minutes. In humid air they can last longer than a day, spread out, and form grids or crosses. In 2016 researchers asked 77 atmospheric scientists whether they had come across evidence of a secret large-scale spraying program; 76 said they had not.",
   "comparison_note": "Whether a trail lasts depends on how humid the air is. Seeing long trails or grid patterns is not, by itself, a sign of spraying.",
@@ -38,7 +44,7 @@
       "steps": [
         {
           "step": "Trails that last a long time can't be ordinary contrails.",
-          "status": "unproven",
+          "status": "refuted",
           "note": "The EPA says contrails persist and grow when the air at that height is humid, and can last longer than a day.",
           "source_ids": [
             "epa-contrails"

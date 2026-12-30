@@ -1,6 +1,6 @@
 # Claim Structure Lab
 
-**See how a claim is argued, without being told whether it's true.**
+**See how a claim is argued, and what the evidence says.**
 
 Part of the [Useful AI Lab](https://usefulailab.org) — see the plain-language project page at [https://usefulailab.org/projects/claim-structure-lab](https://usefulailab.org/projects/claim-structure-lab).
 
@@ -11,10 +11,10 @@ Part of the [Useful AI Lab](https://usefulailab.org) — see the plain-language 
 ## What this repository contains
 
 - **Open claim schema & dataset** (`data/schema/claim.schema.json`, `data/claims/*.json`):
-  10 initial entries placing documented historical conspiracies (Watergate, Tuskegee Syphilis Study, CIA Project MKUltra, FBI COINTELPRO, Tobacco Industry Disinformation) beside unproven or untestable theories (Apollo Moon Landing Hoax, Chemtrails, Flat Earth, 5G Causes COVID-19, Climate Change Hoax).
+  10 initial entries placing documented historical conspiracies (Watergate, Tuskegee Syphilis Study, CIA Project MKUltra, FBI COINTELPRO, Tobacco Industry Disinformation) beside theories refuted by evidence (Apollo Moon Landing Hoax, Chemtrails, Flat Earth, 5G Causes COVID-19, Climate Change Hoax).
   - Models the **7 CONSPIR traits** from *The Conspiracy Theory Handbook* (Stephan Lewandowsky & John Cook, 2020): Contradictory, Overriding suspicion, Nefarious intent, Something must be wrong, Persecuted victim, Immune to evidence, and Re-interpreting randomness.
   - Captures three structural properties: **falsifiability** (what could disprove it), **conspiracy size** (how many people would have to keep the secret), and **unproven steps stacked**.
-  - **No total score, no true/false verdict:** every trait is shown on its own because a total reads like a verdict, a true claim can be argued badly, and a false claim can be argued well.
+  - **No total score:** every trait is shown on its own and never decides whether a claim is true, because a total reads like a verdict, a true claim can be argued badly, and a false claim can be argued well. A claim the evidence refutes is labeled that way, with the source (`refuted_by`).
   - **Evidence required:** every marked trait cites published sources and a grounded quote or passage.
   - **Honest review status:** all initial entries are explicitly labeled `ai-drafted` until people check them (`human-checked`) and complete independent multi-rater coding (`inter-rater-tested`).
 - **Inter-rater rubric & agreement CLI** (`docs/RUBRIC.md`, `docs/INTER-RATER.md`, `tools/check-agreement.mjs`):

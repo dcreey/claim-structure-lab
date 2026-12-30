@@ -69,9 +69,10 @@ This rubric defines how raters independently code a claim on the **seven CONSPIR
 In addition to the seven CONSPIR traits, raters code three structural properties:
 
 ### A. `falsifiability`
-- `falsifiable`: Clear, realistic evidence exists (or existed when the claim was first made) that could disprove the claim—and proponents treat such evidence as decisive.
-- `partly_falsifiable`: Some sub-claims can be tested against records or physics, but the core claim can survive partial refutation by narrowing scope or shifting explanations.
-- `unfalsifiable`: In practice, no realistic observation or record is accepted as capable of disproving the claim; any counter-evidence is absorbed into the theory.
+Rate the claim, not the people who believe it. A claim that evidence has already refuted was testable, however believers react. (Their reaction belongs under `immune_to_evidence`.)
+- `falsifiable`: Clear, realistic evidence exists (or existed when the claim was first made) that could disprove the claim.
+- `partly_falsifiable`: The main parts can be tested, but some part can't be, such as "no secret program exists anywhere".
+- `unfalsifiable`: No realistic observation or record could show the claim to be wrong.
 
 ### B. `conspiracy_size` (`order_of_magnitude`)
 Estimate how many people would have to know about and actively maintain the secret if the core claim were true (not counting unwitting bystanders):
@@ -80,6 +81,7 @@ Estimate how many people would have to know about and actively maintain the secr
 - `thousands`: Roughly 1,000–9,999 people.
 - `tens_of_thousands`: Roughly 10,000–99,999 people.
 - `hundreds_of_thousands_plus`: 100,000+ people across independent organizations or rival nations.
+- `unknown`: No cited source gives a count. Use this instead of guessing.
 
 ### C. `unproven_steps`
-List the chain of premises required for the core claim to hold, marking each step individually as `documented`, `disputed`, or `unproven` with a source citation. Showing the chain explicitly lets a reader see where documented evidence stops and where stacked assumptions begin.
+List the chain of premises required for the core claim to hold, marking each step individually as `documented`, `disputed`, `unproven` or `refuted` with a source citation. Use `refuted` only when the cited source gives evidence against the step. Showing the chain explicitly lets a reader see where documented evidence stops and where stacked assumptions begin.

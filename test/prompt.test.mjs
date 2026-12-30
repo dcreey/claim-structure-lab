@@ -37,7 +37,7 @@ test("buildCompareView compares two claims side by side without any total score 
   assert.ok(text.includes(apollo.title));
   assert.match(text, /Falsifiability/);
   assert.match(text, /Conspiracy size/);
-  assert.match(text, /without calculating a total score or ruling either true or false/i);
+  assert.match(text, /Do not calculate a total score, and judge truth on the evidence, not on the traits/i);
   assert.doesNotMatch(text, /\b\d+\s*\/\s*7\b/);
 });
 
