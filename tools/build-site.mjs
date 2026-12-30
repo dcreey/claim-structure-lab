@@ -109,7 +109,7 @@ ${scripts.map((s) => `<script ${s.module ? 'type="module" ' : ""}src="${s.src}"$
     ${navItem("/", "Browse claims", "home")}
     ${navItem("/compare/", "Compare side by side", "compare")}
     ${navItem("/analyze/", "Check a claim with AI", "analyze")}
-    ${navItem("/rubric/", "Rubric & agreement", "rubric")}
+    ${navItem("/rubric/", "How we mark", "rubric")}
     ${navItem("/data/", "Open data", "data")}
     ${navItem("/about/", "About", "about")}
   </nav>
@@ -118,7 +118,7 @@ ${scripts.map((s) => `<script ${s.module ? 'type="module" ' : ""}src="${s.src}"$
 ${body}
 </main>
 <footer class="site">
-  <p>MIT open-source code (<a href="${REPO}" rel="noopener">GitHub</a>) · Claim dataset licensed <a href="/data/#license">CC BY 4.0</a> · Seven CONSPIR traits from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener">The Conspiracy Theory Handbook</a> (Lewandowsky &amp; Cook, 2020).</p>
+  <p>MIT open-source code (<a href="${REPO}" rel="noopener">GitHub</a>) · Claim dataset licensed <a href="/data/#license">CC BY 4.0</a> · Seven argument patterns from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener">The Conspiracy Theory Handbook</a> (Lewandowsky &amp; Cook, 2020).</p>
   <p>A <a href="https://usefulailab.org/projects/claim-structure-lab" rel="noopener">Useful AI Lab</a> project. $0 running cost. No ads, no tracking and no total scores.</p>
 </footer>
 </body>
@@ -142,14 +142,14 @@ function flagSummary(claim, { linkToSection = false } = {}) {
       : `<span class="flag-chip ${cls}" title="${esc(t.question)}">${esc(t.name)}</span>`;
 
   if (marked.length === 0 && unclear.length === 0) {
-    return `<div class="flag-summary" aria-label="CONSPIR argument patterns">
+    return `<div class="flag-summary" aria-label="Argument patterns">
   <span class="flag-label">Red flags noted:</span>
-  <span class="flag-chip st-not_marked">None of the seven CONSPIR patterns flagged</span>
+  <span class="flag-chip st-not_marked">None of the seven patterns flagged</span>
   ${linkToSection ? '<a class="flag-jump" href="#patterns">See all seven checked individually</a>' : ""}
 </div>`;
   }
 
-  return `<div class="flag-summary" aria-label="CONSPIR argument patterns">
+  return `<div class="flag-summary" aria-label="Argument patterns">
   ${
     marked.length
       ? `<span class="flag-label">Red flags noted:</span>
@@ -229,7 +229,7 @@ function claimCard(claim) {
 function homePage() {
   const body = `<h1>See how a claim is argued, and what the evidence says</h1>
 <p class="lead">Compare real historical cover-ups beside theories the evidence refutes. For each claim, see at a glance whether anything could prove it wrong, how many people would have to keep quiet, where the chain of steps holds up or breaks, and which specific argument patterns show up.</p>
-<p class="notice notice-compact"><strong>No score:</strong> Each argument pattern is shown on its own and never decides whether a claim is true, because a true claim can be argued badly and a false one argued well. "Refuted by evidence" comes from the sources, not from the patterns. All ${claims.length} entries are currently <strong>AI-drafted</strong> and awaiting human source checks and inter-rater testing.</p>
+<p class="notice notice-compact"><strong>No score:</strong> Each argument pattern is shown on its own and never decides whether a claim is true, because a true claim can be argued badly and a false one argued well. "Refuted by evidence" comes from the sources, not from the patterns. All ${claims.length} entries are currently <strong>AI-drafted</strong> and awaiting human source checks and a test of whether different people mark them the same way.</p>
 
 <div class="actions">
   <a class="button" href="/compare/">Compare two claims side by side</a>
@@ -266,7 +266,7 @@ function homePage() {
         <option value="">All statuses</option>
         <option value="ai-drafted">AI-drafted</option>
         <option value="human-checked">Human-checked</option>
-        <option value="inter-rater-tested">Inter-rater tested</option>
+        <option value="inter-rater-tested">Marked by two or more people</option>
       </select>
     </div>
     <noscript><button type="submit">Filter</button></noscript>
@@ -301,7 +301,7 @@ ${claims.map(claimCard).join("\n")}
       url: "/",
       active: "home",
       description:
-        "Compare how documented cover-ups and theories refuted by evidence are argued using the seven CONSPIR traits, falsifiability, conspiracy size, and unproven steps. No total score.",
+        "Compare how documented cover-ups and theories refuted by evidence are argued: whether they can be disproved, how many people would have to know, and which argument patterns show up. No total score.",
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/vendor/url-state.js" }, { src: "/app.js", module: true }],
     }),
@@ -324,12 +324,12 @@ function comparePage() {
     const r = right.traits[t.key];
     return `<tr>
   <th scope="row"><span class="trait-letter">${t.letter}</span><span class="trait-name">${esc(t.name)}</span><div class="help">${esc(t.question)}</div></th>
-  <td class="cell-st-${l.status}"><span class="badge st-${l.status}">${esc(TRAIT_UI_LABELS[l.status])}</span><p class="help">${esc(l.explanation)}</p></td>
-  <td class="cell-st-${r.status}"><span class="badge st-${r.status}">${esc(TRAIT_UI_LABELS[r.status])}</span><p class="help">${esc(r.explanation)}</p></td>
+  <td class="cell-st-${l.status}"><span class="cell-label">${esc(left.title)}</span><span class="badge st-${l.status}">${esc(TRAIT_UI_LABELS[l.status])}</span><p class="help">${esc(l.explanation)}</p></td>
+  <td class="cell-st-${r.status}"><span class="cell-label">${esc(right.title)}</span><span class="badge st-${r.status}">${esc(TRAIT_UI_LABELS[r.status])}</span><p class="help">${esc(r.explanation)}</p></td>
 </tr>`;
   }).join("\n");
 
-  const body = `<h1>Compare two claims side by side</h1>
+  const body = `<h1>Compare two claims</h1>
 <p class="lead">Put a real historical cover-up beside a theory the evidence refutes, or compare any two claims, across whether it can be disproved, how many people would have to keep quiet, how steps stack up, and each argument pattern.</p>
 
 <section class="panel" aria-labelledby="pick-compare">
@@ -387,13 +387,13 @@ function comparePage() {
       </dl>
     </div>
   </div>
-  <h2>Seven CONSPIR argument patterns side by side (no total score)</h2>
+  <h2>Seven argument patterns side by side</h2>
   <p class="help">Each pattern is checked on its own, never added up, and never used to decide whether a claim is true.</p>
   <div class="table-wrap">
-    <table>
+    <table class="compare-table">
       <thead>
         <tr>
-          <th scope="col">Argument pattern (checked individually)</th>
+          <th scope="col">Argument pattern</th>
           <th scope="col">${esc(left.title)}</th>
           <th scope="col">${esc(right.title)}</th>
         </tr>
@@ -419,7 +419,7 @@ function comparePage() {
       url: "/compare/",
       active: "compare",
       description:
-        "Compare any two claims in Claim Structure Lab side by side across falsifiability, conspiracy size, unproven steps, and each individual CONSPIR trait.",
+        "Compare any two claims in Claim Structure Lab side by side: whether they can be disproved, how many people would have to know, what is proven, and how each is argued.",
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/vendor/url-state.js" }, { src: "/compare.js", module: true }],
     }),
@@ -624,8 +624,8 @@ ${refutedLine(claim, claim.refuted_by ? ` ${citeLinks(claim.refuted_by.source_id
     .join("\n  ")}
 </ol>
 
-<h2 id="patterns">4. Seven CONSPIR argument patterns (each on its own; no total score)</h2>
-<p class="help">Every flagged pattern must cite a published source. We never add patterns up or use them to decide whether a claim is true. See the <a href="/rubric/">coding rubric</a>.</p>
+<h2 id="patterns">4. Seven patterns in how it is argued</h2>
+<p class="help">These come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a>, which calls them CONSPIR, after their first letters. Every flagged pattern must cite a published source. We never add patterns up or use them to decide whether a claim is true. See <a href="/rubric/">how we mark claims</a>.</p>
 ${traitGroups}
 
 <h2>Copy this entry for your AI</h2>
@@ -648,7 +648,7 @@ ${claim.sources
     layout({
       title: claim.title,
       url: `/claims/${claim.id}/`,
-      description: `${claim.core_claim} Structural analysis across falsifiability, conspiracy size, unproven steps, and each individual CONSPIR trait.`,
+      description: `${claim.core_claim} Can it be disproved, how many people would have to know, and what is proven?`,
       body,
       scripts: [{ src: "/vendor/ai-copy.js" }, { src: "/claim-page.js", module: true }],
     }),
@@ -658,26 +658,26 @@ ${claim.sources
 }
 
 function rubricPage() {
-  const body = `<h1>Coding rubric &amp; inter-rater agreement</h1>
-<p class="lead">The core test of Claim Structure Lab is whether different people reading the same sources mark the same claims the same way. This page summarizes the rubric in <a href="${REPO}/blob/main/docs/RUBRIC.md" rel="noopener">docs/RUBRIC.md</a> and the multi-rater agreement protocol in <a href="${REPO}/blob/main/docs/INTER-RATER.md" rel="noopener">docs/INTER-RATER.md</a>.</p>
+  const body = `<h1>How we mark claims, and how we test the marks</h1>
+<p class="lead">If two people read the same sources, do they mark a claim the same way? We don't know yet, because no two people have tried. This page sums up the marking rules in <a href="${REPO}/blob/main/docs/RUBRIC.md" rel="noopener">docs/RUBRIC.md</a> and the steps for that test in <a href="${REPO}/blob/main/docs/INTER-RATER.md" rel="noopener">docs/INTER-RATER.md</a>.</p>
 
 <section class="panel">
-  <h2>Four rules every rater follows</h2>
+  <h2>Four rules for everyone who marks claims</h2>
   <ol>
-    <li><strong>Code how the claim is argued, not whether it is true.</strong> A real cover-up can be argued badly, and a false claim can be argued calmly.</li>
-    <li><strong>Never compute a total score or verdict.</strong> Each of the seven CONSPIR traits is evaluated and displayed on its own.</li>
+    <li><strong>Mark how the claim is argued, not whether it is true.</strong> A real cover-up can be argued badly, and a false claim can be argued calmly.</li>
+    <li><strong>Never compute a total score or verdict.</strong> Each of the seven patterns is marked and shown on its own.</li>
     <li><strong>Cite published evidence for every <code>marked</code> trait.</strong> No trait is marked from memory; every mark requires a quote or cited passage from a published source.</li>
     <li><strong>Use <code>unclear</code> honestly.</strong> When sources don't show a trait clearly, mark <code>unclear</code> instead of guessing.</li>
   </ol>
 </section>
 
-<h2>The seven CONSPIR traits</h2>
-<p class="help">Adapted from <em>The Conspiracy Theory Handbook</em> (Stephan Lewandowsky &amp; John Cook, 2020).</p>
+<h2>The seven argument patterns</h2>
+<p class="help">From <em>The Conspiracy Theory Handbook</em> (Stephan Lewandowsky &amp; John Cook, 2020). It calls them CONSPIR, after their first letters.</p>
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
-        <th scope="col">Trait</th>
+        <th scope="col">Pattern</th>
         <th scope="col">When to mark <code>marked</code></th>
       </tr>
     </thead>
@@ -692,35 +692,35 @@ function rubricPage() {
   </table>
 </div>
 
-<h2>Three structural properties</h2>
+<h2>Three questions about the claim itself</h2>
 <dl class="facts">
-  <dt>Falsifiability</dt>
-  <dd><code>falsifiable</code>, <code>partly_falsifiable</code>, or <code>unfalsifiable</code>, paired with a plain-language statement of what concrete evidence could disprove the claim.</dd>
-  <dt>Conspiracy size</dt>
-  <dd>Estimated number of insiders required to keep the secret (<code>tens</code>, <code>hundreds</code>, <code>thousands</code>, <code>tens_of_thousands</code>, or <code>hundreds_of_thousands_plus</code>) and the specific roles involved.</dd>
-  <dt>Unproven steps</dt>
-  <dd>Explicit chain of premises required for the claim to hold, labeling each step <code>documented</code>, <code>disputed</code>, or <code>unproven</code> with source links.</dd>
+  <dt>Can it be disproved?</dt>
+  <dd><code>falsifiable</code>, <code>partly_falsifiable</code>, or <code>unfalsifiable</code>, with a plain description of the evidence that would show the claim is false. "Falsifiable" means evidence could prove it wrong.</dd>
+  <dt>How many people would have to know?</dt>
+  <dd>From <code>tens</code> up to <code>hundreds_of_thousands_plus</code>, or <code>unknown</code> when no source gives a count, and who they would be.</dd>
+  <dt>What has to be true, step by step?</dt>
+  <dd>Each step is labeled <code>documented</code>, <code>disputed</code>, <code>unproven</code> or <code>refuted</code>, with links to sources.</dd>
 </dl>
 
-<h2>Testing whether different raters agree</h2>
-<p>Two or more people code the same claims blind (without seeing existing trait marks or each other's files) and run the repository's zero-dependency CLI:</p>
+<h2>Testing whether people agree</h2>
+<p>Two or more people mark the same claims without seeing our marks or each other's. Then they run this tool from our code:</p>
 <div class="panel">
   <code>node tools/check-agreement.mjs rater-a.json rater-b.json</code>
 </div>
-<p>The tool reports <strong>per-trait</strong> percent agreement, unanimous agreement, Cohen's kappa (for 2 raters), and Fleiss' kappa (for 2 or more raters), flagging specific disagreements so the rubric can be clarified wherever raters diverge. Full instructions and the rater JSON format are in <a href="${REPO}/blob/main/docs/INTER-RATER.md" rel="noopener">docs/INTER-RATER.md</a>.</p>`;
+<p>For each pattern, it shows how often people agreed, and how much better that is than agreeing by luck (two standard measures, Cohen's kappa and Fleiss' kappa). It lists each disagreement, so unclear rules can be fixed. Full instructions are in <a href="${REPO}/blob/main/docs/INTER-RATER.md" rel="noopener">docs/INTER-RATER.md</a>.</p>`;
 
   page(
     "/rubric/",
     layout({
-      title: "Coding rubric & inter-rater agreement",
+      title: "How we mark claims",
       url: "/rubric/",
       active: "rubric",
       description:
-        "How raters code claims on the seven CONSPIR traits and structural properties, plus how Claim Structure Lab tests inter-rater agreement with Cohen's and Fleiss' kappa.",
+        "The rules for marking claims, and how to test whether different people mark them the same way.",
       body,
     }),
     gitDate("docs/RUBRIC.md", "docs/INTER-RATER.md", "tools/build-site.mjs"),
-    "Coding rubric & inter-rater agreement"
+    "How we mark claims"
   );
 }
 
@@ -732,7 +732,7 @@ function dataPage() {
 <h2>Downloads &amp; stable links</h2>
 <ul>
   <li><a href="/data/claims.json" download>claims.json</a> — All ${claims.length} claim records as a single JSON array.</li>
-  <li><a href="/data/claims.csv" download>claims.csv</a> — Flat CSV table (one row per claim, individual columns for each CONSPIR trait, no total score or verdict column).</li>
+  <li><a href="/data/claims.csv" download>claims.csv</a> — Flat CSV table (one row per claim, one column for each argument pattern, no total score).</li>
   <li><a href="/data/claim.schema.json">claim.schema.json</a> — JSON Schema (2020-12) enforced by <code>node tools/validate-claims.mjs</code>.</li>
   <li>Individual claim JSON files: ${claims.map((c) => `<a href="/data/claims/${esc(c.id)}.json">${esc(c.id)}</a>`).join(" · ")}</li>
   <li><a href="/llms.txt">llms.txt</a> — Plain-text guide to pages and data files for AI assistants.</li>
@@ -752,13 +752,13 @@ function dataPage() {
     <tbody>
       <tr><td><code>ai-drafted</code></td><td>Drafted by AI from published sources; not yet checked by a human reviewer.</td><td>${reviewCounts["ai-drafted"] || 0}</td></tr>
       <tr><td><code>human-checked</code></td><td>Verified against cited published sources by a human reviewer.</td><td>${reviewCounts["human-checked"] || 0}</td></tr>
-      <tr><td><code>inter-rater-tested</code></td><td>Independently coded by 2+ people with measured agreement.</td><td>${reviewCounts["inter-rater-tested"] || 0}</td></tr>
+      <tr><td><code>inter-rater-tested</code></td><td>Marked separately by two or more people, with their agreement measured.</td><td>${reviewCounts["inter-rater-tested"] || 0}</td></tr>
     </tbody>
   </table>
 </div>
 
 <h2 id="license">Licenses &amp; attribution</h2>
-<p>The curated dataset in <code>data/claims/</code> is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. The website, schema, validator, and inter-rater agreement CLI are open source under the <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT License</a>. The seven CONSPIR traits come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> by Stephan Lewandowsky and John Cook (2020).</p>`;
+<p>The curated dataset in <code>data/claims/</code> is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. The website, schema, validator, and agreement tool are open source under the <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT License</a>. The seven argument patterns come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> by Stephan Lewandowsky and John Cook (2020).</p>`;
 
   page(
     "/data/",
@@ -782,11 +782,11 @@ function aboutPage() {
 <p>Fact-checks usually rule on whether one specific claim is true or false. That helps for a single headline, but it doesn't show you the underlying structure of an argument—and people rightly point out that real conspiracies (such as Watergate, Tuskegee, MKUltra, COINTELPRO, and coordinated tobacco disinformation) really happened.</p>
 
 <h2>How Claim Structure Lab goes about it</h2>
-<p>Instead of a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and how each of the seven CONSPIR traits from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) appears in published accounts. Real historical conspiracies sit side by side with theories refuted by evidence so you can compare them yourself.</p>
+<p>Instead of a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and which of the seven argument patterns from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) show up in published accounts. Real historical conspiracies sit side by side with theories refuted by evidence so you can compare them yourself.</p>
 <p>Every marked trait requires a quote or published source. Each trait is shown on its own—never summed into a total score—because a true claim can be argued badly and a false claim can be argued well.</p>
 
 <h2>What we know so far, and what we don't know yet</h2>
-<p>We have an open schema, an automated validator, ${claims.length} initial AI-drafted claim entries grounded in primary government, court, and peer-reviewed sources, a coding rubric, and an inter-rater agreement tool (<code>tools/check-agreement.mjs</code>). <strong>What we don't know yet:</strong> whether independent human raters using this rubric will mark the same claims the same way, or whether argument structure alone tells real cover-ups from false theories. Until human reviewers check every entry and complete blind inter-rater coding, all initial entries remain clearly labeled <code>ai-drafted</code>.</p>
+<p>We have an open schema, an automated validator, ${claims.length} initial AI-drafted claim entries grounded in primary government, court, and peer-reviewed sources, a coding rubric, and a tool that measures whether people agree (<code>tools/check-agreement.mjs</code>). <strong>What we don't know yet:</strong> whether different people using these rules will mark the same claims the same way, or whether argument structure alone tells real cover-ups from false theories. Until human reviewers check every entry and mark the claims without seeing ours, all initial entries remain clearly labeled <code>ai-drafted</code>.</p>
 
 <h2>Privacy &amp; cost ($0)</h2>
 <ul>
@@ -798,7 +798,7 @@ function aboutPage() {
 <h2>Related research</h2>
 <ul>
   <li><a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener">The Conspiracy Theory Handbook</a> — Stephan Lewandowsky &amp; John Cook (2020).</li>
-  <li><a href="https://aclanthology.org/2026.tacl-1.96/" rel="noopener">ConspirED</a> — research dataset labeled with six of the CONSPIR traits.</li>
+  <li><a href="https://aclanthology.org/2026.tacl-1.96/" rel="noopener">ConspirED</a> — research dataset labeled with six of the same seven patterns.</li>
   <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147905" rel="noopener">On the Viability of Conspiratorial Beliefs</a> — David Robert Grimes (2016, <em>PLOS ONE</em>).</li>
 </ul>`;
 
@@ -870,7 +870,7 @@ ${pages.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${p.lastmod}</last
 function buildLlms() {
   return `# Claim Structure Lab
 
-> See how a claim is argued, and what the evidence says. Compares documented historical conspiracies beside theories refuted by evidence across falsifiability, conspiracy size, unproven steps, and each of the seven CONSPIR traits from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), with no total score.
+> See how a claim is argued, and what the evidence says. Compares documented historical conspiracies beside theories refuted by evidence by asking whether they can be disproved, how many people would have to know, what is proven, and which of the seven argument patterns show up from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), with no total score.
 
 Claim Structure Lab is part of the [Useful AI Lab](https://usefulailab.org): free ($0 to run), open source (MIT code, CC BY 4.0 data), no ads or tracking, and no server or built-in AI. Anything a person pastes on /analyze/ stays in their browser and never goes in a URL or link. Project page: https://usefulailab.org/projects/claim-structure-lab. Source: ${REPO}
 
@@ -880,7 +880,7 @@ Claim Structure Lab is part of the [Useful AI Lab](https://usefulailab.org): fre
 - [Compare side by side](${SITE}/compare/): compare any two claims side by side; URL params \`left\` and \`right\` (e.g. \`?left=watergate-cover-up&right=apollo-moon-landing-hoax\`).
 - [Check a claim with your AI](${SITE}/analyze/): paste a claim and get a prompt that asks what the evidence says, whether independent sources confirm or refute it, and how it is argued.
 - Claim pages: \`${SITE}/claims/<id>/\`, including [Watergate](${SITE}/claims/watergate-cover-up/) and [Apollo Moon Landing Hoax](${SITE}/claims/apollo-moon-landing-hoax/).
-- [Coding rubric & inter-rater agreement](${SITE}/rubric/): how raters code claims and measure agreement with Cohen's and Fleiss' kappa.
+- [How we mark claims](${SITE}/rubric/): the marking rules, and how to test whether people agree.
 - [Open data](${SITE}/data/): JSON, CSV, and JSON Schema downloads under CC BY 4.0.
 - [About](${SITE}/about/): methodology, limits, and $0 cost statement.
 - [Sitemap](${SITE}/sitemap.xml): every public page.
@@ -888,7 +888,7 @@ Claim Structure Lab is part of the [Useful AI Lab](https://usefulailab.org): fre
 ## Data (CC BY 4.0)
 
 - [All claims, JSON](${SITE}/data/claims.json): ${claims.length} structured claim records.
-- [All claims, CSV](${SITE}/data/claims.csv): flat CSV with individual columns for each CONSPIR trait (no total score or verdict).
+- [All claims, CSV](${SITE}/data/claims.csv): flat CSV with one column for each argument pattern (no total score).
 - [JSON Schema](${SITE}/data/claim.schema.json): JSON Schema (2020-12) validated by \`tools/validate-claims.mjs\`.
 - Per-claim JSON: \`${SITE}/data/claims/<id>.json\`.
 
@@ -899,7 +899,7 @@ Browse, compare, and individual claim views include "Copy for AI" and Ask Claude
 ## Keep in mind
 
 - Every trait is shown on its own; there is never a total score, and the traits never decide whether a claim is true. \`refuted_by_evidence\` comes from the cited source in \`refuted_by\`.
-- Check each entry's \`review_status\`: initial entries are marked \`ai-drafted\` until human reviewers check the sources and complete independent inter-rater testing.
+- Check each entry's \`review_status\`: initial entries are marked \`ai-drafted\` until human reviewers check the sources and two or more people have marked them separately.
 - Every marked trait must cite published sources and grounded evidence.
 
 ## The lab

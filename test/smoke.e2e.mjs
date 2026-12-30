@@ -137,11 +137,12 @@ const waitEvent = (sessionId, method, ms = 15000) =>
     listeners.add(l);
   });
 
-async function runInPage(urlPath, fnSource) {
+async function runInPage(urlPath, fnSource, width) {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   try {
     await send("Page.enable", {}, sessionId);
+    if (width) await send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: 1, mobile: true }, sessionId);
     const loaded = waitEvent(sessionId, "Page.loadEventFired");
     await send("Page.navigate", { url: ORIGIN + urlPath }, sessionId);
     assert.ok(await loaded, `page ${urlPath} failed to load`);
@@ -267,6 +268,28 @@ try {
     assert.ok(body.length > 200, `${p} unexpectedly short`);
   }
   console.log("ok   workflow 4: claim detail page & open data downloads");
+
+  // 5. On a phone, no word is split across lines and nothing scrolls sideways
+  for (const p of ["/", "/compare/", "/analyze/", "/rubric/", "/claims/climate-change-hoax/"]) {
+    const phone = await runInPage(p, async () => {
+      await new Promise((r) => setTimeout(r, 350));
+      const split = [];
+      const walk = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.parentElement.checkVisibility() || n.parentElement.closest("code, pre, option, textarea")) continue;
+        for (const m of n.data.matchAll(/[A-Za-z0-9']+/g)) {
+          const range = document.createRange();
+          range.setStart(n, m.index);
+          range.setEnd(n, m.index + m[0].length);
+          if (new Set([...range.getClientRects()].map((b) => Math.round(b.top))).size > 1) split.push(m[0]);
+        }
+      }
+      return { split, over: document.documentElement.scrollWidth - innerWidth };
+    }, 390);
+    assert.deepEqual(phone.split, [], `${p}: words split across lines`);
+    assert.ok(phone.over <= 0, `${p} is ${phone.over}px too wide`);
+  }
+  console.log("ok   workflow 5: no split words or sideways scrolling at 390px");
 } finally {
   const exited = new Promise((ok) => {
     chrome.once("exit", ok);

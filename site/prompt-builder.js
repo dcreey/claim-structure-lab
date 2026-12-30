@@ -11,49 +11,49 @@ export const TRAITS = [
     letter: "C",
     name: "Contradictory",
     question: "Does it hold conflicting versions of the story at the same time?",
-    short: "Holds mutually incompatible ideas about the plot at the same time.",
+    short: "Believes things about the plot that can't both be true.",
   },
   {
     key: "overriding_suspicion",
     letter: "O",
     name: "Overriding suspicion",
     question: "Does it dismiss official or independent accounts just for being official?",
-    short: "Blanket dismissal of official or independent accounts purely because they come from institutions.",
+    short: "Rejects official or independent accounts only because of who they come from.",
   },
   {
     key: "nefarious_intent",
     letter: "N",
     name: "Nefarious intent",
     question: "Does it assume pure evil intent instead of error, incentives, or ordinary motives?",
-    short: "Assumes purely malevolent motives rather than incompetence, error, or narrow self-interest.",
+    short: "Assumes the people behind it are purely evil, not mistaken, careless or selfish.",
   },
   {
     key: "something_must_be_wrong",
     letter: "S",
     name: "Something must be wrong",
     question: "When specific claims fall apart, does the cover-up conclusion stay untouched?",
-    short: "Keeps the overarching conclusion even when specific sub-claims are disproved or abandoned.",
+    short: "Drops a detail once it is disproved, but stays sure there is a cover-up.",
   },
   {
     key: "persecuted_victim",
     letter: "P",
     name: "Persecuted victim",
     question: "Does it cast believers as heroic victims and treat pushback as proof?",
-    short: "Casts proponents as heroic truth-tellers persecuted by sinister forces, treating pushback as proof.",
+    short: "Shows believers as brave victims of the plot, and treats criticism as proof.",
   },
   {
     key: "immune_to_evidence",
     letter: "I",
     name: "Immune to evidence",
     question: "Does it turn evidence against the claim into proof of a bigger cover-up?",
-    short: "Re-interprets counter-evidence or lack of evidence as further proof of a cover-up.",
+    short: "Treats evidence against the claim, or no evidence, as proof of a cover-up.",
   },
   {
     key: "reinterpreting_randomness",
     letter: "R",
     name: "Re-interpreting randomness",
     question: "Does it treat ordinary coincidences or physics as deliberate hidden clues?",
-    short: "Treats coincidences, ordinary physical artifacts, or noise as deliberate sinister patterns.",
+    short: "Treats coincidences or ordinary effects as signs of a plot.",
   },
 ];
 
@@ -72,25 +72,19 @@ export const CATEGORY_SHORT_LABELS = {
 export const REVIEW_LABELS = {
   "ai-drafted": "AI-drafted (not yet human-checked)",
   "human-checked": "Human-checked",
-  "inter-rater-tested": "Inter-rater tested",
+  "inter-rater-tested": "Marked by two or more people",
 };
 
 export const REVIEW_SHORT_LABELS = {
   "ai-drafted": "AI-drafted",
   "human-checked": "Human-checked",
-  "inter-rater-tested": "Inter-rater tested",
-};
-
-export const FALSIFIABILITY_LABELS = {
-  falsifiable: "Falsifiable",
-  partly_falsifiable: "Partly falsifiable",
-  unfalsifiable: "Unfalsifiable in practice",
+  "inter-rater-tested": "Marked by two or more people",
 };
 
 export const FALSIFIABILITY_UI = {
-  falsifiable: { label: "Yes — testable", tone: "good", hint: "Concrete evidence could settle it" },
-  partly_falsifiable: { label: "Partly testable", tone: "warn", hint: "Some pieces can be tested, but the wider claim resists refutation" },
-  unfalsifiable: { label: "Not in practice", tone: "flag", hint: "Counter-evidence is dismissed as part of the cover-up" },
+  falsifiable: { label: "Yes, it can be tested", tone: "good", hint: "Concrete evidence could settle it" },
+  partly_falsifiable: { label: "Partly testable", tone: "warn", hint: "Some parts can be tested and some can't" },
+  unfalsifiable: { label: "Not in practice", tone: "flag", hint: "No realistic evidence could show it to be wrong" },
 };
 
 // How the "Can it be disproved?" answer reads. A claim that was tested and failed says so.
@@ -148,9 +142,9 @@ export function summarizeSteps(steps = []) {
 }
 
 const CORE_CAVEATS = [
-  "Each of the seven CONSPIR traits (Lewandowsky & Cook, 2020) is evaluated on its own. Do not add traits into a total score or use them to decide whether a claim is true: a true claim can be argued badly and a false claim can be argued well. Judge truth on the evidence.",
-  "Check each entry's review_status carefully: entries marked 'ai-drafted' have not yet been verified by human reviewers or tested across independent raters.",
-  "Every marked trait must be backed by a specific quote or published source.",
+  "The seven argument patterns come from The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020), which calls them CONSPIR. Each is marked on its own. Do not add them into a total score or use them to decide whether a claim is true: a true claim can be argued badly and a false claim can be argued well. Judge truth on the evidence.",
+  "Check each entry's review_status carefully: entries marked 'ai-drafted' have not been checked by a person, and nobody has tested whether different people would mark them the same way.",
+  "Every marked pattern must be backed by a specific quote or published source.",
 ];
 
 function sourceLine(s) {
@@ -184,33 +178,33 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
       {
         heading: "Claim overview",
         lines: [
-          `Historical/scientific record group: ${CATEGORY_LABELS[claim.category] || claim.category}`,
+          `Type: ${CATEGORY_LABELS[claim.category] || claim.category}`,
           ...(claim.refuted_by ? [`What refutes it: ${claim.refuted_by.statement}`] : []),
           `Review status: ${REVIEW_LABELS[claim.review_status] || claim.review_status} (last checked ${claim.last_checked})`,
           `Review notes: ${claim.review_notes}`,
           `Core claim: ${claim.core_claim}`,
           `Context: ${claim.summary}`,
-          `Why it matters structurally: ${claim.comparison_note}`,
+          `Takeaway: ${claim.comparison_note}`,
         ],
       },
       {
-        heading: "Structural properties",
+        heading: "About the claim itself",
         lines: [
-          `Falsifiability: ${FALSIFIABILITY_LABELS[claim.structure.falsifiability.level]} — What could disprove it: ${claim.structure.falsifiability.what_could_disprove}`,
-          `Conspiracy size: ${claim.structure.conspiracy_size.estimate_label} (${SIZE_ORDER_LABELS[claim.structure.conspiracy_size.order_of_magnitude]})`,
+          `Can it be disproved? ${testability(claim).label}. What could disprove it: ${claim.structure.falsifiability.what_could_disprove}`,
+          `People in the secret: ${claim.structure.conspiracy_size.estimate_label} (${SIZE_ORDER_LABELS[claim.structure.conspiracy_size.order_of_magnitude]})`,
           `Who would need to know: ${claim.structure.conspiracy_size.who_would_need_to_know.join("; ")}`,
-          `Unproven steps summary: ${claim.structure.unproven_steps.summary}`,
+          `Steps in the claim: ${claim.structure.unproven_steps.summary}`,
         ],
         table: {
-          head: ["Step", "Status", "Premise", "Evidence note"],
+          head: ["Step", "Status", "What has to be true", "What the sources say"],
           rows: stepRows,
           noun: "steps",
         },
       },
       {
-        heading: "Seven CONSPIR traits (shown individually; no total score)",
+        heading: "Seven argument patterns (each on its own, no total score)",
         table: {
-          head: ["Trait", "Assessment", "Explanation / cited evidence"],
+          head: ["Pattern", "Our mark", "Why"],
           rows: traitRows,
           noun: "traits",
         },
@@ -219,7 +213,7 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
     sources: claim.sources.map(sourceLine),
     caveats: CORE_CAVEATS,
     question:
-      "Walk through how this claim is structured—trait by trait and step by step—pointing out where evidence is strong, where assumptions stack up, and what counter-evidence would settle it. Do not give a total score, and judge truth on the evidence, not on the traits.",
+      "What does the evidence say about this claim, step by step? Point out where it is strong, where it is missing, and what would settle it. Then say how the claim is argued. Do not give a total score, and judge truth on the evidence, not on the argument patterns.",
   };
 }
 
@@ -242,7 +236,7 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
   }
 
   return {
-    intro: `Side-by-side structural comparison of "${left.title}" and "${right.title}" from Claim Structure Lab (Useful AI Lab).`,
+    intro: `Side-by-side comparison of "${left.title}" and "${right.title}" from Claim Structure Lab (Useful AI Lab).`,
     url: pageUrl,
     blocks: [
       {
@@ -250,18 +244,18 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
         lines: [
           `Claim A: ${left.title} (${CATEGORY_LABELS[left.category]}; ${REVIEW_LABELS[left.review_status]})`,
           `  Core claim: ${left.core_claim}`,
-          `  Falsifiability: ${FALSIFIABILITY_LABELS[left.structure.falsifiability.level]} — ${left.structure.falsifiability.what_could_disprove}`,
-          `  Conspiracy size: ${left.structure.conspiracy_size.estimate_label}`,
+          `  Can it be disproved? ${testability(left).label}. ${left.structure.falsifiability.what_could_disprove}`,
+          `  People in the secret: ${left.structure.conspiracy_size.estimate_label}`,
           `Claim B: ${right.title} (${CATEGORY_LABELS[right.category]}; ${REVIEW_LABELS[right.review_status]})`,
           `  Core claim: ${right.core_claim}`,
-          `  Falsifiability: ${FALSIFIABILITY_LABELS[right.structure.falsifiability.level]} — ${right.structure.falsifiability.what_could_disprove}`,
-          `  Conspiracy size: ${right.structure.conspiracy_size.estimate_label}`,
+          `  Can it be disproved? ${testability(right).label}. ${right.structure.falsifiability.what_could_disprove}`,
+          `  People in the secret: ${right.structure.conspiracy_size.estimate_label}`,
         ],
       },
       {
-        heading: "Individual CONSPIR traits side by side (no total score)",
+        heading: "Argument patterns side by side (no total score)",
         table: {
-          head: ["Trait", left.title, right.title],
+          head: ["Pattern", left.title, right.title],
           rows: traitRows,
           noun: "traits",
         },
@@ -269,7 +263,7 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
     ],
     sources,
     caveats: CORE_CAVEATS,
-    question: `Compare how "${left.title}" and "${right.title}" differ in falsifiability, how many people would have to keep the secret, how unproven steps stack up, and how each individual CONSPIR trait shows up. Do not calculate a total score, and judge truth on the evidence, not on the traits.`,
+    question: `Compare how "${left.title}" and "${right.title}" differ: what evidence each has, whether it can be disproved, how many people would have to keep the secret, and how it is argued. Do not calculate a total score, and judge truth on the evidence, not on the argument patterns.`,
   };
 }
 
@@ -289,7 +283,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
   const rows = claims.map((c) => [
     c.title,
     CATEGORY_LABELS[c.category] || c.category,
-    FALSIFIABILITY_LABELS[c.structure.falsifiability.level],
+    testability(c).label,
     SIZE_ORDER_LABELS[c.structure.conspiracy_size.order_of_magnitude],
     c.review_status,
   ]);
@@ -301,7 +295,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
       {
         heading: "Claims in view",
         table: {
-          head: ["Claim", "Record group", "Falsifiability", "Conspiracy size", "Review status"],
+          head: ["Claim", "Type", "Can it be disproved?", "People in the secret", "Review status"],
           rows,
           noun: "claims",
         },
@@ -313,7 +307,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
     ],
     caveats: CORE_CAVEATS,
     question:
-      "Compare the structural patterns across these claims (falsifiability, secrecy size, and individual CONSPIR traits). Do not compute a total score, and judge truth on the evidence, not on the traits.",
+      "Compare these claims: what evidence each has, whether it can be disproved, and how many people would have to keep the secret. Do not compute a total score, and judge truth on the evidence, not on the argument patterns.",
   };
 }
 

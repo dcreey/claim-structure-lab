@@ -1,4 +1,6 @@
-# Claim Structure Lab — Coding Rubric
+# Claim Structure Lab: how we mark claims
+
+Words used here: a **rater** is a person who marks claims. **CONSPIR** is the handbook's name for seven argument patterns, after their first letters. **Falsifiable** means evidence could prove the claim wrong.
 
 This rubric defines how raters independently code a claim on the **seven CONSPIR traits** from *The Conspiracy Theory Handbook* (Stephan Lewandowsky & John Cook, 2020) and on **three structural properties**: falsifiability, conspiracy size, and unproven steps.
 

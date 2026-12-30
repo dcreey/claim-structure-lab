@@ -106,12 +106,14 @@ if (form && leftSel && rightSel && mount) {
           el(
             "td",
             { class: `cell-st-${l.status}` },
+            el("span", { class: "cell-label", text: left.title }),
             el("span", { class: `badge st-${l.status}`, text: TRAIT_UI_LABELS[l.status] }),
             el("p", { class: "help", text: l.explanation })
           ),
           el(
             "td",
             { class: `cell-st-${r.status}` },
+            el("span", { class: "cell-label", text: right.title }),
             el("span", { class: `badge st-${r.status}`, text: TRAIT_UI_LABELS[r.status] }),
             el("p", { class: "help", text: r.explanation })
           )
@@ -124,14 +126,14 @@ if (form && leftSel && rightSel && mount) {
       { class: "table-wrap" },
       el(
         "table",
-        {},
+        { class: "compare-table" },
         el(
           "thead",
           {},
           el(
             "tr",
             {},
-            el("th", { scope: "col", text: "Argument pattern (checked individually)" }),
+            el("th", { scope: "col", text: "Argument pattern" }),
             el("th", { scope: "col", text: left.title }),
             el("th", { scope: "col", text: right.title })
           )
@@ -142,7 +144,7 @@ if (form && leftSel && rightSel && mount) {
 
     mount.replaceChildren(
       el("div", { class: "compare-grid" }, renderCol(left, "Claim A"), renderCol(right, "Claim B")),
-      el("h2", { text: "Seven CONSPIR argument patterns side by side (no total score)" }),
+      el("h2", { text: "Seven argument patterns side by side" }),
       el("p", { class: "help", text: "Each pattern is checked on its own, never added up, and never used to decide whether a claim is true." }),
       table
     );

@@ -1,4 +1,6 @@
-# Inter-Rater Agreement Protocol
+# Testing whether people mark claims the same way
+
+("Inter-rater agreement" means how often different people give the same mark.)
 
 The first real scientific test of Claim Structure Lab is whether **different people coding the same claims independently mark them the same way** using [RUBRIC.md](RUBRIC.md).
 

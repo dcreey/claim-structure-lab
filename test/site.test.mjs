@@ -115,3 +115,12 @@ test("no page calls a refuted claim unproven or untestable, and each shows what 
     assert.match(h, /What refutes it:/);
   }
 });
+
+test("specialist words are explained where they appear, or not used", () => {
+  for (const f of htmlFiles()) {
+    const rel = path.relative(OUT, f);
+    const h = fs.readFileSync(f, "utf8").replace(/<head>[\s\S]*?<\/head>/, "");
+    assert.doesNotMatch(h, /falsifiability|inter-rater(?!-tested|\.md)/i, rel);
+    if (/CONSPIR\b/.test(h)) assert.match(h, /CONSPIR, after their first letters/, rel);
+  }
+});

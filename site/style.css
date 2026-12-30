@@ -52,7 +52,7 @@ body {
   font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word; /* "anywhere" let table columns shrink until words split */
 }
 a { color: var(--accent); }
 main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
@@ -445,6 +445,16 @@ dl.facts dd { margin: 0; }
 .table-wrap { overflow-x: auto; max-width: 100%; margin: 0.75rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
 th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 0.45rem 0.6rem 0.45rem 0; }
+
+.cell-label { display: none; }
+@media (max-width: 42rem) {
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; }
+  .compare-table thead { display: none; }
+  .compare-table tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .compare-table th, .compare-table td { border: 0; padding: 0.35rem 0.6rem; }
+  .compare-table th { padding-left: 0; }
+  .compare-table .cell-label { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+}
 
 details summary { cursor: pointer; color: var(--accent); margin: 0.5rem 0; font-weight: 600; }
 
