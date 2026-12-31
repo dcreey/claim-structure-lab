@@ -59,6 +59,7 @@ main { max-width: 56rem; margin: 0 auto; padding: 1rem; }
 h1 { font-size: 1.75rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
 h2 { font-size: 1.3rem; margin: 1.75rem 0 0.6rem; }
 h3 { font-size: 1.08rem; margin: 0 0 0.35rem; }
+h4 { font-size: 1rem; margin: 0.8rem 0 0.3rem; }
 code { font-size: 0.88em; overflow-wrap: anywhere; }
 blockquote {
   margin: 0.6rem 0;
@@ -195,21 +196,13 @@ textarea { min-height: 6.5rem; resize: vertical; }
   color: var(--unclear);
   max-width: 100%;
 }
-.badge.cat-proven_conspiracy { background: var(--proven-bg); color: var(--proven); }
+.badge.cat-proven_conspiracy, .badge.rev-human-checked, .badge.rev-inter-rater-tested { background: var(--proven-bg); color: var(--proven); }
 .badge.cat-unproven_or_untestable { background: var(--unproven-bg); color: var(--unproven); }
-.badge.rev-ai-drafted { background: var(--warn-bg); color: var(--warn); }
+.badge.st-marked, .badge.tone-flag, .badge.cat-refuted_by_evidence, .badge.step-refuted, .badge.step-unproven { background: var(--marked-bg); color: var(--marked); }
+.badge.st-not_marked, .badge.tone-good, .badge.step-documented { background: var(--not-marked-bg); color: var(--not-marked); }
+.badge.rev-ai-drafted, .badge.tone-warn, .badge.step-disputed { background: var(--warn-bg); color: var(--warn); }
 .badge.rev-subtle.rev-ai-drafted { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
-.badge.rev-human-checked, .badge.rev-inter-rater-tested { background: var(--proven-bg); color: var(--proven); }
-.badge.st-marked, .badge.tone-flag { background: var(--marked-bg); color: var(--marked); }
-.badge.st-not_marked, .badge.tone-good { background: var(--not-marked-bg); color: var(--not-marked); }
-.badge.st-unclear { background: var(--unclear-bg); color: var(--unclear); }
-.badge.tone-warn { background: var(--warn-bg); color: var(--warn); }
-.badge.step-documented { background: var(--not-marked-bg); color: var(--not-marked); }
-.badge.step-disputed { background: var(--warn-bg); color: var(--warn); }
-.badge.cat-refuted_by_evidence { background: var(--marked-bg); color: var(--marked); }
-.badge.step-refuted { background: var(--marked-bg); color: var(--marked); }
 .refuted-by { margin: 0.5rem 0; }
-.badge.step-unproven { background: var(--marked-bg); color: var(--marked); }
 
 .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.35rem 0 0.55rem; }
 
@@ -350,8 +343,7 @@ a.flag-chip:hover { text-decoration: underline; }
 }
 .step-border-documented { border-left-color: var(--not-marked); }
 .step-border-disputed { border-left-color: var(--warn); }
-.step-border-refuted { border-left-color: var(--marked); }
-.step-border-unproven { border-left-color: var(--marked); }
+.step-border-refuted, .step-border-unproven { border-left-color: var(--marked); }
 .step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
 .step-num { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .step-premise { font-weight: 600; margin: 0 0 0.35rem; }
@@ -380,14 +372,8 @@ a.flag-chip:hover { text-decoration: underline; }
   background: var(--bg);
   border-left: 4px solid var(--marked);
 }
-.trait-card.trait-st-unclear {
-  background: var(--soft);
-  border-left: 4px dashed var(--muted);
-}
-.trait-card.trait-st-not_marked {
-  background: var(--soft);
-  border-left: 4px solid var(--not-marked);
-}
+.trait-card.trait-st-unclear { border-left: 4px dashed var(--muted); }
+.trait-card.trait-st-not_marked { border-left: 4px solid var(--not-marked); }
 .trait-head {
   display: flex;
   flex-wrap: wrap;
@@ -451,7 +437,6 @@ th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--l
 .handbook-warning cite { display: block; font-style: normal; font-size: 0.9rem; margin-top: 0.3rem; }
 .evidence-list { padding-left: 1.2rem; margin: 0.5rem 0; }
 .evidence-list li { margin: 0.4rem 0; }
-h4 { font-size: 1rem; margin: 0.8rem 0 0.3rem; }
 .checked { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0.4rem; }
 .cell-label { display: none; }
 @media (max-width: 42rem) {

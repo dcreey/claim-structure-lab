@@ -1,6 +1,4 @@
-// Claim Structure Lab — side-by-side comparison page (/compare/).
-// Stores selected claim IDs (left, right) in URL query params via LabUrlState (lab rule 21).
-// Mounts a LabAiCopy box for comparing the two chosen claims in the user's own AI (lab rule 22).
+// Side-by-side comparison page (/compare/) with URL state (rule 21) and LabAiCopy (rule 22).
 import {
   CATEGORY_SHORT_LABELS,
   REVIEW_SHORT_LABELS,
@@ -15,7 +13,7 @@ import {
   testability,
 } from "/prompt-builder.js";
 
-const $ = (sel, root = document) => root.querySelector(sel);
+const $ = (sel) => document.querySelector(sel);
 const form = $("#compare-form");
 const leftSel = $("#left");
 const rightSel = $("#right");
@@ -95,6 +93,16 @@ if (form && leftSel && rightSel && mount) {
     );
   }
 
+  function renderTraitCell(title, tr) {
+    return el(
+      "td",
+      { class: `cell-st-${tr.status}` },
+      el("span", { class: "cell-label", text: title }),
+      el("span", { class: `badge st-${tr.status}`, text: TRAIT_UI_LABELS[tr.status] }),
+      el("p", { class: "help", text: tr.explanation })
+    );
+  }
+
   function render(v) {
     if (!byId) return;
     const left = byId.get(v.left);
@@ -103,8 +111,6 @@ if (form && leftSel && rightSel && mount) {
 
     const tbody = el("tbody");
     for (const t of TRAITS) {
-      const l = left.traits[t.key];
-      const r = right.traits[t.key];
       tbody.append(
         el(
           "tr",
@@ -116,20 +122,8 @@ if (form && leftSel && rightSel && mount) {
             el("span", { class: "trait-name", text: t.name }),
             el("div", { class: "help", text: t.question })
           ),
-          el(
-            "td",
-            { class: `cell-st-${l.status}` },
-            el("span", { class: "cell-label", text: left.title }),
-            el("span", { class: `badge st-${l.status}`, text: TRAIT_UI_LABELS[l.status] }),
-            el("p", { class: "help", text: l.explanation })
-          ),
-          el(
-            "td",
-            { class: `cell-st-${r.status}` },
-            el("span", { class: "cell-label", text: right.title }),
-            el("span", { class: `badge st-${r.status}`, text: TRAIT_UI_LABELS[r.status] }),
-            el("p", { class: "help", text: r.explanation })
-          )
+          renderTraitCell(left.title, left.traits[t.key]),
+          renderTraitCell(right.title, right.traits[t.key])
         )
       );
     }
@@ -165,13 +159,12 @@ if (form && leftSel && rightSel && mount) {
     if (aiMount && globalThis.LabAiCopy) {
       const shareUrl = `${SITE}/compare/${globalThis.LabUrlState.query(FIELDS, v)}`;
       const viewObj = buildCompareView(left, right, shareUrl);
-      const text = globalThis.LabAiCopy.build(viewObj);
       const box = globalThis.LabAiCopy.box({
         site: "Claim Structure Lab",
         url: shareUrl,
         question: viewObj.question,
-        get: () => text,
       });
+      box.update(globalThis.LabAiCopy.build(viewObj), false);
       aiMount.replaceChildren(box);
     }
   }
@@ -188,14 +181,10 @@ if (form && leftSel && rightSel && mount) {
   });
   leftSel.addEventListener("change", () => update(true));
   rightSel.addEventListener("change", () => update(true));
-  if (swapBtn) {
-    swapBtn.addEventListener("click", () => {
-      const a = leftSel.value;
-      leftSel.value = rightSel.value;
-      rightSel.value = a;
-      update(true);
-    });
-  }
+  swapBtn?.addEventListener("click", () => {
+    [leftSel.value, rightSel.value] = [rightSel.value, leftSel.value];
+    update(true);
+  });
 
   globalThis.LabUrlState.onBack(FIELDS, (v) => {
     applyForm(v);

@@ -1,9 +1,7 @@
-// Claim Structure Lab — home page browse & filter controller.
-// Keeps non-personal filter selections (category, trait, status, q) in the URL via LabUrlState (lab rule 21).
-// Mounts a LabAiCopy box for the current filtered view (lab rule 22).
+// Home page browse & filter controller with URL state (rule 21) and LabAiCopy (rule 22).
 import { SITE, TRAITS, buildBrowseView } from "/prompt-builder.js";
 
-const $ = (sel, root = document) => root.querySelector(sel);
+const $ = (sel) => document.querySelector(sel);
 const form = $("#filters");
 const catEl = $("#category");
 const traitEl = $("#trait");
@@ -26,7 +24,7 @@ if (form && listEl) {
 
   const cards = [...listEl.querySelectorAll("li.claim-card")];
   let claimsData = null;
-  let aiBox = null;
+  let lastShareUrl = null;
 
   function applyForm(v) {
     catEl.value = v.category;
@@ -35,64 +33,60 @@ if (form && listEl) {
     qEl.value = v.q;
   }
 
-  function currentView() {
-    return {
-      category: catEl.value,
-      trait: traitEl.value,
-      status: statusEl.value,
-      q: qEl.value.trim(),
-    };
-  }
+  const currentView = () => ({
+    category: catEl.value,
+    trait: traitEl.value,
+    status: statusEl.value,
+    q: qEl.value.trim(),
+  });
 
   function matchesCard(card, v) {
     if (v.category && card.dataset.category !== v.category) return false;
     if (v.status && card.dataset.review !== v.status) return false;
-    if (v.trait) {
-      const marked = (card.dataset.markedTraits || "").split(" ").filter(Boolean);
-      if (!marked.includes(v.trait)) return false;
-    }
+    if (v.trait && !(card.dataset.markedTraits || "").split(" ").includes(v.trait)) return false;
     if (v.q) {
       const hay = card.dataset.search || "";
-      const words = v.q.toLowerCase().split(/\s+/).filter(Boolean);
-      if (!words.every((w) => hay.includes(w))) return false;
+      if (!v.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
     }
     return true;
   }
 
   function updateAiBox(v, visibleIds) {
     if (!aiMount || !claimsData || !globalThis.LabAiCopy) return;
-    const subset = claimsData.filter((c) => visibleIds.has(c.id));
     const shareUrl = `${SITE}/${globalThis.LabUrlState.query(FIELDS, v)}`;
-    const viewObj = buildBrowseView(subset, v, shareUrl);
-    const text = globalThis.LabAiCopy.build(viewObj);
-    if (!aiBox) {
-      aiBox = globalThis.LabAiCopy.box({
-        site: "Claim Structure Lab",
-        url: shareUrl,
-        question: viewObj.question,
-        get: () => text,
-      });
-      aiMount.replaceChildren(aiBox);
-    } else {
-      aiBox.update(text, false);
-    }
+    if (shareUrl === lastShareUrl) return;
+    lastShareUrl = shareUrl;
+    const viewObj = buildBrowseView(
+      claimsData.filter((c) => visibleIds.has(c.id)),
+      v,
+      shareUrl
+    );
+    const box = globalThis.LabAiCopy.box({
+      site: "Claim Structure Lab",
+      url: shareUrl,
+      question: viewObj.question,
+    });
+    box.update(globalThis.LabAiCopy.build(viewObj), false);
+    aiMount.replaceChildren(box);
   }
 
   function render(v) {
     const visibleIds = new Set();
     let provenCount = 0;
     let refutedCount = 0;
+    let openCount = 0;
     for (const card of cards) {
       const show = matchesCard(card, v);
       card.hidden = !show;
-      if (show) {
-        visibleIds.add(card.dataset.id);
-        if (card.dataset.category === "proven_conspiracy") provenCount++;
-        else if (card.dataset.category === "refuted_by_evidence") refutedCount++;
-      }
+      if (!show) continue;
+      visibleIds.add(card.dataset.id);
+      if (card.dataset.category === "proven_conspiracy") provenCount++;
+      else if (card.dataset.category === "refuted_by_evidence") refutedCount++;
+      else if (card.dataset.category === "unproven_or_untestable") openCount++;
     }
     const total = visibleIds.size;
-    countEl.textContent = `Showing ${total} of ${cards.length} claims (${provenCount} real historical cover-ups, ${refutedCount} refuted by evidence).`;
+    const openPart = openCount ? `, ${openCount} unproven or untestable` : "";
+    countEl.textContent = `Showing ${total} of ${cards.length} claims (${provenCount} real historical cover-ups, ${refutedCount} refuted by evidence${openPart}).`;
     if (emptyEl) emptyEl.hidden = total > 0;
     if (clearBtn) clearBtn.hidden = !(v.category || v.trait || v.status || v.q);
     updateAiBox(v, visibleIds);
@@ -108,18 +102,17 @@ if (form && listEl) {
     e.preventDefault();
     onChange(true);
   });
-  catEl.addEventListener("change", () => onChange(true));
-  traitEl.addEventListener("change", () => onChange(true));
-  statusEl.addEventListener("change", () => onChange(true));
+  for (const el of [catEl, traitEl, statusEl]) el.addEventListener("change", () => onChange(true));
   qEl.addEventListener("input", () => onChange(false));
+
   const doReset = () => {
     const def = { category: "", trait: "", status: "", q: "" };
     applyForm(def);
     globalThis.LabUrlState.sync(FIELDS, def, { push: true });
     render(def);
   };
-  if (resetBtn) resetBtn.addEventListener("click", doReset);
-  if (clearBtn) clearBtn.addEventListener("click", doReset);
+  resetBtn?.addEventListener("click", doReset);
+  clearBtn?.addEventListener("click", doReset);
 
   globalThis.LabUrlState.onBack(FIELDS, (v) => {
     applyForm(v);

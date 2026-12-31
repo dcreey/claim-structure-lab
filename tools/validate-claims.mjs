@@ -1,74 +1,32 @@
 #!/usr/bin/env node
-// Validates every claim JSON file in data/claims/ against Claim Structure Lab's schema and core rules:
-//   - Matches data/schema/claim.schema.json structure, enums, and required fields
-//   - Filename matches doc.id (<id>.json)
-//   - All 7 CONSPIR traits are present with valid statuses
-//   - Every "marked" trait MUST include grounded evidence AND at least one valid source_id
-//   - Every source_id referenced anywhere resolves to an entry in doc.sources
-//   - No total-score or true/false-verdict fields exist anywhere in the record
+// Validates claim JSON files in data/claims/ against claim.schema.json and evidence rules.
 // Usage: node tools/validate-claims.mjs [data/claims]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CATEGORY_LABELS,
+  EVIDENCE_KIND_LABELS,
+  FALSIFIABILITY_UI,
+  REVIEW_LABELS,
+  SIZE_ORDER_LABELS,
+  STEP_STATUS_LABELS,
+  TRAITS,
+  TRAIT_STATUS_LABELS,
+} from "../site/prompt-builder.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_DIR = path.join(ROOT, "data/claims");
 
-export const TRAIT_KEYS = [
-  "contradictory",
-  "overriding_suspicion",
-  "nefarious_intent",
-  "something_must_be_wrong",
-  "persecuted_victim",
-  "immune_to_evidence",
-  "reinterpreting_randomness",
-];
+export const TRAIT_KEYS = TRAITS.map((t) => t.key);
 
-export const TRAIT_META = {
-  contradictory: {
-    letter: "C",
-    name: "Contradictory",
-    short: "Holds mutually incompatible ideas about the plot at the same time.",
-  },
-  overriding_suspicion: {
-    letter: "O",
-    name: "Overriding suspicion",
-    short: "Blanket dismissal of official or independent accounts purely because they come from institutions.",
-  },
-  nefarious_intent: {
-    letter: "N",
-    name: "Nefarious intent",
-    short: "Assumes purely malevolent motives rather than incompetence, error, or narrow self-interest.",
-  },
-  something_must_be_wrong: {
-    letter: "S",
-    name: "Something must be wrong",
-    short: "Keeps the overarching conclusion even when specific sub-claims are disproved or abandoned.",
-  },
-  persecuted_victim: {
-    letter: "P",
-    name: "Persecuted victim",
-    short: "Casts proponents as heroic truth-tellers persecuted by sinister forces, treating pushback as proof.",
-  },
-  immune_to_evidence: {
-    letter: "I",
-    name: "Immune to evidence",
-    short: "Re-interprets counter-evidence or lack of evidence as further proof of a cover-up.",
-  },
-  reinterpreting_randomness: {
-    letter: "R",
-    name: "Re-interpreting randomness",
-    short: "Treats coincidences, ordinary physical artifacts, or noise as deliberate sinister patterns.",
-  },
-};
-
-const CATEGORIES = new Set(["proven_conspiracy", "refuted_by_evidence", "unproven_or_untestable"]);
-const REVIEW_STATUSES = new Set(["ai-drafted", "human-checked", "inter-rater-tested"]);
-const EVIDENCE_KINDS = new Set(["document", "court-case", "investigation", "whistleblower", "arrest", "official-admission", "measurement", "records", "expert-finding"]);
-const FALSIFIABILITY_LEVELS = new Set(["falsifiable", "partly_falsifiable", "unfalsifiable"]);
-const SIZE_ORDERS = new Set(["tens", "hundreds", "thousands", "tens_of_thousands", "hundreds_of_thousands_plus", "unknown"]);
-const STEP_STATUSES = new Set(["documented", "disputed", "unproven", "refuted"]);
-const TRAIT_STATUSES = new Set(["marked", "not_marked", "unclear"]);
+const CATEGORIES = new Set(Object.keys(CATEGORY_LABELS));
+const REVIEW_STATUSES = new Set(Object.keys(REVIEW_LABELS));
+const EVIDENCE_KINDS = new Set(Object.keys(EVIDENCE_KIND_LABELS));
+const FALSIFIABILITY_LEVELS = new Set(Object.keys(FALSIFIABILITY_UI));
+const SIZE_ORDERS = new Set(Object.keys(SIZE_ORDER_LABELS));
+const STEP_STATUSES = new Set(Object.keys(STEP_STATUS_LABELS));
+const TRAIT_STATUSES = new Set(Object.keys(TRAIT_STATUS_LABELS));
 const SOURCE_TYPES = new Set([
   "government-report",
   "court-record",
@@ -81,6 +39,7 @@ const SOURCE_TYPES = new Set([
   "museum",
   "fact-check",
 ]);
+
 const TOP_KEYS = new Set([
   "id",
   "title",
@@ -98,6 +57,18 @@ const TOP_KEYS = new Set([
   "traits",
   "sources",
 ]);
+const ALLOWED_TOP_KEYS = new Set([...TOP_KEYS, "refuted_by"]);
+const SOURCE_KEYS = new Set(["id", "title", "publisher", "year", "url", "type"]);
+const REFUTED_KEYS = new Set(["statement", "source_ids"]);
+const EVIDENCE_KEYS = new Set(["answer", "items"]);
+const EVIDENCE_ITEM_KEYS = new Set(["date", "kind", "what", "source_ids"]);
+const STRUCTURE_KEYS = new Set(["falsifiability", "conspiracy_size", "unproven_steps"]);
+const FALS_KEYS = new Set(["level", "what_could_disprove", "evidence", "source_ids"]);
+const SIZE_KEYS = new Set(["estimate_label", "order_of_magnitude", "who_would_need_to_know", "notes", "source_ids"]);
+const STEPS_OBJ_KEYS = new Set(["summary", "steps"]);
+const STEP_KEYS = new Set(["step", "status", "note", "source_ids"]);
+const TRAIT_KEY_SET = new Set(TRAIT_KEYS);
+const TRAIT_OBJ_KEYS = new Set(["status", "explanation", "quote", "evidence", "source_ids"]);
 const FORBIDDEN_VERDICT_KEYS = new Set([
   "score",
   "total_score",
@@ -109,9 +80,19 @@ const FORBIDDEN_VERDICT_KEYS = new Set([
   "truth_rating",
   "rating",
 ]);
+
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const HTTPS_RE = /^https:\/\/[^\s]+$/;
+const BARE_HOME_RE = /^https:\/\/[^/]+\/?$/;
+
+const isObj = (v) => Boolean(v && typeof v === "object" && !Array.isArray(v));
+
+function checkKeys(obj, allowed, field, errs) {
+  for (const k of Object.keys(obj)) {
+    if (!allowed.has(k)) errs.push(field ? `${field}: unknown key "${k}"` : `unknown top-level key "${k}"`);
+  }
+}
 
 function checkStr(val, min, max, field, errs) {
   if (typeof val !== "string") {
@@ -140,15 +121,10 @@ function checkNoForbiddenKeys(obj, prefix, errs) {
 
 export function validateClaim(doc, filename = null) {
   const errs = [];
-  if (!doc || typeof doc !== "object" || Array.isArray(doc)) {
-    return ["root: expected JSON object"];
-  }
+  if (!isObj(doc)) return ["root: expected JSON object"];
 
   checkNoForbiddenKeys(doc, "", errs);
-
-  for (const k of Object.keys(doc)) {
-    if (!TOP_KEYS.has(k) && k !== "refuted_by") errs.push(`unknown top-level key "${k}"`);
-  }
+  checkKeys(doc, ALLOWED_TOP_KEYS, "", errs);
   for (const k of TOP_KEYS) {
     if (!(k in doc)) errs.push(`missing required key "${k}"`);
   }
@@ -176,74 +152,92 @@ export function validateClaim(doc, filename = null) {
     checkStr(doc.checked_by, 2, 120, "checked_by (who or what checked it)", errs);
   }
 
-  // Sources
   const sourceIds = new Set();
+  const citedIds = new Set();
   if (!Array.isArray(doc.sources) || doc.sources.length < 2) {
     errs.push("sources: must be an array of at least 2 published sources");
   } else {
     doc.sources.forEach((s, i) => {
       const p = `sources[${i}]`;
-      if (!s || typeof s !== "object" || Array.isArray(s)) {
+      if (!isObj(s)) {
         errs.push(`${p}: expected object`);
         return;
       }
-      const allowed = new Set(["id", "title", "publisher", "year", "url", "type"]);
-      for (const k of Object.keys(s)) if (!allowed.has(k)) errs.push(`${p}: unknown key "${k}"`);
+      checkKeys(s, SOURCE_KEYS, p, errs);
       if (typeof s.id !== "string" || !SLUG_RE.test(s.id)) errs.push(`${p}.id: invalid kebab-case id`);
       else if (sourceIds.has(s.id)) errs.push(`${p}.id: duplicate source id "${s.id}"`);
       else sourceIds.add(s.id);
       checkStr(s.title, 4, 240, `${p}.title`, errs);
       checkStr(s.publisher, 2, 160, `${p}.publisher`, errs);
-      if (s.year !== null && (!Number.isInteger(s.year) || s.year < 1900 || s.year > 2100)) errs.push(`${p}.year: expected integer 1900-2100, or null when the page gives no date`);
+      if (s.year !== null && (!Number.isInteger(s.year) || s.year < 1900 || s.year > 2100)) {
+        errs.push(`${p}.year: expected integer 1900-2100, or null when the page gives no date`);
+      }
       if (typeof s.url !== "string" || !HTTPS_RE.test(s.url)) errs.push(`${p}.url: must be a valid https:// URL`);
       if (!SOURCE_TYPES.has(s.type)) errs.push(`${p}.type: invalid value "${s.type}"`);
     });
   }
 
   const checkSourceRefs = (refs, field, minItems = 1) => {
-    if (!Array.isArray(refs) || refs.length < minItems) {
+    if (!Array.isArray(refs)) {
+      errs.push(minItems > 0 ? `${field}: must list at least ${minItems} source_id(s)` : `${field}: expected array`);
+      return;
+    }
+    if (refs.length < minItems) {
       errs.push(`${field}: must list at least ${minItems} source_id(s)`);
       return;
     }
     for (const ref of refs) {
-      if (typeof ref !== "string" || !sourceIds.has(ref)) {
-        errs.push(`${field}: unknown source_id "${ref}"`);
-      }
+      if (typeof ref !== "string" || !sourceIds.has(ref)) errs.push(`${field}: unknown source_id "${ref}"`);
+      else citedIds.add(ref);
     }
   };
 
   // "Refuted" is the sources' finding, never ours: no source, no label.
   if (doc.category === "refuted_by_evidence") {
-    checkStr(doc.refuted_by?.statement, 20, 300, "refuted_by.statement", errs);
-    checkSourceRefs(doc.refuted_by?.source_ids, "refuted_by.source_ids", 1);
+    if (!isObj(doc.refuted_by)) {
+      errs.push("refuted_by: expected object");
+    } else {
+      checkKeys(doc.refuted_by, REFUTED_KEYS, "refuted_by", errs);
+      checkStr(doc.refuted_by.statement, 20, 300, "refuted_by.statement", errs);
+      checkSourceRefs(doc.refuted_by.source_ids, "refuted_by.source_ids", 1);
+    }
   } else if (doc.refuted_by !== undefined) {
     errs.push("refuted_by: only for claims in refuted_by_evidence");
   }
 
-  // What exposed it (or what the evidence shows): shown first on every claim.
-  checkStr(doc.evidence?.answer, 20, 300, "evidence.answer", errs);
-  if (!Array.isArray(doc.evidence?.items) || !doc.evidence.items.length) errs.push("evidence.items: expected at least one item");
-  else
-    doc.evidence.items.forEach((it, i) => {
-      checkStr(it?.date, 4, 40, `evidence.items[${i}].date`, errs);
-      checkStr(it?.what, 20, 300, `evidence.items[${i}].what`, errs);
-      if (!EVIDENCE_KINDS.has(it?.kind)) errs.push(`evidence.items[${i}].kind: invalid "${it?.kind}"`);
-      checkSourceRefs(it?.source_ids, `evidence.items[${i}].source_ids`, 1);
-    });
+  if (!isObj(doc.evidence)) {
+    errs.push("evidence: expected object");
+  } else {
+    checkKeys(doc.evidence, EVIDENCE_KEYS, "evidence", errs);
+    checkStr(doc.evidence.answer, 20, 300, "evidence.answer", errs);
+    if (!Array.isArray(doc.evidence.items) || !doc.evidence.items.length) {
+      errs.push("evidence.items: expected at least one item");
+    } else {
+      doc.evidence.items.forEach((it, i) => {
+        const p = `evidence.items[${i}]`;
+        if (!isObj(it)) {
+          errs.push(`${p}: expected object`);
+          return;
+        }
+        checkKeys(it, EVIDENCE_ITEM_KEYS, p, errs);
+        checkStr(it.date, 4, 40, `${p}.date`, errs);
+        checkStr(it.what, 20, 300, `${p}.what`, errs);
+        if (!EVIDENCE_KINDS.has(it.kind)) errs.push(`${p}.kind: invalid "${it.kind}"`);
+        checkSourceRefs(it.source_ids, `${p}.source_ids`, 1);
+      });
+    }
+  }
 
-  // Structure
-  if (!doc.structure || typeof doc.structure !== "object" || Array.isArray(doc.structure)) {
+  if (!isObj(doc.structure)) {
     errs.push("structure: expected object");
   } else {
-    const sk = new Set(["falsifiability", "conspiracy_size", "unproven_steps"]);
-    for (const k of Object.keys(doc.structure)) if (!sk.has(k)) errs.push(`structure: unknown key "${k}"`);
+    checkKeys(doc.structure, STRUCTURE_KEYS, "structure", errs);
 
     const fals = doc.structure.falsifiability;
-    if (!fals || typeof fals !== "object") {
+    if (!isObj(fals)) {
       errs.push("structure.falsifiability: expected object");
     } else {
-      const fk = new Set(["level", "what_could_disprove", "evidence", "source_ids"]);
-      for (const k of Object.keys(fals)) if (!fk.has(k)) errs.push(`structure.falsifiability: unknown key "${k}"`);
+      checkKeys(fals, FALS_KEYS, "structure.falsifiability", errs);
       if (!FALSIFIABILITY_LEVELS.has(fals.level)) errs.push(`structure.falsifiability.level: invalid "${fals.level}"`);
       checkStr(fals.what_could_disprove, 20, 600, "structure.falsifiability.what_could_disprove", errs);
       checkStr(fals.evidence, 20, 800, "structure.falsifiability.evidence", errs);
@@ -251,40 +245,41 @@ export function validateClaim(doc, filename = null) {
     }
 
     const size = doc.structure.conspiracy_size;
-    if (!size || typeof size !== "object") {
+    if (!isObj(size)) {
       errs.push("structure.conspiracy_size: expected object");
     } else {
-      const ck = new Set(["estimate_label", "order_of_magnitude", "who_would_need_to_know", "notes", "source_ids"]);
-      for (const k of Object.keys(size)) if (!ck.has(k)) errs.push(`structure.conspiracy_size: unknown key "${k}"`);
+      checkKeys(size, SIZE_KEYS, "structure.conspiracy_size", errs);
       checkStr(size.estimate_label, 5, 160, "structure.conspiracy_size.estimate_label", errs);
-      if (!SIZE_ORDERS.has(size.order_of_magnitude)) errs.push(`structure.conspiracy_size.order_of_magnitude: invalid "${size.order_of_magnitude}"`);
+      if (!SIZE_ORDERS.has(size.order_of_magnitude)) {
+        errs.push(`structure.conspiracy_size.order_of_magnitude: invalid "${size.order_of_magnitude}"`);
+      }
       if (!Array.isArray(size.who_would_need_to_know) || size.who_would_need_to_know.length < 1) {
         errs.push("structure.conspiracy_size.who_would_need_to_know: need at least 1 group");
       } else {
-        size.who_would_need_to_know.forEach((g, i) => checkStr(g, 2, 160, `structure.conspiracy_size.who_would_need_to_know[${i}]`, errs));
+        size.who_would_need_to_know.forEach((g, i) =>
+          checkStr(g, 2, 160, `structure.conspiracy_size.who_would_need_to_know[${i}]`, errs)
+        );
       }
       checkStr(size.notes, 20, 800, "structure.conspiracy_size.notes", errs);
       checkSourceRefs(size.source_ids, "structure.conspiracy_size.source_ids", 1);
     }
 
     const stepsObj = doc.structure.unproven_steps;
-    if (!stepsObj || typeof stepsObj !== "object") {
+    if (!isObj(stepsObj)) {
       errs.push("structure.unproven_steps: expected object");
     } else {
-      const uk = new Set(["summary", "steps"]);
-      for (const k of Object.keys(stepsObj)) if (!uk.has(k)) errs.push(`structure.unproven_steps: unknown key "${k}"`);
+      checkKeys(stepsObj, STEPS_OBJ_KEYS, "structure.unproven_steps", errs);
       checkStr(stepsObj.summary, 20, 600, "structure.unproven_steps.summary", errs);
       if (!Array.isArray(stepsObj.steps) || stepsObj.steps.length < 2) {
         errs.push("structure.unproven_steps.steps: must have at least 2 steps");
       } else {
         stepsObj.steps.forEach((st, i) => {
           const p = `structure.unproven_steps.steps[${i}]`;
-          if (!st || typeof st !== "object") {
+          if (!isObj(st)) {
             errs.push(`${p}: expected object`);
             return;
           }
-          const stk = new Set(["step", "status", "note", "source_ids"]);
-          for (const k of Object.keys(st)) if (!stk.has(k)) errs.push(`${p}: unknown key "${k}"`);
+          checkKeys(st, STEP_KEYS, p, errs);
           checkStr(st.step, 10, 300, `${p}.step`, errs);
           if (!STEP_STATUSES.has(st.status)) errs.push(`${p}.status: invalid "${st.status}"`);
           checkStr(st.note, 10, 500, `${p}.note`, errs);
@@ -294,35 +289,25 @@ export function validateClaim(doc, filename = null) {
     }
   }
 
-  // Traits
-  if (!doc.traits || typeof doc.traits !== "object" || Array.isArray(doc.traits)) {
+  if (!isObj(doc.traits)) {
     errs.push("traits: expected object");
   } else {
-    const allowedTraitKeys = new Set(TRAIT_KEYS);
     for (const k of Object.keys(doc.traits)) {
-      if (!allowedTraitKeys.has(k)) errs.push(`traits: unknown trait "${k}"`);
+      if (!TRAIT_KEY_SET.has(k)) errs.push(`traits: unknown trait "${k}"`);
     }
     for (const key of TRAIT_KEYS) {
       const t = doc.traits[key];
       const p = `traits.${key}`;
-      if (!t || typeof t !== "object" || Array.isArray(t)) {
+      if (!isObj(t)) {
         errs.push(`${p}: missing or invalid trait object`);
         continue;
       }
-      const tk = new Set(["status", "explanation", "quote", "evidence", "source_ids"]);
-      for (const k of Object.keys(t)) if (!tk.has(k)) errs.push(`${p}: unknown key "${k}"`);
+      checkKeys(t, TRAIT_OBJ_KEYS, p, errs);
       if (!TRAIT_STATUSES.has(t.status)) errs.push(`${p}.status: invalid "${t.status}"`);
       checkStr(t.explanation, 20, 700, `${p}.explanation`, errs);
       if (t.quote !== undefined) checkStr(t.quote, 10, 500, `${p}.quote`, errs);
       if (t.evidence !== undefined) checkStr(t.evidence, 15, 700, `${p}.evidence`, errs);
-      if (t.source_ids !== undefined) {
-        if (!Array.isArray(t.source_ids)) errs.push(`${p}.source_ids: expected array`);
-        else {
-          for (const ref of t.source_ids) {
-            if (typeof ref !== "string" || !sourceIds.has(ref)) errs.push(`${p}.source_ids: unknown source_id "${ref}"`);
-          }
-        }
-      }
+      if (t.source_ids !== undefined) checkSourceRefs(t.source_ids, `${p}.source_ids`, 0);
       if (t.status === "marked") {
         if (typeof t.evidence !== "string" || t.evidence.trim().length < 15) {
           errs.push(`${p}: marked trait MUST include a grounded evidence string (quote or cited passage)`);
@@ -336,11 +321,10 @@ export function validateClaim(doc, filename = null) {
 
   // A source nobody cites is a credit for nothing; a bare homepage can't show a fact.
   if (Array.isArray(doc.sources)) {
-    const cited = new Set([...JSON.stringify([doc.refuted_by, doc.structure, doc.traits, doc.evidence]).matchAll(/"([a-z0-9]+(?:-[a-z0-9]+)*)"/g)].map((m) => m[1]));
     for (const s of doc.sources) {
-      if (!s || typeof s.id !== "string" || typeof s.url !== "string") continue;
-      if (!cited.has(s.id)) errs.push(`sources: "${s.id}" is listed but never cited`);
-      if (/^https:\/\/[^/]+\/?$/.test(s.url)) errs.push(`sources: "${s.id}" links to a bare homepage, not the page with the fact`);
+      if (!isObj(s) || typeof s.id !== "string" || typeof s.url !== "string") continue;
+      if (!citedIds.has(s.id)) errs.push(`sources: "${s.id}" is listed but never cited`);
+      if (BARE_HOME_RE.test(s.url)) errs.push(`sources: "${s.id}" links to a bare homepage, not the page with the fact`);
     }
   }
 
@@ -348,15 +332,14 @@ export function validateClaim(doc, filename = null) {
 }
 
 export function loadAll(dir = DEFAULT_DIR) {
-  const files = fs
+  return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
-    .sort();
-  return files.map((file) => {
-    const full = path.join(dir, file);
-    const doc = JSON.parse(fs.readFileSync(full, "utf8"));
-    return { file, path: full, doc };
-  });
+    .sort()
+    .map((file) => {
+      const full = path.join(dir, file);
+      return { file, path: full, doc: JSON.parse(fs.readFileSync(full, "utf8")) };
+    });
 }
 
 export function validateDirectory(dir = DEFAULT_DIR) {
@@ -365,7 +348,7 @@ export function validateDirectory(dir = DEFAULT_DIR) {
   const failures = [];
   for (const { file, doc } of items) {
     const errs = validateClaim(doc, file);
-    if (doc && doc.id) {
+    if (doc?.id) {
       if (seenIds.has(doc.id)) errs.push(`duplicate claim id "${doc.id}"`);
       seenIds.add(doc.id);
     }

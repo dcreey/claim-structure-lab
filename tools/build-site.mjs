@@ -18,6 +18,9 @@ import { TRAIT_KEYS, validateDirectory } from "./validate-claims.mjs";
 import {
   CATEGORY_LABELS,
   CATEGORY_SHORT_LABELS,
+  EVIDENCE_KIND_LABELS,
+  HANDBOOK_QUOTE,
+  HANDBOOK_URL,
   REPO,
   REVIEW_SHORT_LABELS,
   SITE,
@@ -25,8 +28,6 @@ import {
   STEP_STATUS_LABELS,
   TRAITS,
   TRAIT_UI_LABELS,
-  EVIDENCE_KIND_LABELS,
-  HANDBOOK_QUOTE,
   checkedText,
   evidenceHeading,
   summarizeSteps,
@@ -123,7 +124,7 @@ ${scripts.map((s) => `<script ${s.module ? 'type="module" ' : ""}src="${s.src}"$
 ${body}
 </main>
 <footer class="site">
-  <p>MIT open-source code (<a href="${REPO}" rel="noopener">GitHub</a>) · Claim dataset licensed <a href="/data/#license">CC BY 4.0</a> · Seven argument patterns from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener">The Conspiracy Theory Handbook</a> (Lewandowsky &amp; Cook, 2020).</p>
+  <p>MIT open-source code (<a href="${REPO}" rel="noopener">GitHub</a>) · Claim dataset licensed <a href="/data/#license">CC BY 4.0</a> · Seven argument patterns from <a href="${HANDBOOK_URL}" rel="noopener">The Conspiracy Theory Handbook</a> (Lewandowsky &amp; Cook, 2020).</p>
   <p>A <a href="https://usefulailab.org/projects/claim-structure-lab" rel="noopener">Useful AI Lab</a> project. $0 running cost. No ads, no tracking and no total scores.</p>
 </footer>
 </body>
@@ -146,40 +147,32 @@ function flagSummary(claim, { linkToSection = false } = {}) {
       ? `<a class="flag-chip ${cls}" href="#trait-${esc(t.key)}" title="${esc(t.question)}">${esc(t.name)}</a>`
       : `<span class="flag-chip ${cls}" title="${esc(t.question)}">${esc(t.name)}</span>`;
 
-  if (marked.length === 0 && unclear.length === 0) {
-    return `<div class="flag-summary" aria-label="Argument patterns">
-  <span class="flag-label">Argument patterns found:</span>
-  <span class="flag-chip st-not_marked">None of the seven patterns flagged</span>
-  ${linkToSection ? '<a class="flag-jump" href="#patterns">See all seven checked individually</a>' : ""}
-</div>`;
+  let body;
+  if (!marked.length && !unclear.length) {
+    body = `<span class="flag-chip st-not_marked">None of the seven patterns flagged</span>${
+      linkToSection ? '\n  <a class="flag-jump" href="#patterns">See all seven checked individually</a>' : ""
+    }`;
+  } else {
+    const markedHtml = marked.length
+      ? `<span class="flag-chips">${marked.map((t) => chip(t, "st-marked")).join(" ")}</span>`
+      : '<span class="flag-chip st-not_marked">None flagged</span>';
+    const unclearHtml = unclear.length
+      ? `\n  <span class="flag-unclear"><span class="flag-label-muted">Unclear:</span> ${unclear.map((t) => chip(t, "st-unclear")).join(" ")}</span>`
+      : "";
+    body = `${markedHtml}${unclearHtml}`;
   }
-
   return `<div class="flag-summary" aria-label="Argument patterns">
-  ${
-    marked.length
-      ? `<span class="flag-label">Argument patterns found:</span>
-  <span class="flag-chips">${marked.map((t) => chip(t, "st-marked")).join(" ")}</span>`
-      : `<span class="flag-label">Argument patterns found:</span>
-  <span class="flag-chip st-not_marked">None flagged</span>`
-  }
-  ${
-    unclear.length
-      ? `<span class="flag-unclear"><span class="flag-label-muted">Unclear:</span> ${unclear.map((t) => chip(t, "st-unclear")).join(" ")}</span>`
-      : ""
-  }
+  <span class="flag-label">Argument patterns found:</span>
+  ${body}
 </div>`;
 }
 
-function stepCountChips(counts) {
-  const bits = [];
-  if (counts.documented) bits.push(`<span class="badge step-documented">${counts.documented} documented</span>`);
-  if (counts.disputed) bits.push(`<span class="badge step-disputed">${counts.disputed} disputed</span>`);
-  if (counts.refuted) bits.push(`<span class="badge step-refuted">${counts.refuted} refuted</span>`);
-  if (counts.unproven) bits.push(`<span class="badge step-unproven">${counts.unproven} unproven</span>`);
-  return bits.join(" ");
-}
+const stepCountChips = (counts) =>
+  ["documented", "disputed", "refuted", "unproven"]
+    .filter((k) => counts[k])
+    .map((k) => `<span class="badge step-${k}">${counts[k]} ${k}</span>`)
+    .join(" ");
 
-const HANDBOOK_URL = "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf";
 const handbookWarning = () => `<aside class="notice handbook-warning" aria-label="What the argument patterns can't tell you">
   <p><strong>The argument patterns can't tell you which cover-ups are real.</strong> This site also marks seven patterns in how a claim is argued. The handbook they come from calls them CONSPIR, after their first letters, and warns:</p>
   <blockquote>"${esc(HANDBOOK_QUOTE)}" <cite><a href="${HANDBOOK_URL}" rel="noopener">The Conspiracy Theory Handbook</a>, page 10</cite></blockquote>
@@ -194,7 +187,7 @@ const refutedLine = (claim, cite = "") =>
   claim.refuted_by ? `<p class="refuted-by"><strong>What refutes it:</strong> ${esc(claim.refuted_by.statement)}${cite}</p>` : "";
 
 function claimCard(claim) {
-  const markedKeys = TRAIT_KEYS.filter((k) => claim.traits[k].status === "marked");
+  const markedTraits = TRAITS.filter((t) => claim.traits[t.key].status === "marked");
   const fals = testability(claim);
   const stepSum = summarizeSteps(claim.structure.unproven_steps.steps);
   const searchBlob = [
@@ -206,12 +199,12 @@ function claimCard(claim) {
     claim.timeframe,
     CATEGORY_LABELS[claim.category],
     CATEGORY_SHORT_LABELS[claim.category],
-    ...markedKeys.map((k) => TRAITS.find((t) => t.key === k)?.name || k),
+    ...markedTraits.map((t) => t.name),
   ]
     .join(" ")
     .toLowerCase();
 
-  return `<li class="claim-card cat-accent-${esc(claim.category)}" data-id="${esc(claim.id)}" data-category="${esc(claim.category)}" data-review="${esc(claim.review_status)}" data-marked-traits="${esc(markedKeys.join(" "))}" data-search="${esc(searchBlob)}">
+  return `<li class="claim-card cat-accent-${esc(claim.category)}" data-id="${esc(claim.id)}" data-category="${esc(claim.category)}" data-review="${esc(claim.review_status)}" data-marked-traits="${esc(markedTraits.map((t) => t.key).join(" "))}" data-search="${esc(searchBlob)}">
   <div class="card-top">
     <div class="badge-row">
       <span class="badge cat-${esc(claim.category)}">${esc(CATEGORY_SHORT_LABELS[claim.category])}</span>
@@ -292,7 +285,7 @@ ${handbookWarning()}
     <noscript><button type="submit">Filter</button></noscript>
   </form>
   <div class="filter-status">
-    <p class="help" id="count" role="status" aria-live="polite">Showing ${claims.length} of ${claims.length} claims (${provenClaims.length} real historical cover-ups, ${refutedClaims.length} refuted by evidence).</p>
+    <p class="help" id="count" role="status" aria-live="polite">Showing ${claims.length} of ${claims.length} claims (${provenClaims.length} real historical cover-ups, ${refutedClaims.length} refuted by evidence${openClaims.length ? `, ${openClaims.length} unproven or untestable` : ""}).</p>
     <button type="button" class="link-btn" id="clear-filters" hidden>Clear filters</button>
   </div>
 </section>
@@ -330,24 +323,49 @@ ${claims.map(claimCard).join("\n")}
   );
 }
 
+function compareColumn(claim, label) {
+  const fals = testability(claim);
+  const steps = summarizeSteps(claim.structure.unproven_steps.steps);
+  return `    <div class="compare-col cat-accent-${esc(claim.category)}">
+      <p class="eyebrow">${esc(label)}</p>
+      <h3><a href="/claims/${esc(claim.id)}/">${esc(claim.title)}</a></h3>
+      <div class="badge-row">
+        <span class="badge cat-${esc(claim.category)}">${esc(CATEGORY_SHORT_LABELS[claim.category])}</span>
+        <span class="badge rev-subtle rev-${esc(claim.review_status)}">${esc(REVIEW_SHORT_LABELS[claim.review_status])}</span>
+      </div>
+      <p class="checked">${esc(checkedText(claim))}</p>
+      <h4>${esc(evidenceHeading(claim))}</h4>
+      <p>${esc(claim.evidence.answer)}</p>
+      ${evidenceList(claim)}
+      ${refutedLine(claim)}
+      <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(claim.comparison_note)}</p>
+      <dl class="facts">
+        <dt>Can it be disproved?</dt><dd><span class="badge tone-${esc(fals.tone)}">${esc(fals.label)}</span> ${esc(claim.structure.falsifiability.what_could_disprove)}</dd>
+        <dt>People in the secret</dt><dd>${esc(claim.structure.conspiracy_size.estimate_label)}</dd>
+        <dt>Chain of steps</dt><dd><span class="badge tone-${esc(steps.tone)}">${esc(steps.label)}</span> ${esc(claim.structure.unproven_steps.summary)}</dd>
+      </dl>
+    </div>`;
+}
+
 function comparePage() {
   const left = byId.get("watergate-cover-up") || claims[0];
   const right = byId.get("apollo-moon-landing-hoax") || claims[1] || claims[0];
 
-  const leftFals = testability(left);
-  const rightFals = testability(right);
-  const leftSteps = summarizeSteps(left.structure.unproven_steps.steps);
-  const rightSteps = summarizeSteps(right.structure.unproven_steps.steps);
+  const claimOptions = (selectedId) =>
+    claims
+      .map((c) => `<option value="${esc(c.id)}"${c.id === selectedId ? " selected" : ""}>${esc(c.title)} (${esc(CATEGORY_SHORT_LABELS[c.category])})</option>`)
+      .join("\n        ");
 
-  const staticRows = TRAITS.map((t) => {
-    const l = left.traits[t.key];
-    const r = right.traits[t.key];
-    return `<tr>
+  const traitCell = (title, tr) =>
+    `<td class="cell-st-${tr.status}"><span class="cell-label">${esc(title)}</span><span class="badge st-${tr.status}">${esc(TRAIT_UI_LABELS[tr.status])}</span><p class="help">${esc(tr.explanation)}</p></td>`;
+
+  const staticRows = TRAITS.map(
+    (t) => `<tr>
   <th scope="row"><span class="trait-letter">${t.letter}</span><span class="trait-name">${esc(t.name)}</span><div class="help">${esc(t.question)}</div></th>
-  <td class="cell-st-${l.status}"><span class="cell-label">${esc(left.title)}</span><span class="badge st-${l.status}">${esc(TRAIT_UI_LABELS[l.status])}</span><p class="help">${esc(l.explanation)}</p></td>
-  <td class="cell-st-${r.status}"><span class="cell-label">${esc(right.title)}</span><span class="badge st-${r.status}">${esc(TRAIT_UI_LABELS[r.status])}</span><p class="help">${esc(r.explanation)}</p></td>
-</tr>`;
-  }).join("\n");
+  ${traitCell(left.title, left.traits[t.key])}
+  ${traitCell(right.title, right.traits[t.key])}
+</tr>`
+  ).join("\n");
 
   const body = `<h1>Compare two claims</h1>
 <p class="lead">Put a real cover-up beside a theory. Start with the evidence: what exposed the real one, and does the theory have any?</p>
@@ -359,13 +377,13 @@ ${handbookWarning()}
     <div class="field">
       <label for="left">Claim A</label>
       <select id="left" name="left">
-        ${claims.map((c) => `<option value="${esc(c.id)}"${c.id === left.id ? " selected" : ""}>${esc(c.title)} (${esc(CATEGORY_SHORT_LABELS[c.category])})</option>`).join("\n        ")}
+        ${claimOptions(left.id)}
       </select>
     </div>
     <div class="field">
       <label for="right">Claim B</label>
       <select id="right" name="right">
-        ${claims.map((c) => `<option value="${esc(c.id)}"${c.id === right.id ? " selected" : ""}>${esc(c.title)} (${esc(CATEGORY_SHORT_LABELS[c.category])})</option>`).join("\n        ")}
+        ${claimOptions(right.id)}
       </select>
     </div>
     <div class="field">
@@ -377,44 +395,8 @@ ${handbookWarning()}
 
 <div id="compare-output" aria-live="polite">
   <div class="compare-grid">
-    <div class="compare-col cat-accent-${esc(left.category)}">
-      <p class="eyebrow">Claim A</p>
-      <h3><a href="/claims/${esc(left.id)}/">${esc(left.title)}</a></h3>
-      <div class="badge-row">
-        <span class="badge cat-${esc(left.category)}">${esc(CATEGORY_SHORT_LABELS[left.category])}</span>
-        <span class="badge rev-subtle rev-${esc(left.review_status)}">${esc(REVIEW_SHORT_LABELS[left.review_status])}</span>
-      </div>
-      <p class="checked">${esc(checkedText(left))}</p>
-      <h4>${esc(evidenceHeading(left))}</h4>
-      <p>${esc(left.evidence.answer)}</p>
-      ${evidenceList(left)}
-      ${refutedLine(left)}
-      <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(left.comparison_note)}</p>
-      <dl class="facts">
-        <dt>Can it be disproved?</dt><dd><span class="badge tone-${esc(leftFals.tone)}">${esc(leftFals.label)}</span> ${esc(left.structure.falsifiability.what_could_disprove)}</dd>
-        <dt>People in the secret</dt><dd>${esc(left.structure.conspiracy_size.estimate_label)}</dd>
-        <dt>Chain of steps</dt><dd><span class="badge tone-${esc(leftSteps.tone)}">${esc(leftSteps.label)}</span> ${esc(left.structure.unproven_steps.summary)}</dd>
-      </dl>
-    </div>
-    <div class="compare-col cat-accent-${esc(right.category)}">
-      <p class="eyebrow">Claim B</p>
-      <h3><a href="/claims/${esc(right.id)}/">${esc(right.title)}</a></h3>
-      <div class="badge-row">
-        <span class="badge cat-${esc(right.category)}">${esc(CATEGORY_SHORT_LABELS[right.category])}</span>
-        <span class="badge rev-subtle rev-${esc(right.review_status)}">${esc(REVIEW_SHORT_LABELS[right.review_status])}</span>
-      </div>
-      <p class="checked">${esc(checkedText(right))}</p>
-      <h4>${esc(evidenceHeading(right))}</h4>
-      <p>${esc(right.evidence.answer)}</p>
-      ${evidenceList(right)}
-      ${refutedLine(right)}
-      <p class="takeaway-inline"><strong>Takeaway:</strong> ${esc(right.comparison_note)}</p>
-      <dl class="facts">
-        <dt>Can it be disproved?</dt><dd><span class="badge tone-${esc(rightFals.tone)}">${esc(rightFals.label)}</span> ${esc(right.structure.falsifiability.what_could_disprove)}</dd>
-        <dt>People in the secret</dt><dd>${esc(right.structure.conspiracy_size.estimate_label)}</dd>
-        <dt>Chain of steps</dt><dd><span class="badge tone-${esc(rightSteps.tone)}">${esc(rightSteps.label)}</span> ${esc(right.structure.unproven_steps.summary)}</dd>
-      </dl>
-    </div>
+${compareColumn(left, "Claim A")}
+${compareColumn(right, "Claim B")}
   </div>
   <h2>Seven argument patterns side by side</h2>
   <p class="help">Each pattern is checked on its own, never added up, and never used to decide whether a claim is true.</p>
@@ -521,9 +503,9 @@ function claimPage(claim) {
       .join(" ");
 
   const peer =
-    claim.category === "proven_conspiracy"
-      ? refutedClaims[0]
-      : provenClaims[0];
+    (claim.category === "proven_conspiracy" ? refutedClaims[0] : provenClaims[0]) ||
+    claims.find((c) => c.id !== claim.id) ||
+    claim;
 
   const fals = testability(claim);
   const stepSum = summarizeSteps(claim.structure.unproven_steps.steps);
@@ -548,25 +530,19 @@ function claimPage(claim) {
   </article>`;
   };
 
+  const renderGroup = (list, cls, heading) =>
+    list.length
+      ? `<h3 class="trait-group-heading ${cls}">${heading}</h3>\n<div class="trait-cards">\n${list.map(renderTraitCard).join("\n")}\n</div>`
+      : "";
+
   const traitGroups = [
-    markedTraits.length
-      ? `<h3 class="trait-group-heading group-marked">Flagged in this claim</h3>
-<div class="trait-cards">
-${markedTraits.map(renderTraitCard).join("\n")}
-</div>`
-      : "",
-    unclearTraits.length
-      ? `<h3 class="trait-group-heading group-unclear">Unclear from published sources</h3>
-<div class="trait-cards">
-${unclearTraits.map(renderTraitCard).join("\n")}
-</div>`
-      : "",
-    notMarkedTraits.length
-      ? `<h3 class="trait-group-heading group-clear">${markedTraits.length === 0 && unclearTraits.length === 0 ? "Checked individually — none flagged" : "Not flagged in this claim"}</h3>
-<div class="trait-cards">
-${notMarkedTraits.map(renderTraitCard).join("\n")}
-</div>`
-      : "",
+    renderGroup(markedTraits, "group-marked", "Flagged in this claim"),
+    renderGroup(unclearTraits, "group-unclear", "Unclear from published sources"),
+    renderGroup(
+      notMarkedTraits,
+      "group-clear",
+      !markedTraits.length && !unclearTraits.length ? "Checked individually — none flagged" : "Not flagged in this claim"
+    ),
   ]
     .filter(Boolean)
     .join("\n");
@@ -662,7 +638,7 @@ ${refutedLine(claim, claim.refuted_by ? ` ${citeLinks(claim.refuted_by.source_id
 </ol>
 
 <h2 id="patterns">4. Seven patterns in how it is argued</h2>
-<p class="help">These come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a>, which calls them CONSPIR, after their first letters. Every flagged pattern must cite a published source. The patterns are never added up. See <a href="/rubric/">how we mark claims</a>.</p>
+<p class="help">These come from <a href="${HANDBOOK_URL}" rel="noopener"><em>The Conspiracy Theory Handbook</em></a>, which calls them CONSPIR, after their first letters. Every flagged pattern must cite a published source. The patterns are never added up. See <a href="/rubric/">how we mark claims</a>.</p>
 ${handbookWarning()}
 ${traitGroups}
 
@@ -796,7 +772,7 @@ function dataPage() {
 </div>
 
 <h2 id="license">Licenses &amp; attribution</h2>
-<p>The curated dataset in <code>data/claims/</code> is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. The website, schema, validator, and agreement tool are open source under the <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT License</a>. The seven argument patterns come from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> by Stephan Lewandowsky and John Cook (2020).</p>`;
+<p>The curated dataset in <code>data/claims/</code> is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>. The website, schema, validator, and agreement tool are open source under the <a href="${REPO}/blob/main/LICENSE" rel="noopener">MIT License</a>. The seven argument patterns come from <a href="${HANDBOOK_URL}" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> by Stephan Lewandowsky and John Cook (2020).</p>`;
 
   page(
     "/data/",
@@ -821,7 +797,7 @@ function aboutPage() {
 
 <h2>How Claim Structure Lab goes about it</h2>
 <p>Each claim starts with its evidence: the documents, court cases, investigations and whistleblowers that exposed it, with dates, or a plain note that we found none.</p>
-<p>Instead of a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and which of the seven argument patterns from <a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) show up in published accounts. Real historical conspiracies sit side by side with theories refuted by evidence so you can compare them yourself.</p>
+<p>Instead of a "conspiracy score," this free static site breaks claims down by structure: whether anything could disprove them, how many people would have to keep the secret, how unproven steps stack up, and which of the seven argument patterns from <a href="${HANDBOOK_URL}" rel="noopener"><em>The Conspiracy Theory Handbook</em></a> (Stephan Lewandowsky &amp; John Cook, 2020) show up in published accounts. Real historical conspiracies sit side by side with theories refuted by evidence so you can compare them yourself.</p>
 <p>Every marked trait requires a quote or published source. Each trait is shown on its own—never summed into a total score—because a true claim can be argued badly and a false claim can be argued well.</p>
 
 ${handbookWarning()}
@@ -839,7 +815,7 @@ ${handbookWarning()}
 
 <h2>Related research</h2>
 <ul>
-  <li><a href="https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" rel="noopener">The Conspiracy Theory Handbook</a> — Stephan Lewandowsky &amp; John Cook (2020).</li>
+  <li><a href="${HANDBOOK_URL}" rel="noopener">The Conspiracy Theory Handbook</a> — Stephan Lewandowsky &amp; John Cook (2020).</li>
   <li><a href="https://aclanthology.org/2026.tacl-1.96/" rel="noopener">ConspirED</a> — research dataset labeled with six of the same seven patterns.</li>
   <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0147905" rel="noopener">On the Viability of Conspiratorial Beliefs</a> — David Robert Grimes (2016, <em>PLOS ONE</em>).</li>
 </ul>`;

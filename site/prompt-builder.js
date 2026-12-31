@@ -4,6 +4,7 @@
 
 export const SITE = "https://claims.usefulailab.org";
 export const REPO = "https://github.com/dcreey/claim-structure-lab";
+export const HANDBOOK_URL = "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf";
 
 export const TRAITS = [
   {
@@ -148,15 +149,13 @@ export function summarizeSteps(steps = []) {
   for (const s of steps) {
     if (counts[s.status] != null) counts[s.status]++;
   }
-  if (counts.refuted > 0) {
-    return { label: "Key steps refuted by evidence", tone: "flag", counts };
-  }
-  if (counts.unproven === 0 && counts.disputed === 0 && counts.documented > 0) {
-    return { label: "All key steps documented", tone: "good", counts };
-  }
-  if (counts.documented === 0 && counts.disputed === 0 && counts.unproven > 0) {
-    return { label: "Unproven steps stacked", tone: "flag", counts };
-  }
+  const total = counts.documented + counts.disputed + counts.unproven + counts.refuted;
+  if (counts.refuted > 0) return { label: "Key steps refuted by evidence", tone: "flag", counts };
+  if (total === 0) return { label: "No steps listed", tone: "warn", counts };
+  if (counts.documented === total) return { label: "All key steps documented", tone: "good", counts };
+  if (counts.unproven === total) return { label: "Unproven steps stacked", tone: "flag", counts };
+  if (counts.disputed === total) return { label: "Key steps disputed", tone: "warn", counts };
+  if (counts.unproven === 0) return { label: "Mix of documented & disputed steps", tone: "warn", counts };
   return { label: "Mix of documented & unproven steps", tone: "warn", counts };
 }
 
@@ -176,9 +175,6 @@ function sourceLine(s) {
   return `${s.title} (${s.publisher}, ${s.year ?? "no date given"}): ${s.url}`;
 }
 
-/**
- * Builds a LabAiCopy view object for a single claim entry.
- */
 export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
   const traitRows = TRAITS.map((t) => {
     const entry = claim.traits[t.key];
@@ -246,9 +242,6 @@ export function buildClaimView(claim, pageUrl = `${SITE}/claims/${claim.id}/`) {
   };
 }
 
-/**
- * Builds a LabAiCopy view object for comparing two claims side by side.
- */
 export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=${left.id}&right=${right.id}`) {
   const traitRows = TRAITS.map((t) => [
     `${t.letter}: ${t.name}`,
@@ -264,24 +257,21 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
     sources.push(sourceLine(s));
   }
 
+  const claimLines = (label, c) => [
+    `${label}: ${c.title} (${CATEGORY_LABELS[c.category]}; ${REVIEW_LABELS[c.review_status]}; ${checkedText(c)})`,
+    `  Core claim: ${c.core_claim}`,
+    `  ${evidenceHeading(c)} ${c.evidence.answer}`,
+    `  Can it be disproved? ${testability(c).label}. ${c.structure.falsifiability.what_could_disprove}`,
+    `  People in the secret: ${c.structure.conspiracy_size.estimate_label}`,
+  ];
+
   return {
     intro: `Side-by-side comparison of "${left.title}" and "${right.title}" from Claim Structure Lab (Useful AI Lab).`,
     url: pageUrl,
     blocks: [
       {
         heading: "Two claims compared",
-        lines: [
-          `Claim A: ${left.title} (${CATEGORY_LABELS[left.category]}; ${REVIEW_LABELS[left.review_status]}; ${checkedText(left)})`,
-          `  Core claim: ${left.core_claim}`,
-          `  ${evidenceHeading(left)} ${left.evidence.answer}`,
-          `  Can it be disproved? ${testability(left).label}. ${left.structure.falsifiability.what_could_disprove}`,
-          `  People in the secret: ${left.structure.conspiracy_size.estimate_label}`,
-          `Claim B: ${right.title} (${CATEGORY_LABELS[right.category]}; ${REVIEW_LABELS[right.review_status]}; ${checkedText(right)})`,
-          `  Core claim: ${right.core_claim}`,
-          `  ${evidenceHeading(right)} ${right.evidence.answer}`,
-          `  Can it be disproved? ${testability(right).label}. ${right.structure.falsifiability.what_could_disprove}`,
-          `  People in the secret: ${right.structure.conspiracy_size.estimate_label}`,
-        ],
+        lines: [...claimLines("Claim A", left), ...claimLines("Claim B", right)],
       },
       {
         heading: "Argument patterns side by side (no total score)",
@@ -298,9 +288,6 @@ export function buildCompareView(left, right, pageUrl = `${SITE}/compare/?left=$
   };
 }
 
-/**
- * Builds a LabAiCopy view object for the filtered browse list on the home page.
- */
 export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
   const filterBits = [];
   if (filters.category) filterBits.push(`group=${CATEGORY_LABELS[filters.category] || filters.category}`);
@@ -335,7 +322,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
       },
     ],
     sources: [
-      "The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020): https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf",
+      `The Conspiracy Theory Handbook (Lewandowsky & Cook, 2020): ${HANDBOOK_URL}`,
       `Claim Structure Lab open dataset (CC BY 4.0): ${SITE}/data/claims.json`,
     ],
     caveats: CORE_CAVEATS,
@@ -344,10 +331,7 @@ export function buildBrowseView(claims, filters = {}, pageUrl = `${SITE}/`) {
   };
 }
 
-/**
- * Builds a structured prompt for a visitor's own pasted claim on /analyze/.
- * Designed to stay strictly client-side (never placed in URLs or outbound link query params).
- */
+// Builds a client-side prompt for /analyze/ (never placed in URLs or outbound link params).
 export function buildAnalyzePrompt({
   claimText = "",
   contextText = "",
